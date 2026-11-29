@@ -71,6 +71,7 @@ DEFINE_GLOBAL(u32, gNetworkFrameCounter_6F5868, 0x6F5868); // TODO: move
 DEFINE_GLOBAL(u8, bRecordStartTime_6F593C, 0x6F593C); // TODO: move
 
 u16 PROTOTYPE_VERSION = 2;
+u16 PROTOTYPE_MINOR_VERSION = 1;
 
 u32 gLocalSimTick = 0; // Last simulated tick (LST)
 u32 gRemoteSimTick[MAX_PLAYERS]; // Last remote simulated tick
@@ -1578,7 +1579,7 @@ void DrawNetworkDebug()
         gHud_2B00_706620->field_650_texts.DisplayText_5D1F50(tmpBuff_67BD9C, 0, 460, gDebugFont_706600, 1);
 
         // Prototype version
-        swprintf(tmpBuff_67BD9C, L"Version 0.%d", PROTOTYPE_VERSION);
+        swprintf(tmpBuff_67BD9C, L"Version 0.%d.%d", PROTOTYPE_VERSION, PROTOTYPE_MINOR_VERSION);
         gHud_2B00_706620->field_650_texts.DisplayText_5D1F50(tmpBuff_67BD9C, 270, 450, gDebugFont_706600, 1);
     }
 }

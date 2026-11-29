@@ -17,6 +17,7 @@ EXTERN_GLOBAL_ARRAY(char_type, gTmpBuffer_67C598, 256);
 
 extern bool bNetworkGameStarted;
 extern u16 PROTOTYPE_VERSION;
+extern u16 PROTOTYPE_MINOR_VERSION;
 
 struct Network_UI_Control_Data_Array
 {
@@ -1557,7 +1558,7 @@ void NetUi::CreateMainUi_51AA90(HWND hWndParent)
         }
     }
 
-    sprintf(gTmpBuffer_67C598, "GTA2 Network Prototype v0.%d", PROTOTYPE_VERSION);
+    sprintf(gTmpBuffer_67C598, "GTA2 Network Prototype v0.%d.%d", PROTOTYPE_VERSION, PROTOTYPE_MINOR_VERSION);
     SetWindowTextA(hWndParent, gTmpBuffer_67C598); // GetString_519A00("netui08") = "Network GTA2"
 
     // Subclass to handle enter key pressing
