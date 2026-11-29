@@ -59,6 +59,7 @@ DEFINE_GLOBAL_INIT(Fix16, kOne_6FE614, Fix16(1), 0x6FE614);
 DEFINE_GLOBAL_INIT(Fix16, k_instant_gang_radius_6FE634, Fix16(8), 0x6FE634);
 
 extern bool bDrawNetworkDebugInfo;
+extern u8 gDebugInfoShowType;
 
 struct UnknownDebugClass
 {
@@ -1020,8 +1021,22 @@ void Player::Hud_Controls_565890(u16 action)
                     }
                     else
                     {
-                        bDrawNetworkDebugInfo = (bDrawNetworkDebugInfo == 0);
-                        bDo_show_timing_67D6DC = (bDo_show_timing_67D6DC == 0);
+                        gDebugInfoShowType = (gDebugInfoShowType + 1) % 3;
+                        if (gDebugInfoShowType == 0)
+                        {
+                            bDrawNetworkDebugInfo = false;
+                            bDo_show_timing_67D6DC = false;
+                        }
+                        else if (gDebugInfoShowType == 1)
+                        {
+                            bDrawNetworkDebugInfo = true;
+                            bDo_show_timing_67D6DC = true;
+                        }
+                        else if (gDebugInfoShowType == 2)
+                        {
+                            bDrawNetworkDebugInfo = true;
+                            bDo_show_timing_67D6DC = true;
+                        }
                     }
                 }
                 break;

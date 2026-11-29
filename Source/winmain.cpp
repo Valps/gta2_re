@@ -115,6 +115,8 @@ bool gNetworkStall = false; // Buffer was exhausted and we don't received inputs
 bool bDrawNetworkDebugInfo = false;
 bool bNetworkGameStarted = false;
 
+u8 gDebugInfoShowType = 0;  // up to 2
+
 DEFINE_GLOBAL_ARRAY(u8, gSyncCheckData_6F58E0, 0x20, 0x6F58E0); // TODO: move
 DEFINE_GLOBAL(u32, gTotalNetworkTime_6F5980, 0x6F5980); // TODO: move
 DEFINE_GLOBAL(s32, gNetTimeLimit_6F573C, 0x6F573C); // TODO: move
@@ -1554,17 +1556,25 @@ void DrawNetworkDebug()
                 ypos += 20;
             }
         }
-
-        ypos += 20;//ypos = 380;
-        for (player_idx = 0; player_idx < MAX_PLAYERS; player_idx++)
+        
+        if (gDebugInfoShowType == 2)
         {
-            if (gNetPlay_7071E8.field_758_n2.field_10_players[player_idx].field_0_in_use 
-                && player_idx != gNetworkPlayerIdx_6F56C8)
+            // Show players LST
+            ypos += 20;//ypos = 380;
+            for (player_idx = 0; player_idx < MAX_PLAYERS; player_idx++)
             {
-                swprintf(tmpBuff_67BD9C, L"P%d LST: %d", (player_idx + 1), gRemoteSimTick[player_idx]);
-                gHud_2B00_706620->field_650_texts.DisplayText_5D1F50(tmpBuff_67BD9C, 10, ypos, gDebugFont_706600, 1);
-                ypos += 20;
+                if (gNetPlay_7071E8.field_758_n2.field_10_players[player_idx].field_0_in_use 
+                    && player_idx != gNetworkPlayerIdx_6F56C8)
+                {
+                    swprintf(tmpBuff_67BD9C, L"P%d LST: %d", (player_idx + 1), gRemoteSimTick[player_idx]);
+                    gHud_2B00_706620->field_650_texts.DisplayText_5D1F50(tmpBuff_67BD9C, 10, ypos, gDebugFont_706600, 1);
+                    ypos += 20;
+                }
             }
+
+            // Current Tick counter (avoid using gShow_cycle_67D6BD)
+            swprintf(tmpBuff_67BD9C, L"%d", gpRng_67AB34->get_cur_rng_41CFE0() - 1);
+            gHud_2B00_706620->field_650_texts.DisplayText_5D1F50(tmpBuff_67BD9C, 0, 460, gDebugFont_706600, 1);
         }
 
         // Stall indicator
@@ -1573,10 +1583,6 @@ void DrawNetworkDebug()
             swprintf(tmpBuff_67BD9C, L"Stall");
             gHud_2B00_706620->field_650_texts.DisplayText_5D1F50(tmpBuff_67BD9C, 300, 50, gDebugFont_706600, 1);
         }
-
-        // Current Tick counter (avoid using gShow_cycle_67D6BD)
-        swprintf(tmpBuff_67BD9C, L"%d", gpRng_67AB34->get_cur_rng_41CFE0() - 1);
-        gHud_2B00_706620->field_650_texts.DisplayText_5D1F50(tmpBuff_67BD9C, 0, 460, gDebugFont_706600, 1);
 
         // Prototype version
         swprintf(tmpBuff_67BD9C, L"Version 0.%d.%d", PROTOTYPE_VERSION, PROTOTYPE_MINOR_VERSION);
