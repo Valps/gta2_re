@@ -3456,95 +3456,75 @@ void ScriptThread::SCRCMD_SET_GANG_KILL_REACTION_50AC20()
     ScriptThread::Next_503620(gBasePtr_6F8070);
 }
 
-MATCH_FUNC(0x50acf0)
-void ScriptThread::SCRCMD_CHANGE_RESPECT_50ACF0()
+void ScriptThread::SCRCMD_PEEK_POKE()
 {
     SCR_CHANGE_GANG_RESPECT* pCmd = reinterpret_cast<SCR_CHANGE_GANG_RESPECT*>(gBasePtr_6F8070);
-    SCR_POINTER* pPointer = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
-
-    // pCmd->field_A_signed_2 = respect parameter
-
-    if ((pCmd->field_A_respect >= 101 && pCmd->field_A_respect <= 104)
-        || (pCmd->field_A_respect >= 111 && pCmd->field_A_respect <= 114))
+    SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
+    SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+    
+    switch (pCmd->field_A_respect)
     {
-        SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
-        SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+        // Peek
+        case 101:
+            pSecondVar->field_8_counter = 0;
+            pSecondVar->field_8_int8 = *(s8*)pFirstVar->field_8_counter;
+            break;
+        case 102:
+            pSecondVar->field_8_counter = 0;
+            pSecondVar->field_8_int16 = *(s16*)pFirstVar->field_8_counter;
+            break;
+        case 104:
+            pSecondVar->field_8_counter = *(s32*)pFirstVar->field_8_counter;
+            break;
         
-        switch (pCmd->field_A_respect)
-        {
-            // Peek
-            case 101:
-                pSecondVar->field_8_counter = 0;
-                pSecondVar->field_8_int8 = *(s8*)pFirstVar->field_8_counter;
-                break;
-            case 102:
-                pSecondVar->field_8_counter = 0;
-                pSecondVar->field_8_int16 = *(s16*)pFirstVar->field_8_counter;
-                break;
-            case 104:
-                pSecondVar->field_8_counter = *(s32*)pFirstVar->field_8_counter;
-                break;
-            
-            // Poke
-            case 111:
-                *(s8*)pFirstVar->field_8_counter = pSecondVar->field_8_int8;
-                break;
-            case 112:
-                *(s16*)pFirstVar->field_8_counter = pSecondVar->field_8_int16;
-                break;
-            case 114:
-                *(s32*)pFirstVar->field_8_counter = pSecondVar->field_8_counter;
-                break;
+        // Poke
+        case 111:
+            *(s8*)pFirstVar->field_8_counter = pSecondVar->field_8_int8;
+            break;
+        case 112:
+            *(s16*)pFirstVar->field_8_counter = pSecondVar->field_8_int16;
+            break;
+        case 114:
+            *(s32*)pFirstVar->field_8_counter = pSecondVar->field_8_counter;
+            break;
 
-            default:
-                break;
-        }
-    } 
-    else if (pCmd->field_A_respect == 120 || pCmd->field_A_respect == 121)
-    {
-        // no trigonometry funcs for now
+        default:
+            break;
     }
-    else if (pCmd->field_A_respect == 1000) // SCRCMD_GET_CHAR_KILLER
-    {
-        SCR_POINTER* pVictim = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
-        SCR_POINTER* pKiller = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
-        if (pVictim->field_8_char 
-            && pVictim->field_8_char->field_204_killer_id != 0
-            && pVictim->field_8_char->field_204_killer_id != (s32)pVictim->field_8_char->field_200_id) // not killed himself
-        {
-            pKiller->field_8_char = gPedManager_6787BC->PedById(pVictim->field_8_char->field_204_killer_id);
-        }
-        else
-        {
-            pKiller->field_8_char = NULL;
-        }
-    }
-    else if (pCmd->field_A_respect == 1001) // ITER_OVER_CHARS  (booleanless version)
-    {
-        SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
-        SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+    //ScriptThread::Next_503620(gBasePtr_6F8070);
+}
 
-        pSecondVar->field_8_counter = 0; // Fail or success
-        if (pFirstVar->field_8_char)
+void ScriptThread::SCRCMD_GET_CHAR_KILLER()
+{
+    SCR_CHANGE_GANG_RESPECT* pCmd = reinterpret_cast<SCR_CHANGE_GANG_RESPECT*>(gBasePtr_6F8070);
+    SCR_POINTER* pVictim = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
+    SCR_POINTER* pKiller = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+    if (pVictim->field_8_char 
+        && pVictim->field_8_char->field_204_killer_id != 0
+        && pVictim->field_8_char->field_204_killer_id != (s32)pVictim->field_8_char->field_200_id) // not killed himself
+    {
+        pKiller->field_8_char = gPedManager_6787BC->PedById(pVictim->field_8_char->field_204_killer_id);
+    }
+    else
+    {
+        pKiller->field_8_char = NULL;
+    }
+    //ScriptThread::Next_503620(gBasePtr_6F8070);
+}
+
+void ScriptThread::SCRCMD_ITER_OVER_CHARS()
+{
+    SCR_CHANGE_GANG_RESPECT* pCmd = reinterpret_cast<SCR_CHANGE_GANG_RESPECT*>(gBasePtr_6F8070);
+    SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
+    SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+
+    pSecondVar->field_8_counter = 0; // Fail or success
+    if (pFirstVar->field_8_char)
+    {
+        if (pFirstVar->field_8_char->mpNext)
         {
-            if (pFirstVar->field_8_char->mpNext)
-            {
-                pFirstVar->field_8_char = pFirstVar->field_8_char->mpNext;
-                pSecondVar->field_8_counter = 1;
-            }
-            else
-            {
-                Ped* pFirstPed = gPedPool_6787B8->field_0_pool.GetFirstUsed_4B8FD0();
-                if (pFirstPed)
-                {
-                    pFirstVar->field_8_char = pFirstPed;
-                    pSecondVar->field_8_counter = 1;
-                }
-                else
-                {
-                    pFirstVar->field_8_char = NULL;
-                }
-            }
+            pFirstVar->field_8_char = pFirstVar->field_8_char->mpNext;
+            pSecondVar->field_8_counter = 1;
         }
         else
         {
@@ -3560,39 +3540,125 @@ void ScriptThread::SCRCMD_CHANGE_RESPECT_50ACF0()
             }
         }
     }
-    else if (pCmd->field_A_respect == 1002) // ITER_OVER_NPC_CHARS  (booleanless version)
+    else
     {
-        SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
-        SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
-        
-        Ped* pIter;
-        if (pFirstVar->field_8_char)
+        Ped* pFirstPed = gPedPool_6787B8->field_0_pool.GetFirstUsed_4B8FD0();
+        if (pFirstPed)
         {
-            pIter = pFirstVar->field_8_char->mpNext;
+            pFirstVar->field_8_char = pFirstPed;
+            pSecondVar->field_8_counter = 1;
         }
         else
         {
-            pIter = gPedPool_6787B8->field_0_pool.GetFirstUsed_4B8FD0();
+            pFirstVar->field_8_char = NULL;
         }
-
-        pSecondVar->field_8_counter = 0; // Fail or success
-
-        for (; pIter; pIter = pIter->mpNext)
-        {
-            if (!pIter->is_player_41B0A0())
-            {
-                pSecondVar->field_8_counter = 1;
-                break;
-            }
-        }
-        pFirstVar->field_8_char = pIter;
     }
-    else if (pCmd->field_A_respect == 1003) // IS_CHAR_PLAYER
-    {
-        SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
-        SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+    //ScriptThread::Next_503620(gBasePtr_6F8070);
+}
 
-        if (pFirstVar->field_8_char && pFirstVar->field_8_char->is_player_41B0A0())
+void ScriptThread::SCRCMD_ITER_OVER_NPC()
+{
+    SCR_CHANGE_GANG_RESPECT* pCmd = reinterpret_cast<SCR_CHANGE_GANG_RESPECT*>(gBasePtr_6F8070);
+    SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
+    SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+    
+    Ped* pIter;
+    if (pFirstVar->field_8_char)
+    {
+        pIter = pFirstVar->field_8_char->mpNext;
+    }
+    else
+    {
+        pIter = gPedPool_6787B8->field_0_pool.GetFirstUsed_4B8FD0();
+    }
+
+    pSecondVar->field_8_counter = 0; // Fail or success
+
+    for (; pIter; pIter = pIter->mpNext)
+    {
+        if (!pIter->is_player_41B0A0())
+        {
+            pSecondVar->field_8_counter = 1;
+            break;
+        }
+    }
+    pFirstVar->field_8_char = pIter;
+    //ScriptThread::Next_503620(gBasePtr_6F8070);
+}
+
+void ScriptThread::SCRCMD_IS_CHAR_PLAYER()
+{
+    SCR_CHANGE_GANG_RESPECT* pCmd = reinterpret_cast<SCR_CHANGE_GANG_RESPECT*>(gBasePtr_6F8070);
+    SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
+    SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+
+    if (pFirstVar->field_8_char && pFirstVar->field_8_char->is_player_41B0A0())
+    {
+        pSecondVar->field_8_counter = 1;
+    }
+    else
+    {
+        pSecondVar->field_8_counter = 0;
+    }
+    //ScriptThread::Next_503620(gBasePtr_6F8070);
+}
+
+void ScriptThread::SCRCMD_SET_CHAR_INVISIBILITY()
+{
+    SCR_CHANGE_GANG_RESPECT* pCmd = reinterpret_cast<SCR_CHANGE_GANG_RESPECT*>(gBasePtr_6F8070);
+    SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
+    SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+
+    if (pFirstVar->field_8_char)
+    {
+        if (pSecondVar->field_8_counter != 0)
+        {
+            pFirstVar->field_8_char->SetInvisible(); // ON
+        }
+        else
+        {
+            pFirstVar->field_8_char->SetVisible(); // OFF
+        }
+    }
+    //ScriptThread::Next_503620(gBasePtr_6F8070);
+}
+
+void ScriptThread::SCRCMD_SET_CHAR_HEALTH()
+{
+    SCR_CHANGE_GANG_RESPECT* pCmd = reinterpret_cast<SCR_CHANGE_GANG_RESPECT*>(gBasePtr_6F8070);
+    SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
+    SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+
+    if (pFirstVar->field_8_char)
+    {
+        pFirstVar->field_8_char->set_health_4039A0(pSecondVar->field_8_counter);
+        if (pSecondVar->field_8_counter == 0)
+        {
+            pFirstVar->field_8_char->Kill_46F9D0();
+        }
+    }
+    //ScriptThread::Next_503620(gBasePtr_6F8070);
+}
+
+void ScriptThread::SCRCMD_GET_RANDOM_INT()
+{
+    SCR_CHANGE_GANG_RESPECT* pCmd = reinterpret_cast<SCR_CHANGE_GANG_RESPECT*>(gBasePtr_6F8070);
+    SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
+    SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+
+    pFirstVar->field_8_counter = gRng_6F6784.get_int_4F7AE0(pSecondVar->field_8_counter);
+    //ScriptThread::Next_503620(gBasePtr_6F8070);
+}
+
+void ScriptThread::SCRCMD_HAS_PLAYER_PRESSED_TAB_BUTTON()
+{
+    SCR_CHANGE_GANG_RESPECT* pCmd = reinterpret_cast<SCR_CHANGE_GANG_RESPECT*>(gBasePtr_6F8070);
+    SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
+    SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+
+    if (pFirstVar->field_8_char && pFirstVar->field_8_char->is_player_41B0A0())
+    {
+        if (pFirstVar->field_8_char->field_15C_player->field_81_now_special_1_pressed)
         {
             pSecondVar->field_8_counter = 1;
         }
@@ -3601,91 +3667,102 @@ void ScriptThread::SCRCMD_CHANGE_RESPECT_50ACF0()
             pSecondVar->field_8_counter = 0;
         }
     }
-    else if (pCmd->field_A_respect == 1004) // SET_CHAR_VISIBILITY
+    else
     {
-        SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
-        SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+        pSecondVar->field_8_counter = 0;
+    }
+    //ScriptThread::Next_503620(gBasePtr_6F8070);
+}
 
-        if (pFirstVar->field_8_char)
+void ScriptThread::SCRCMD_CHANGE_CHAR_REMAP2()
+{
+    SCR_CHANGE_GANG_RESPECT* pCmd = reinterpret_cast<SCR_CHANGE_GANG_RESPECT*>(gBasePtr_6F8070);
+    SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
+    SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+
+    if (pFirstVar->field_8_char != NULL)
+    {
+        pFirstVar->field_8_char->field_244_remap = static_cast<char_type>(pSecondVar->field_8_counter);
+    }
+    //ScriptThread::Next_503620(gBasePtr_6F8070);
+}
+
+void ScriptThread::SCRCMD_GIVE_PLAYER_INFINITE_AMMO()
+{
+    SCR_CHANGE_GANG_RESPECT* pCmd = reinterpret_cast<SCR_CHANGE_GANG_RESPECT*>(gBasePtr_6F8070);
+    SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
+    //SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+
+    if (pFirstVar->field_8_char != NULL && pFirstVar->field_8_char->is_player_41B0A0())
+    {
+        for (u32 i = 0; i < 28; i++)
         {
-            if (pSecondVar->field_8_counter != 0)
+            if (pFirstVar->field_8_char->field_15C_player->field_718_weapons[i]
+                && pFirstVar->field_8_char->field_15C_player->field_718_weapons[i]->field_0_ammo != 0)
             {
-                pFirstVar->field_8_char->SetInvisible(); // ON
-            }
-            else
-            {
-                pFirstVar->field_8_char->SetVisible(); // OFF
+                pFirstVar->field_8_char->field_15C_player->field_718_weapons[i]->field_0_ammo = 0xFFFF;
             }
         }
+    }
+    //ScriptThread::Next_503620(gBasePtr_6F8070);
+}
+
+MATCH_FUNC(0x50acf0)
+void ScriptThread::SCRCMD_CHANGE_RESPECT_50ACF0()
+{
+    SCR_CHANGE_GANG_RESPECT* pCmd = reinterpret_cast<SCR_CHANGE_GANG_RESPECT*>(gBasePtr_6F8070);
+    SCR_POINTER* pPointer = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+
+    // pCmd->field_A_signed_2 = respect parameter
+
+    if ((pCmd->field_A_respect >= 101 && pCmd->field_A_respect <= 104)
+        || (pCmd->field_A_respect >= 111 && pCmd->field_A_respect <= 114))
+    {
+        ScriptThread::SCRCMD_PEEK_POKE();
+    } 
+    else if (pCmd->field_A_respect == 120 || pCmd->field_A_respect == 121)
+    {
+        // no trigonometry funcs for now
+    }
+    else if (pCmd->field_A_respect == 1000) // SCRCMD_GET_CHAR_KILLER
+    {
+        ScriptThread::SCRCMD_GET_CHAR_KILLER();
+    }
+    else if (pCmd->field_A_respect == 1001) // ITER_OVER_CHARS  (booleanless version)
+    {
+        ScriptThread::SCRCMD_ITER_OVER_CHARS();
+    }
+    else if (pCmd->field_A_respect == 1002) // ITER_OVER_NPC  (booleanless version)
+    {
+        ScriptThread::SCRCMD_ITER_OVER_NPC();
+    }
+    else if (pCmd->field_A_respect == 1003) // IS_CHAR_PLAYER
+    {
+        ScriptThread::SCRCMD_IS_CHAR_PLAYER();
+    }
+    else if (pCmd->field_A_respect == 1004) // SET_CHAR_VISIBILITY
+    {
+        ScriptThread::SCRCMD_SET_CHAR_INVISIBILITY();
     }
     else if (pCmd->field_A_respect == 1005) // SET_CHAR_HEALTH
     {
-        SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
-        SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
-
-        if (pFirstVar->field_8_char)
-        {
-            pFirstVar->field_8_char->set_health_4039A0(pSecondVar->field_8_counter);
-            if (pSecondVar->field_8_counter == 0)
-            {
-                pFirstVar->field_8_char->Kill_46F9D0();
-            }
-        }
+        ScriptThread::SCRCMD_SET_CHAR_HEALTH();
     }
     else if (pCmd->field_A_respect == 1006) // GET_RANDOM_INT
     {
-        SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
-        SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
-
-        pFirstVar->field_8_counter = gRng_6F6784.get_int_4F7AE0(pSecondVar->field_8_counter);
+        ScriptThread::SCRCMD_GET_RANDOM_INT();
     }
     else if (pCmd->field_A_respect == 1007) // HAS_PLAYER_PRESSED_TAB_BUTTON
     {
-        SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
-        SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
-
-        if (pFirstVar->field_8_char && pFirstVar->field_8_char->is_player_41B0A0())
-        {
-            if (pFirstVar->field_8_char->field_15C_player->field_81_now_special_1_pressed)
-            {
-                pSecondVar->field_8_counter = 1;
-            }
-            else
-            {
-                pSecondVar->field_8_counter = 0;
-            }
-        }
-        else
-        {
-            pSecondVar->field_8_counter = 0;
-        }
+        ScriptThread::SCRCMD_HAS_PLAYER_PRESSED_TAB_BUTTON();
     }
     else if (pCmd->field_A_respect == 1008) // CHANGE_CHAR_REMAP (with variable remap)
     {
-        SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
-        SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
-
-        if (pFirstVar->field_8_char != NULL)
-        {
-            pFirstVar->field_8_char->field_244_remap = static_cast<char_type>(pSecondVar->field_8_counter);
-        }
+        ScriptThread::SCRCMD_CHANGE_CHAR_REMAP2();
     }
     else if (pCmd->field_A_respect == 1009) // GIVE_PLAYER_INFINITE_AMMO
     {
-        SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
-        //SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
-
-        if (pFirstVar->field_8_char != NULL && pFirstVar->field_8_char->is_player_41B0A0())
-        {
-            for (u32 i = 0; i < 28; i++)
-            {
-                if (pFirstVar->field_8_char->field_15C_player->field_718_weapons[i]
-                    && pFirstVar->field_8_char->field_15C_player->field_718_weapons[i]->field_0_ammo != 0)
-                {
-                    pFirstVar->field_8_char->field_15C_player->field_718_weapons[i]->field_0_ammo = 0xFFFF;
-                }
-            }
-        }
+        ScriptThread::SCRCMD_GIVE_PLAYER_INFINITE_AMMO();
     }
     else
     {

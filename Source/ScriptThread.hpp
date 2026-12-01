@@ -1157,6 +1157,18 @@ class ScriptThread
     EXPORT void DisableBasicKfsFromSave_511CD0();
     EXPORT ~ScriptThread();
 
+    void SCRCMD_PEEK_POKE();
+    void SCRCMD_GET_CHAR_KILLER();
+    void SCRCMD_ITER_OVER_CHARS();
+    void SCRCMD_ITER_OVER_NPC();
+    void SCRCMD_IS_CHAR_PLAYER();
+    void SCRCMD_SET_CHAR_INVISIBILITY();
+    void SCRCMD_SET_CHAR_HEALTH();
+    void SCRCMD_GET_RANDOM_INT();
+    void SCRCMD_HAS_PLAYER_PRESSED_TAB_BUTTON();
+    void SCRCMD_CHANGE_CHAR_REMAP2();
+    void SCRCMD_GIVE_PLAYER_INFINITE_AMMO();
+
     ScriptThread* mpNext;
     u16 field_4_next_cmd;
     char_type field_6_flags;
