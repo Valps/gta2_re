@@ -3707,6 +3707,22 @@ void ScriptThread::SCRCMD_GIVE_PLAYER_INFINITE_AMMO()
     //ScriptThread::Next_503620(gBasePtr_6F8070);
 }
 
+void ScriptThread::SCRCMD_ADD_TO_TEAM()
+{
+    SCR_CHANGE_GANG_RESPECT* pCmd = reinterpret_cast<SCR_CHANGE_GANG_RESPECT*>(gBasePtr_6F8070);
+    SCR_POINTER* pCharVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
+    SCR_POINTER* pTeamVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+
+    if (pCharVar->field_8_char)
+    {
+        if (pTeamVar->field_8_counter != -1)
+        {
+            pCharVar->field_8_char->field_294_team_idx = (s8)pTeamVar->field_8_counter;
+        }
+    }
+    //ScriptThread::Next_503620(gBasePtr_6F8070);
+}
+
 MATCH_FUNC(0x50acf0)
 void ScriptThread::SCRCMD_CHANGE_RESPECT_50ACF0()
 {
@@ -3763,6 +3779,10 @@ void ScriptThread::SCRCMD_CHANGE_RESPECT_50ACF0()
     else if (pCmd->field_A_respect == 1009) // GIVE_PLAYER_INFINITE_AMMO
     {
         ScriptThread::SCRCMD_GIVE_PLAYER_INFINITE_AMMO();
+    }
+    else if (pCmd->field_A_respect == 1010) // ADD_TO_TEAM
+    {
+        ScriptThread::SCRCMD_ADD_TO_TEAM();
     }
     else
     {

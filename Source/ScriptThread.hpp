@@ -1168,6 +1168,7 @@ class ScriptThread
     void SCRCMD_HAS_PLAYER_PRESSED_TAB_BUTTON();
     void SCRCMD_CHANGE_CHAR_REMAP2();
     void SCRCMD_GIVE_PLAYER_INFINITE_AMMO();
+    void SCRCMD_ADD_TO_TEAM();
 
     ScriptThread* mpNext;
     u16 field_4_next_cmd;
