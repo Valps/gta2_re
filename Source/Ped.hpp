@@ -961,6 +961,7 @@ class Ped
     s32 field_288_threat_search;
     s32 field_28C_threat_reaction;
     s32 field_290_death_cause; // ped_death_cause
+    s8 field_294_team_idx;
 };
 GTA2_ASSERT_SIZEOF_ALWAYS(Ped, 0x294)
 

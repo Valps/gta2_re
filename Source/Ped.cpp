@@ -706,6 +706,7 @@ void Ped::Reset_45AFC0()
     field_21C_bf.bForcedOutOfTaxi = false;
     field_260_wait_counter = 0;
     field_224_bf.bDropsWeaponOnDeath = true;
+    field_294_team_idx = -1;
 }
 
 MATCH_FUNC(0x45b440)
@@ -2059,6 +2060,11 @@ bool Ped::HandlePedHitByObject_45D000(Object* pObj)
             pBlamedPed = gPedManager_6787BC->PedById(ped_id);
             if (pBlamedPed)
             {
+                if (field_294_team_idx != -1 && pBlamedPed->field_294_team_idx == field_294_team_idx)
+                {
+                    return true;
+                }
+
                 if (pBlamedPed->IsPedAThreat_Inline_465D00(this) || this == pBlamedPed->field_14C_internal_target_ped)
                 {
                     if (pBlamedPed->field_21C_bf.bWeaponChosen)
