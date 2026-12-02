@@ -1169,6 +1169,7 @@ class ScriptThread
     void SCRCMD_CHANGE_CHAR_REMAP2();
     void SCRCMD_GIVE_PLAYER_INFINITE_AMMO();
     void SCRCMD_ADD_TO_TEAM();
+    void SCRCMD_REMOVE_TEAM();
 
     ScriptThread* mpNext;
     u16 field_4_next_cmd;
