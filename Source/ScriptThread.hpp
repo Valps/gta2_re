@@ -1171,6 +1171,7 @@ class ScriptThread
     void SCRCMD_ADD_TO_TEAM();
     void SCRCMD_REMOVE_TEAM();
     void SCRCMD_SET_CHAR_ON_FIRE();
+    void SCRCMD_SET_PLAYER_ARROW_INVISIBILITY();
 
     ScriptThread* mpNext;
     u16 field_4_next_cmd;

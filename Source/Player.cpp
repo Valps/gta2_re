@@ -2957,6 +2957,7 @@ Player::Player(u8 player_idx)
     SetDeathType_434950(0);
     field_83C_player_name[0] = 0;
     field_78A_show_quit_message = false;
+    bHid_multiplayer_arrow = false;
 }
 
 MATCH_FUNC(0x56A940)

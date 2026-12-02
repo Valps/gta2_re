@@ -437,6 +437,7 @@ class Player
     s32 field_834_unused;
     s32 field_838_chat_text_idx;
     wchar_t field_83C_player_name[16];
+    bool bHid_multiplayer_arrow;
 };
 
 // 9.6f 0x434B60

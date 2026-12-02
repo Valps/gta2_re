@@ -1052,6 +1052,11 @@ void Hud_Arrow_7C_Array::DrawArrows_5D0E90()
                 field_0_array[i].field_18_targets.field_18_primary_target.GetTargetPlayer_4C6F30()->GetPlayerPed_41D020() == NULL ||
                 field_0_array[i].field_18_targets.field_18_primary_target.GetTargetPlayer_4C6F30()->GetPlayerPed_41D020()->field_21C_bf.bInvisible == 0)
             {
+                if (field_0_array[i].field_18_targets.field_18_primary_target.GetTargetPlayer_4C6F30()
+                    && field_0_array[i].field_18_targets.field_18_primary_target.GetTargetPlayer_4C6F30()->bHid_multiplayer_arrow)
+                {
+                    continue;
+                }
                 field_0_array[i].DrawArrow_5D0C90();
             }
         }
