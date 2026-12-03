@@ -3776,6 +3776,42 @@ void ScriptThread::SCRCMD_SET_PLAYER_ARROW_INVISIBILITY()
     //ScriptThread::Next_503620(gBasePtr_6F8070);
 }
 
+void ScriptThread::SCRCMD_GET_CLOSEST_PLAYER_TO_CHAR()
+{
+    SCR_CHANGE_GANG_RESPECT* pCmd = reinterpret_cast<SCR_CHANGE_GANG_RESPECT*>(gBasePtr_6F8070);
+    SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
+    SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+    Ped* pClosestPlayerPed = NULL;
+
+    if (pFirstVar->field_8_char)
+    {
+        Fix16 char_x = pFirstVar->field_8_char->field_1AC_cam.x;
+        Fix16 char_y = pFirstVar->field_8_char->field_1AC_cam.y;
+        Fix16 lowest_distance(9999);
+        
+        Player* pIter;
+        for (pIter = gGame_0x40_67E008->IterateFirstPlayer_4B9CD0(); pIter; pIter = gGame_0x40_67E008->IterateNextPlayer_4B9D10())
+        {
+            Ped* pPedIter = pIter->GetPlayerPed_41D020();
+            if (pPedIter && pPedIter != pFirstVar->field_8_char)
+            {
+                Fix16 iter_y = pIter->field_2C4_player_ped->field_1AC_cam.y;
+                Fix16 y_abs = Fix16::Abs(iter_y - char_y);
+                Fix16 iter_x = pIter->field_2C4_player_ped->field_1AC_cam.x;
+                Fix16 x_abs = Fix16::Abs(iter_x - char_x);
+                Fix16 taxicab_distance = x_abs + y_abs; //  taxicab geometry
+                if (taxicab_distance < lowest_distance)
+                {
+                    lowest_distance = taxicab_distance;
+                    pClosestPlayerPed = pPedIter;
+                }
+            }
+        }
+    }
+    pSecondVar->field_8_char = pClosestPlayerPed;
+    //ScriptThread::Next_503620(gBasePtr_6F8070);
+}
+
 MATCH_FUNC(0x50acf0)
 void ScriptThread::SCRCMD_CHANGE_RESPECT_50ACF0()
 {
@@ -3848,6 +3884,10 @@ void ScriptThread::SCRCMD_CHANGE_RESPECT_50ACF0()
     else if (pCmd->field_A_respect == 1013) // SET_PLAYER_ARROW_INVISIBILITY
     {
         ScriptThread::SCRCMD_SET_PLAYER_ARROW_INVISIBILITY();
+    }
+    else if (pCmd->field_A_respect == 1014) // GET_CLOSEST_PLAYER_TO_CHAR
+    {
+        ScriptThread::SCRCMD_GET_CLOSEST_PLAYER_TO_CHAR();
     }
     else
     {
