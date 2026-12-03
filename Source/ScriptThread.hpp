@@ -1173,6 +1173,7 @@ class ScriptThread
     void SCRCMD_SET_CHAR_ON_FIRE();
     void SCRCMD_SET_PLAYER_ARROW_INVISIBILITY();
     void SCRCMD_GET_CLOSEST_PLAYER_TO_CHAR();
+    void SCRCMD_SET_FAST_RELOAD();
 
     ScriptThread* mpNext;
     u16 field_4_next_cmd;

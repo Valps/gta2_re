@@ -3812,6 +3812,34 @@ void ScriptThread::SCRCMD_GET_CLOSEST_PLAYER_TO_CHAR()
     //ScriptThread::Next_503620(gBasePtr_6F8070);
 }
 
+void ScriptThread::SCRCMD_SET_FAST_RELOAD()
+{
+    SCR_CHANGE_GANG_RESPECT* pCmd = reinterpret_cast<SCR_CHANGE_GANG_RESPECT*>(gBasePtr_6F8070);
+    SCR_POINTER* pFirstVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_8_param_1));
+    SCR_POINTER* pSecondVar = static_cast<SCR_POINTER*>(gScriptManager_6F8060->GetBasePointer_512770(pCmd->field_C_param_2));
+
+    if (pFirstVar->field_8_char)
+    {
+        if (pFirstVar->field_8_char->is_player_41B0A0())
+        {
+            if (pSecondVar->field_8_counter != 0)
+            {
+                pFirstVar->field_8_char->field_15C_player->field_6F4_power_up_timers[power_up_indices::DoubleDamage_7] = 0xFFFF;
+            }
+            else
+            {
+                pFirstVar->field_8_char->field_15C_player->field_6F4_power_up_timers[power_up_indices::DoubleDamage_7] = 0;
+            }
+        }
+        else
+        {
+            // TODO
+        }
+        
+    }
+    //ScriptThread::Next_503620(gBasePtr_6F8070);
+}
+
 MATCH_FUNC(0x50acf0)
 void ScriptThread::SCRCMD_CHANGE_RESPECT_50ACF0()
 {
@@ -3888,6 +3916,10 @@ void ScriptThread::SCRCMD_CHANGE_RESPECT_50ACF0()
     else if (pCmd->field_A_respect == 1014) // GET_CLOSEST_PLAYER_TO_CHAR
     {
         ScriptThread::SCRCMD_GET_CLOSEST_PLAYER_TO_CHAR();
+    }
+    else if (pCmd->field_A_respect == 1015) // SET_FAST_RELOAD
+    {
+        ScriptThread::SCRCMD_SET_FAST_RELOAD();
     }
     else
     {
