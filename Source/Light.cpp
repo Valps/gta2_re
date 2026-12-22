@@ -2,6 +2,7 @@
 #include "Globals.hpp"
 #include "crt_stubs.hpp"
 #include "gbh_graphics.hpp"
+#include "ChaosMod.hpp"
 #include <stdlib.h>
 
 DEFINE_GLOBAL(Light**, gLightGrid_6F5400, 0x6F5400) ;
@@ -133,7 +134,15 @@ void __stdcall LightGrid::SubmitLightsInArea_4D6E50(s32 min_x, s32 min_y, s32 ma
                 sLight.field_4_x = pLight->field_4_x.ToFloat();
                 sLight.field_8_y = pLight->field_8_y.ToFloat();
                 sLight.field_C_z = pLight->field_C_z.ToFloat();
-                sLight.field_10_colour = pLight->field_10_argb;
+
+                if (gChaosManager->mEffects[ChaosEffectsEnum::all_lights_purple_4].bStatus)
+                {
+                    sLight.field_10_colour = (pLight->field_10_argb & 0xFF000000) | 0x00AA00AA;
+                }
+                else
+                {
+                    sLight.field_10_colour = pLight->field_10_argb;
+                }
                 pgbh_AddLight(&sLight);
                 pLight = pLight->field_20_pGridNext;
             }

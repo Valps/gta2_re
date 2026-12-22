@@ -10,7 +10,7 @@ enum
     explode_all_cars_onscreen_1 = 1,
     electrocute_all_npcs_2 = 2,
     claude_is_among_us_3 = 3,
-
+    all_lights_purple_4 = 4,
 
     num_of_effects,
 };
@@ -69,6 +69,7 @@ class ChaosManager
     void ExplodeAllCarsOnScreen();
     void ElectrocuteAllNpcs();
     void ZoomPlayerSprite();
+    void AllLightsPurple();
 
     bool mIsActive;
     u16 mOnTime;

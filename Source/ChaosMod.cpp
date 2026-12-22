@@ -122,6 +122,16 @@ void ChaosManager::ElectrocuteAllNpcs()
     DrawEffectBriefText(L"Shock all NPCs");
 }
 
+void ChaosManager::AllLightsPurple()
+{
+    u32 i = ChaosEffectsEnum::all_lights_purple_4;
+    mEffects[i].bStatus = true;
+    mEffects[i].mEffectType = EffectType::Temporary_1;
+    mEffects[i].mTimer = 30 * 30;
+
+    DrawEffectBriefText(L"Welcome to Twisted Treeline");
+}
+
 void ChaosManager::ZoomPlayerSprite()
 {
     Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
@@ -162,6 +172,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::claude_is_among_us_3:
                 ZoomPlayerSprite();
+                break;
+            case ChaosEffectsEnum::all_lights_purple_4:
+                AllLightsPurple();
                 break;
         }
         
