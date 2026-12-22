@@ -2,13 +2,27 @@
 
 #include "Function.hpp"
 
-namespace ChaosEffects
+namespace ChaosEffectsEnum
 {
 enum
 {
     increase_wanted_level_0 = 0,
     explode_all_cars_onscreen_1 = 1,
     electrocute_all_npcs_2 = 2,
+    claude_is_among_us_3 = 3,
+
+
+    num_of_effects,
+};
+}
+
+namespace EffectType
+{
+enum
+{
+    Poke_0 = 0,
+    Temporary_1 = 1,
+    Permanent_2 = 2,
 };
 }
 
@@ -17,13 +31,19 @@ struct ChaosSettings
     ChaosSettings()
     {
         mActived = true;
-        //mOnTimeSeconds = 60;
         mWaitTimeSeconds = 10;
     }
 
     bool mActived;
-    //u16 mOnTimeSeconds;
     u16 mWaitTimeSeconds;
+};
+
+struct ChaosEffect
+{
+    bool bStatus;
+    u16 mEffectType;      // EffectType
+    s16 mTimer;
+    s32 mBackupValue;     // used to restore to previous value
 };
 
 struct ChaosEffectsStatus
@@ -40,17 +60,21 @@ class ChaosManager
     void SetupChaosManager();
     void Service();
 
+    void KeepEffect(u16 effect_idx);
+    void DeactivateEffect(u16 effect_idx);
+
     void IncreaseWantedLevel();
     void ExplodeAllCarsOnScreen();
     void ElectrocuteAllNpcs();
+    void ZoomPlayerSprite();
 
     bool mIsActive;
     u16 mOnTime;
     u16 mWaitTime;   // time between activations
-    u16 mCurrTime;   // time remaining to activate
+    s16 mCurrTime;   // time remaining to activate
     s32 mPagerIdx;
 
-
+    ChaosEffect mEffects[ChaosEffectsEnum::num_of_effects];
 };
 
 extern ChaosSettings gChaosSettings;

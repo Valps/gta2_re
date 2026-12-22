@@ -20,6 +20,42 @@ ChaosManager::~ChaosManager()
 
 }
 
+void ChaosManager::KeepEffect(u16 effect_idx)
+{
+    switch (effect_idx)
+    {
+        case ChaosEffectsEnum::claude_is_among_us_3:
+            Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
+            if (pPlayerPed && pPlayerPed->field_168_game_object)
+            {
+                Sprite* pSprt = pPlayerPed->field_168_game_object->field_80_sprite_ptr;
+                if (pSprt)
+                {
+                    pSprt->field_38_zoom = 4;
+                }
+            }
+            break;
+    }
+}
+
+void ChaosManager::DeactivateEffect(u16 effect_idx)
+{
+    switch (effect_idx)
+    {
+        case ChaosEffectsEnum::claude_is_among_us_3:
+            Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
+            if (pPlayerPed && pPlayerPed->field_168_game_object)
+            {
+                Sprite* pSprt = pPlayerPed->field_168_game_object->field_80_sprite_ptr;
+                if (pSprt)
+                {
+                    pSprt->field_38_zoom = mEffects[effect_idx].mBackupValue;
+                }
+            }
+            break;
+    }
+}
+
 void ChaosManager::SetupChaosManager()
 {
     mIsActive = gChaosSettings.mActived;
@@ -27,6 +63,15 @@ void ChaosManager::SetupChaosManager()
     mCurrTime = mWaitTime * 30;
 
     mPagerIdx = gHud_2B00_706620->field_620_pagers.CreateTimer_5D31F0(mWaitTime);
+
+    // Clear effects
+    for (u32 i = 0; i < GTA2_COUNTOF(mEffects); i++)
+    {
+        mEffects[i].bStatus = false;
+        mEffects[i].mEffectType = EffectType::Poke_0;
+        mEffects[i].mTimer = 0;
+        mEffects[i].mBackupValue = 0;
+    }
 }
 
 void ChaosManager::IncreaseWantedLevel()
@@ -64,23 +109,44 @@ void ChaosManager::ElectrocuteAllNpcs()
     }
 }
 
+void ChaosManager::ZoomPlayerSprite()
+{
+    Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
+    if (pPlayerPed && pPlayerPed->field_168_game_object 
+        && pPlayerPed->field_168_game_object->field_80_sprite_ptr)
+    {
+        if (!mEffects[ChaosEffectsEnum::claude_is_among_us_3].bStatus)
+        {
+            mEffects[ChaosEffectsEnum::claude_is_among_us_3].mBackupValue = pPlayerPed->field_168_game_object->field_80_sprite_ptr->field_38_zoom;
+        }
+        pPlayerPed->field_168_game_object->field_80_sprite_ptr->field_38_zoom = 4;
+    }
+
+    mEffects[ChaosEffectsEnum::claude_is_among_us_3].bStatus = true;
+    mEffects[ChaosEffectsEnum::claude_is_among_us_3].mEffectType = EffectType::Temporary_1;
+    mEffects[ChaosEffectsEnum::claude_is_among_us_3].mTimer = 15 * 30;
+}
+
 void ChaosManager::Service()
 {
     mCurrTime--;
     if (!mCurrTime)
     {
         // Activate a random effect
-        s16 random = gRng_6F6784.get_int_4F7AE0(3); // TODO: automatize the size
-        switch (random)
+        s16 effect_type = gRng_6F6784.get_int_4F7AE0(ChaosEffectsEnum::num_of_effects);
+        switch (effect_type)
         {
-            case ChaosEffects::increase_wanted_level_0:
+            case ChaosEffectsEnum::increase_wanted_level_0:
                 IncreaseWantedLevel();
                 break;
-            case ChaosEffects::explode_all_cars_onscreen_1:
+            case ChaosEffectsEnum::explode_all_cars_onscreen_1:
                 ExplodeAllCarsOnScreen();
                 break;
-            case ChaosEffects::electrocute_all_npcs_2:
+            case ChaosEffectsEnum::electrocute_all_npcs_2:
                 ElectrocuteAllNpcs();
+                break;
+            case ChaosEffectsEnum::claude_is_among_us_3:
+                ZoomPlayerSprite();
                 break;
         }
         
@@ -89,5 +155,21 @@ void ChaosManager::Service()
         mCurrTime = mWaitTime * 30;
     }
 
-    // TODO: handle temporary effects
+    // handle temporary effects
+    for (u32 i = 0; i < GTA2_COUNTOF(mEffects); i++)
+    {
+        if (mEffects[i].bStatus && mEffects[i].mEffectType == EffectType::Temporary_1)
+        {
+            if (mEffects[i].mTimer > 0)
+            {
+                KeepEffect(i);
+                mEffects[i].mTimer--;
+            }
+            else
+            {
+                DeactivateEffect(i);
+                mEffects[i].bStatus = false;
+            }
+        }
+    }
 }
