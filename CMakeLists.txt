@@ -258,6 +258,8 @@ set(gta2_lib_src
   Source/Weapon.cpp
   Source/ImGuiDebug.hpp
   Source/ImGuiDebug.cpp
+  Source/ChaosMod.hpp
+  Source/ChaosMod.cpp
 )
 
 # global include dirs

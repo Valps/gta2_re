@@ -67,6 +67,8 @@
 #include "TextTable.hpp"
 #include "winmain.hpp"
 
+#include "ChaosMod.hpp"
+
 DEFINE_GLOBAL_INIT(Fix16, kFpFive_67DECC, Fix16(5), 0x67DECC);
 DEFINE_GLOBAL_INIT(Fix16, kFpFive_67DFB4, kFpFive_67DECC, 0x67DFB4);
 EXTERN_GLOBAL(NetworkGameSettings, gNetworkGameSettings_707098);
@@ -316,6 +318,8 @@ void Game::BootGame_4B8EB0()
     }
     gPublicTransport_181C_6FF1D4->SpawnTrainsFromStations_578860(); // trains?
 
+    gChaosManager->SetupChaosManager();
+
     for (s32 i = 0; i < field_23_num_players; i++)
     {
         field_4_players[i]->InitializePlayerState_569CB0();
@@ -529,6 +533,8 @@ void Game::UpdateGame_4B9410()
     gpRng_67AB34->AdvanceCycle_48B900(); // rng
     gDoor_4D4_67BD2C->DoorsService_49D460();
     gFirefighterPool_54_67D4C0->FireEnginesService_4A85F0(); // fire engines
+
+    gChaosManager->Service();
 
     if (!bExplodingScoresOff_67D4FB)
     {
@@ -1253,6 +1259,12 @@ Game::Game(u8 max_players, s8 player_idx)
     if (!bSkip_audio_67D6BE)
     {
         gRoot_sound_66B038.InitMusicAndCopRadio_40F010();
+    }
+
+    gChaosManager = new ChaosManager(); // ctor call
+    if (!gChaosManager)
+    {
+        FatalError_4A38C0(Gta2Error::OutOfMemoryNewOperator, "C:\\Splitting\\Gta2\\Source\\game.cpp", 1860);
     }
 }
 
