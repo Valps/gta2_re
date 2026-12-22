@@ -20,6 +20,14 @@ ChaosManager::~ChaosManager()
 
 }
 
+void ChaosManager::DrawEffectBriefText(const wchar_t* pText)
+{
+    // TODO: temporary. Probably needs to implement its own HUD text
+    gHud_2B00_706620->field_1080_pickup_text.field_0_timer = 90;
+    wcscpy(gHud_2B00_706620->field_1080_pickup_text.field_2_str, pText);
+    gHud_2B00_706620->field_1080_pickup_text.CalcTextWidth_5D53E0();
+}
+
 void ChaosManager::KeepEffect(u16 effect_idx)
 {
     switch (effect_idx)
@@ -81,6 +89,7 @@ void ChaosManager::IncreaseWantedLevel()
     {
         gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped->set_wanted_star_count_46F070(curr_wanted_level + 1);
     }
+    DrawEffectBriefText(L"Increase Wanted Level");
 }
 
 void ChaosManager::ExplodeAllCarsOnScreen()
@@ -93,6 +102,8 @@ void ChaosManager::ExplodeAllCarsOnScreen()
             pCarIter->HandleCarExplosion_43D840(explosion_type::item_19);
         }
     }
+
+    DrawEffectBriefText(L"Explode all cars");
 }
 
 void ChaosManager::ElectrocuteAllNpcs()
@@ -107,6 +118,8 @@ void ChaosManager::ElectrocuteAllNpcs()
             }
         }
     }
+
+    DrawEffectBriefText(L"Shock all NPCs");
 }
 
 void ChaosManager::ZoomPlayerSprite()
@@ -125,6 +138,8 @@ void ChaosManager::ZoomPlayerSprite()
     mEffects[ChaosEffectsEnum::claude_is_among_us_3].bStatus = true;
     mEffects[ChaosEffectsEnum::claude_is_among_us_3].mEffectType = EffectType::Temporary_1;
     mEffects[ChaosEffectsEnum::claude_is_among_us_3].mTimer = 15 * 30;
+
+    DrawEffectBriefText(L"Claude is Among Us");
 }
 
 void ChaosManager::Service()
