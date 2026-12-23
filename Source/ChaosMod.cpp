@@ -10,6 +10,8 @@
 ChaosManager* gChaosManager;
 ChaosSettings gChaosSettings;
 
+Fix16 gCamMargin = Fix16(3);
+
 ChaosManager::ChaosManager()
 {
     
@@ -96,10 +98,14 @@ void ChaosManager::ExplodeAllCarsOnScreen()
 {
     for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
     {
-        if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6 
-            && gGame_0x40_67E008->IsSpriteInAnyPlayerView_4B9890(pCarIter->GetSprite_440840(), 1))
+        if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6)
         {
-            pCarIter->HandleCarExplosion_43D840(explosion_type::item_19);
+            Sprite* pSprt = pCarIter->GetSprite_440840();
+            if (gGame_0x40_67E008->IsSpriteInAnyPlayerView_4B9890(pSprt, 1)
+                || gGame_0x40_67E008->IsSpriteInBoundsOrFollowedByAnyPlayer_4B9830(pSprt, gCamMargin))
+            {
+                pCarIter->HandleCarExplosion_43D840(explosion_type::item_19);
+            }
         }
     }
 
@@ -110,11 +116,16 @@ void ChaosManager::ElectrocuteAllNpcs()
 {
     for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
     {
-        if (pPedIter->field_168_game_object && gGame_0x40_67E008->IsSpriteInAnyPlayerView_4B9890(pPedIter->GetSprite_46DF50(), 1))
+        if (pPedIter->field_168_game_object)
         {
-            if (!pPedIter->is_player_41B0A0())  // && !pPedIter->isDead_403B60()
+            Sprite* pSprt = pPedIter->GetSprite_46DF50();
+            if (gGame_0x40_67E008->IsSpriteInAnyPlayerView_4B9890(pSprt, 1)
+                || gGame_0x40_67E008->IsSpriteInBoundsOrFollowedByAnyPlayer_4B9830(pSprt, gCamMargin))
             {
-                pPedIter->field_210_shock_counter = pPedIter->field_212_electrocution_threshold;
+                if (!pPedIter->is_player_41B0A0())  // && !pPedIter->isDead_403B60()
+                {
+                    pPedIter->field_210_shock_counter = pPedIter->field_212_electrocution_threshold;
+                }
             }
         }
     }
