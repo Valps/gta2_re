@@ -6,7 +6,10 @@
 #include "Police.hpp"
 #include "Char_Pool.hpp"
 #include "Object_5C.hpp"
+#include "Police.hpp"
+#include "sound_obj.hpp"
 #include "explosion_type.hpp"
+#include "voice_line.hpp"
 #include "ChaosModConfigs.hpp"
 
 ChaosManager* gChaosManager;
@@ -216,6 +219,10 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::martial_law_9:
+            gPolice_7B8_6FEE40->field_65C_highest_crew_type_in_pursuit = crew_type::army_6;
+            break;
     }
 }
 
@@ -248,6 +255,19 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
         case ChaosEffectsEnum::rotate_hud_8:
             kAngZero_706610 = Ang16(0);
             break;
+
+        case ChaosEffectsEnum::martial_law_9:
+            gPolice_7B8_6FEE40->field_65C_highest_crew_type_in_pursuit = crew_type::police_3; //mEffects[effect_idx].mBackupValue;
+            for (u8 i = 0; i < 4; i++)
+            {
+                PolicePursuitTarget* pPursuitTarget = &gPolice_7B8_6FEE40->field_464_pursuit_targets[i];
+                if (pPursuitTarget->field_0_criminal_ped == gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped)
+                {
+                    pPursuitTarget->field_4_wanted_level = pPursuitTarget->field_0_criminal_ped->get_wanted_star_count_46EF00();
+                }
+            }
+            //gRoot_sound_66B038.PlayVoice_40F090(voice_line::raceover_33);
+            break;
     }
 }
 
@@ -255,6 +275,7 @@ void ChaosManager::ManageDisabledEffects()
 {
     // Provisional function, may be used later
     mEffects[ChaosEffectsEnum::explode_all_cars_onscreen_1].bForceDisable = true;
+    mEffects[ChaosEffectsEnum::multiplayer_lag_7].bForceDisable = true;
 }
 
 void ChaosManager::SetupChaosManager()
@@ -415,6 +436,22 @@ void ChaosManager::StartRotatingHUD()
     DrawEffectBriefText(L"Rotate HUD");
 }
 
+void ChaosManager::DoMartialLaw()
+{
+    if (!mEffects[ChaosEffectsEnum::martial_law_9].bStatus)
+    {
+        mEffects[ChaosEffectsEnum::martial_law_9].mBackupValue = gPolice_7B8_6FEE40->field_65C_highest_crew_type_in_pursuit;
+    }
+
+    mEffects[ChaosEffectsEnum::martial_law_9].bStatus = true;
+    mEffects[ChaosEffectsEnum::martial_law_9].mEffectType = EffectType::Temporary_1;
+    mEffects[ChaosEffectsEnum::martial_law_9].mTimer = GetScaledTiming(gMartialLawSeconds) * 30;
+
+    gPolice_7B8_6FEE40->field_65C_highest_crew_type_in_pursuit = crew_type::army_6;
+
+    DrawEffectBriefText(L"Martial Law");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -456,6 +493,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::rotate_hud_8:
                 StartRotatingHUD();
+                break;
+            case ChaosEffectsEnum::martial_law_9:
+                DoMartialLaw();
                 break;
         }
 

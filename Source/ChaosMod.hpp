@@ -18,6 +18,7 @@ enum
     fire_and_water_6 = 6,
     multiplayer_lag_7 = 7,
     rotate_hud_8 = 8,
+    martial_law_9 = 9,
 
     num_of_effects,
 };
@@ -87,6 +88,7 @@ class ChaosManager
     void FireAndWater();
     void SetLowFPS();
     void StartRotatingHUD();
+    void DoMartialLaw();
 
     inline bool IsActive(s32 effect_id)
     {
