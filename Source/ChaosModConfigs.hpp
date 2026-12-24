@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "fix16.hpp"
 
 // Timing
 
@@ -11,5 +12,7 @@ s16 gAirRaidAlarmTime = 75;
 s16 gAirRaidExplosionTimeDur = 100;
 s16 gAirRaidRadius = 4;
 u16 gAirRaidFramesBetweenShells = 10;
+Fix16 gAirRaidShellingPosWeight_Car = Fix16(0.38f);  // bias towards the initial (siren) position
+Fix16 gAirRaidShellingPosWeight_Foot = Fix16(0.8f);  // bias towards the initial (siren) position
 
 u16 gFireAndWaterSeconds = 60;

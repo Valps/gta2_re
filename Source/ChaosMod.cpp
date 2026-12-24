@@ -17,6 +17,15 @@ Fix16 gCamMargin = Fix16(3);
 Fix16_Vec gAirRaidCentralCoords;
 Fix16 gNPCRadiusScare = Fix16(5);
 
+bool bWasPlayerOnCarOnActivation = false;
+
+// Average the position using a weight
+Fix16 GetAveragePosition(Fix16 x1, Fix16 x2, Fix16 weight)
+{
+    Fix16 compl_weight = Fix16(1) - weight;
+    return (x1 * weight) + (x2 * compl_weight);
+}
+
 void ScareAllDrivers(Fix16 x, Fix16 y, Fix16 z)
 {
     for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
@@ -150,8 +159,26 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
                     s8 offset_x = gRng_6F6784.get_int_4F7AE0(2 * gAirRaidRadius + 1) - gAirRaidRadius;
                     s8 offset_y = gRng_6F6784.get_int_4F7AE0(2 * gAirRaidRadius + 1) - gAirRaidRadius;
                     
-                    Fix16 explosion_xpos = gAirRaidCentralCoords.x + Fix16(offset_x);
-                    Fix16 explosion_ypos = gAirRaidCentralCoords.y + Fix16(offset_y);
+                    Camera* pCam = &gGame_0x40_67E008->field_38_local_player->field_90_game_camera;
+                    Fix16 cam_xpos = pCam->field_98_cur_pos.field_0_x;
+                    Fix16 cam_ypos = pCam->field_98_cur_pos.field_4_y;
+
+                    Fix16 center_xpos;
+                    Fix16 center_ypos;
+
+                    if (bWasPlayerOnCarOnActivation)
+                    {
+                        center_xpos = GetAveragePosition(gAirRaidCentralCoords.x, cam_xpos, gAirRaidShellingPosWeight_Car);
+                        center_ypos = GetAveragePosition(gAirRaidCentralCoords.y, cam_ypos, gAirRaidShellingPosWeight_Car);
+                    }
+                    else
+                    {
+                        center_xpos = GetAveragePosition(gAirRaidCentralCoords.x, cam_xpos, gAirRaidShellingPosWeight_Foot);
+                        center_ypos = GetAveragePosition(gAirRaidCentralCoords.y, cam_ypos, gAirRaidShellingPosWeight_Foot);
+                    }
+                    
+                    Fix16 explosion_xpos = center_xpos + Fix16(offset_x);
+                    Fix16 explosion_ypos = center_ypos + Fix16(offset_y);
 
                     Fix16 explosion_zpos = gMap_0x370_6F6268->FindGroundZForCoord_4E5B60(explosion_xpos, explosion_ypos);
                     
@@ -383,6 +410,8 @@ void ChaosManager::Service()
         }
 
         mLastEffectActivated = effect_type;
+
+        bWasPlayerOnCarOnActivation = gGame_0x40_67E008->field_38_local_player->GetPlayerCar_5698E0() != NULL;
         
         // Reset pager timer
         gHud_2B00_706620->field_620_pagers.ClearPager_5D3280(mPagerIdx);
