@@ -254,7 +254,8 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
         {
             for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
             {
-                if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6)
+                if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
+                    && !pCarIter->IsMaxDamage_40F890())
                 {
                     Sprite* pSprt = pCarIter->GetSprite_440840();
                     if (gGame_0x40_67E008->IsSpriteInAnyPlayerView_4B9890(pSprt, 1)
