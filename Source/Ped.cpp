@@ -54,6 +54,7 @@
 #include "CarAI.hpp"
 #include "winmain.hpp"
 #include "ped_graphic_type.hpp"
+#include "ChaosMod.hpp"
 
 // Modes of ChangePedStatesByMode_463300: the ped_state_1/ped_state_2 pair each one sets
 namespace ped_states_mode
@@ -1597,6 +1598,13 @@ void Ped::HandleClosePedInteraction_45CAA0()
                 pNearPed->field_204_killer_id = this->field_200_id;
                 pNearPed->field_290_death_cause = ped_death_cause::punched_10;
                 pNearPed->field_264_killer_id_timer = 50;
+
+                if (gChaosManager->IsActive(ChaosEffectsEnum::kill_on_punch_16))
+                {
+                    pNearPed->Kill_46F9D0();
+                    return;
+                }
+
                 rng = gRng_6F6784.get_int_4F7AE0(20);
                 if (pNearPed->get_health_433B70() > 30)
                 {

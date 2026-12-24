@@ -25,6 +25,7 @@ enum
     busy_traffic_13 = 13,
     no_traffic_14 = 14,
     high_high_15 = 15,
+    kill_on_punch_16 = 16,
 
     num_of_effects,
 };
@@ -101,6 +102,7 @@ class ChaosManager
     void BusyTraffic();
     void DisableTraffic();
     void TeleportHigh();
+    void DoKillOnPunch();
 
     inline bool IsActive(s32 effect_id)
     {

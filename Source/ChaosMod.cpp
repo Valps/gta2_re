@@ -611,6 +611,15 @@ void ChaosManager::TeleportHigh()
     DrawEffectBriefText(L"I can show you the world!");
 }
 
+void ChaosManager::DoKillOnPunch()
+{
+    mEffects[ChaosEffectsEnum::kill_on_punch_16].bStatus = true;
+    mEffects[ChaosEffectsEnum::kill_on_punch_16].mEffectType = EffectType::Temporary_1;
+    mEffects[ChaosEffectsEnum::kill_on_punch_16].mTimer = GetScaledTiming(gKillOnPunchSeconds) * 30;
+    
+    DrawEffectBriefText(L"Punch Killer");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -622,7 +631,7 @@ void ChaosManager::Service()
     if (!mCurrTime)
     {
         // Activate a random effect
-        u16 effect_type = 15;//GetRandomEffect();
+        u16 effect_type = GetRandomEffect();
 
         switch (effect_type)
         {
@@ -673,6 +682,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::high_high_15:
                 TeleportHigh();
+                break;
+            case ChaosEffectsEnum::kill_on_punch_16:
+                DoKillOnPunch();
                 break;
         }
 
