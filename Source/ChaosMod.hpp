@@ -23,6 +23,7 @@ enum
     tow_trucks_everywhere_11 = 11,
     honk_always_12 = 12,
     busy_traffic_13 = 13,
+    no_traffic_14 = 14,
 
     num_of_effects,
 };
@@ -97,6 +98,7 @@ class ChaosManager
     void TowTrucksEverywhere();
     void HonkAlways();
     void BusyTraffic();
+    void DisableTraffic();
 
     inline bool IsActive(s32 effect_id)
     {

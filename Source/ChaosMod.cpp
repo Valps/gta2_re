@@ -504,7 +504,7 @@ void ChaosManager::StartBeyblade()
     mEffects[ChaosEffectsEnum::beyblade_10].mEffectType = EffectType::Temporary_1;
     mEffects[ChaosEffectsEnum::beyblade_10].mTimer = GetScaledTiming(gBeybladeSeconds) * 30;
 
-    DrawEffectBriefText(L"Beyblade Let it RIP");
+    DrawEffectBriefText(L"Beyblade");
 }
 
 void ChaosManager::TowTrucksEverywhere()
@@ -520,18 +520,27 @@ void ChaosManager::HonkAlways()
 {
     mEffects[ChaosEffectsEnum::honk_always_12].bStatus = true;
     mEffects[ChaosEffectsEnum::honk_always_12].mEffectType = EffectType::Temporary_1;
-    mEffects[ChaosEffectsEnum::honk_always_12].mTimer = GetScaledTiming(gHonkAlways) * 30;
+    mEffects[ChaosEffectsEnum::honk_always_12].mTimer = GetScaledTiming(gHonkAlwaysSeconds) * 30;
 
-    DrawEffectBriefText(L"HONK");
+    DrawEffectBriefText(L"HONK!");
 }
 
 void ChaosManager::BusyTraffic()
 {
     mEffects[ChaosEffectsEnum::busy_traffic_13].bStatus = true;
     mEffects[ChaosEffectsEnum::busy_traffic_13].mEffectType = EffectType::Temporary_1;
-    mEffects[ChaosEffectsEnum::busy_traffic_13].mTimer = GetScaledTiming(gBusyTraffic) * 30;
+    mEffects[ChaosEffectsEnum::busy_traffic_13].mTimer = GetScaledTiming(gBusyTrafficSeconds) * 30;
 
     DrawEffectBriefText(L"Busy Traffic");
+}
+
+void ChaosManager::DisableTraffic()
+{
+    mEffects[ChaosEffectsEnum::no_traffic_14].bStatus = true;
+    mEffects[ChaosEffectsEnum::no_traffic_14].mEffectType = EffectType::Temporary_1;
+    mEffects[ChaosEffectsEnum::no_traffic_14].mTimer = GetScaledTiming(gNoTrafficSeconds) * 30;
+
+    DrawEffectBriefText(L"Ghost Town");
 }
 
 void ChaosManager::Service()
@@ -590,6 +599,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::busy_traffic_13:
                 BusyTraffic();
+                break;
+            case ChaosEffectsEnum::no_traffic_14:
+                DisableTraffic();
                 break;
         }
 

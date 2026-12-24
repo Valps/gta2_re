@@ -7025,6 +7025,11 @@ bool TrafficSpawner::SpawnTrafficCarFacing_583260(s32 angle_face)
 MATCH_FUNC(0x583670)
 void TrafficSpawner::GenerateTraffic_583670()
 {
+    if (gChaosManager->IsActive(ChaosEffectsEnum::no_traffic_14))
+    {
+        return;
+    }
+    
     if (!bSkip_recycling_67D575)
     {
         field_0_cam = gGame_0x40_67E008->IteratePlayerCamera_4B9BC0();

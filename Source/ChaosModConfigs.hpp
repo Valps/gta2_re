@@ -21,6 +21,7 @@ u16 gRotateHUDSecondsBase = 25; // 25 * 3
 u16 gMartialLawSeconds = 75;
 u16 gBeybladeSeconds = 5;
 u16 gTowTrucksEverySeconds = 65;
-u16 gHonkAlways = 40;
-u16 gBusyTraffic = 85;
+u16 gHonkAlwaysSeconds = 40;
+u16 gBusyTrafficSeconds = 85;
+u16 gNoTrafficSeconds = 65;
 
