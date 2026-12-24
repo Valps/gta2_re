@@ -92,7 +92,7 @@ ChaosManager::~ChaosManager()
 void ChaosManager::DrawEffectBriefText(const wchar_t* pText)
 {
     // TODO: temporary. Probably needs to implement its own HUD text
-    gHud_2B00_706620->field_1080_pickup_text.field_0_timer = 90;
+    gHud_2B00_706620->field_1080_pickup_text.field_0_timer = 120;
     wcscpy(gHud_2B00_706620->field_1080_pickup_text.field_2_str, pText);
     gHud_2B00_706620->field_1080_pickup_text.CalcTextWidth_5D53E0();
 }
@@ -197,6 +197,11 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
     }
 }
 
+void ChaosManager::ManageDisabledEffects()
+{
+    mEffects[ChaosEffectsEnum::explode_all_cars_onscreen_1].bForceDisable = true;
+}
+
 void ChaosManager::SetupChaosManager()
 {
     if (mIsActive)
@@ -216,7 +221,10 @@ void ChaosManager::SetupChaosManager()
         mEffects[i].mEffectType = EffectType::Poke_0;
         mEffects[i].mTimer = 0;
         mEffects[i].mBackupValue = 0;
+        mEffects[i].bForceDisable = false;
     }
+
+    ManageDisabledEffects();
 }
 
 void ChaosManager::IncreaseWantedLevel()

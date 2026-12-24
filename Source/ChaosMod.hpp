@@ -47,6 +47,8 @@ struct ChaosEffect
     u16 mEffectType;      // EffectType
     s16 mTimer;
     s32 mBackupValue;     // used to restore to previous value
+
+    bool bForceDisable;   // Disable this effect
 };
 
 struct ChaosEffectsStatus
@@ -67,6 +69,8 @@ class ChaosManager
     void DeactivateEffect(u16 effect_idx);
 
     u16 GetRandomEffect();
+    void ManageDisabledEffects();
+
     void DrawEffectBriefText(const wchar_t* pText);
 
     void IncreaseWantedLevel();
