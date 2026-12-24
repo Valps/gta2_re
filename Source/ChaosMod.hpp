@@ -19,6 +19,7 @@ enum
     multiplayer_lag_7 = 7,
     rotate_hud_8 = 8,
     martial_law_9 = 9,
+    beyblade_10 = 10,
 
     num_of_effects,
 };
@@ -89,6 +90,7 @@ class ChaosManager
     void SetLowFPS();
     void StartRotatingHUD();
     void DoMartialLaw();
+    void StartBeyblade();
 
     inline bool IsActive(s32 effect_id)
     {

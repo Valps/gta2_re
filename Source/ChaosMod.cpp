@@ -7,6 +7,8 @@
 #include "Char_Pool.hpp"
 #include "Object_5C.hpp"
 #include "Police.hpp"
+#include "Car.hpp"
+#include "CarPhysics.hpp"
 #include "sound_obj.hpp"
 #include "explosion_type.hpp"
 #include "voice_line.hpp"
@@ -223,6 +225,31 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
         case ChaosEffectsEnum::martial_law_9:
             gPolice_7B8_6FEE40->field_65C_highest_crew_type_in_pursuit = crew_type::army_6;
             break;
+
+        case ChaosEffectsEnum::beyblade_10:
+        {
+            for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
+            {
+                if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6)
+                {
+                    Sprite* pSprt = pCarIter->GetSprite_440840();
+                    if (gGame_0x40_67E008->IsSpriteInAnyPlayerView_4B9890(pSprt, 1)
+                        || gGame_0x40_67E008->IsSpriteInBoundsOrFollowedByAnyPlayer_4B9830(pSprt, gCamMargin))
+                    {
+                        if (!pCarIter->field_58_physics)
+                        {
+                            pCarIter->SetupCarPhysicsAndSpriteBinding_43BCA0();
+                        }
+                        if (pCarIter->field_58_physics)
+                        {
+                            pCarIter->field_58_physics->field_74_ang_vel_rad.mValue = 36500;
+                        }
+                    }
+                }
+            }
+            break;
+        }
+            
     }
 }
 
@@ -452,6 +479,15 @@ void ChaosManager::DoMartialLaw()
     DrawEffectBriefText(L"Martial Law");
 }
 
+void ChaosManager::StartBeyblade()
+{
+    mEffects[ChaosEffectsEnum::beyblade_10].bStatus = true;
+    mEffects[ChaosEffectsEnum::beyblade_10].mEffectType = EffectType::Temporary_1;
+    mEffects[ChaosEffectsEnum::beyblade_10].mTimer = GetScaledTiming(gBeybladeSeconds) * 30;
+
+    DrawEffectBriefText(L"Beyblade Let it RIP");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -496,6 +532,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::martial_law_9:
                 DoMartialLaw();
+                break;
+            case ChaosEffectsEnum::beyblade_10:
+                StartBeyblade();
                 break;
         }
 

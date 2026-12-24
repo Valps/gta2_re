@@ -19,5 +19,5 @@ u16 gFireAndWaterSeconds = 60;
 u16 gLowFPSSeconds = 40;
 u16 gRotateHUDSecondsBase = 25; // 25 * 3
 u16 gMartialLawSeconds = 75;
-
+u16 gBeybladeSeconds = 5;
 
