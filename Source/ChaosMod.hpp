@@ -68,6 +68,7 @@ class ChaosManager
     void MaintainEffect(u16 effect_idx);
     void DeactivateEffect(u16 effect_idx);
 
+    u16 GetScaledTiming(u16 original_time);
     u16 GetRandomEffect();
     void ManageDisabledEffects();
 
@@ -92,6 +93,7 @@ class ChaosManager
     s16 mCurrTime;   // time remaining to activate
     s32 mPagerIdx;
     s16 mLastEffectActivated;
+    Fix16 mTimeScaler;      // Scale the temporary effects times
 
     Object* mAirRaidSoundObj;
 

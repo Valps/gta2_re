@@ -93,6 +93,11 @@ void ChaosManager::DrawEffectBriefText(const wchar_t* pText)
     gHud_2B00_706620->field_1080_pickup_text.CalcTextWidth_5D53E0();
 }
 
+u16 ChaosManager::GetScaledTiming(u16 original_time)
+{
+    return (Fix16(original_time) * mTimeScaler).ToInt();
+}
+
 u16 ChaosManager::GetRandomEffect()
 {
     // TODO: add a retries limit to avoid infinite loop in the worst case
@@ -209,6 +214,8 @@ void ChaosManager::SetupChaosManager()
         mCurrTime = mWaitTime * 30;
         mLastEffectActivated = -1;
 
+        mTimeScaler = Fix16(1);  // Default: 1
+
         // Effect timer
         mPagerIdx = gHud_2B00_706620->field_620_pagers.CreateTimer_5D31F0(mWaitTime);
     }
@@ -280,7 +287,7 @@ void ChaosManager::AllLightsPurple()
     u32 i = ChaosEffectsEnum::all_lights_purple_4;
     mEffects[i].bStatus = true;
     mEffects[i].mEffectType = EffectType::Temporary_1;
-    mEffects[i].mTimer = gAllLightsPurpleSeconds * 30;
+    mEffects[i].mTimer = GetScaledTiming(gAllLightsPurpleSeconds) * 30;
 
     DrawEffectBriefText(L"Welcome to Twisted Treeline");
 }
@@ -300,7 +307,7 @@ void ChaosManager::ZoomPlayerSprite()
 
     mEffects[ChaosEffectsEnum::claude_is_among_us_3].bStatus = true;
     mEffects[ChaosEffectsEnum::claude_is_among_us_3].mEffectType = EffectType::Temporary_1;
-    mEffects[ChaosEffectsEnum::claude_is_among_us_3].mTimer = gZoomPlayerSpriteSeconds * 30;
+    mEffects[ChaosEffectsEnum::claude_is_among_us_3].mTimer = GetScaledTiming(gZoomPlayerSpriteSeconds) * 30;
 
     DrawEffectBriefText(L"Claude is Among Us");
 }
@@ -332,7 +339,7 @@ void ChaosManager::FireAndWater()
 {
     mEffects[ChaosEffectsEnum::fire_and_water_6].bStatus = true;
     mEffects[ChaosEffectsEnum::fire_and_water_6].mEffectType = EffectType::Temporary_1;
-    mEffects[ChaosEffectsEnum::fire_and_water_6].mTimer = gFireAndWaterSeconds * 30;
+    mEffects[ChaosEffectsEnum::fire_and_water_6].mTimer = GetScaledTiming(gFireAndWaterSeconds) * 30;
 
     DrawEffectBriefText(L"Fart and Burp Special");
 }
