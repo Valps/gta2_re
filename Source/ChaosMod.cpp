@@ -7,19 +7,15 @@
 #include "Char_Pool.hpp"
 #include "Object_5C.hpp"
 #include "explosion_type.hpp"
+#include "ChaosModConfigs.hpp"
 
 ChaosManager* gChaosManager;
 ChaosSettings gChaosSettings;
 
 Fix16 gCamMargin = Fix16(3);
 
-s16 gAirRaidAlarmTime = 75;
-s16 gAirRaidExplosionTimeDur = 100;
-s16 gAirRaidRadius = 4;
-u16 gAirRaidFramesBetweenShells = 10;
 Fix16_Vec gAirRaidCentralCoords;
-
-Fix16 gNPCRadiusScare = Fix16(8);
+Fix16 gNPCRadiusScare = Fix16(5);
 
 void ScareAllDrivers(Fix16 x, Fix16 y, Fix16 z)
 {
@@ -281,7 +277,7 @@ void ChaosManager::AllLightsPurple()
     u32 i = ChaosEffectsEnum::all_lights_purple_4;
     mEffects[i].bStatus = true;
     mEffects[i].mEffectType = EffectType::Temporary_1;
-    mEffects[i].mTimer = 30 * 30;
+    mEffects[i].mTimer = gAllLightsPurpleSeconds * 30;
 
     DrawEffectBriefText(L"Welcome to Twisted Treeline");
 }
@@ -301,7 +297,7 @@ void ChaosManager::ZoomPlayerSprite()
 
     mEffects[ChaosEffectsEnum::claude_is_among_us_3].bStatus = true;
     mEffects[ChaosEffectsEnum::claude_is_among_us_3].mEffectType = EffectType::Temporary_1;
-    mEffects[ChaosEffectsEnum::claude_is_among_us_3].mTimer = 15 * 30;
+    mEffects[ChaosEffectsEnum::claude_is_among_us_3].mTimer = gZoomPlayerSpriteSeconds * 30;
 
     DrawEffectBriefText(L"Claude is Among Us");
 }
@@ -333,7 +329,7 @@ void ChaosManager::FireAndWater()
 {
     mEffects[ChaosEffectsEnum::fire_and_water_6].bStatus = true;
     mEffects[ChaosEffectsEnum::fire_and_water_6].mEffectType = EffectType::Temporary_1;
-    mEffects[ChaosEffectsEnum::fire_and_water_6].mTimer = 60 * 30;
+    mEffects[ChaosEffectsEnum::fire_and_water_6].mTimer = gFireAndWaterSeconds * 30;
 
     DrawEffectBriefText(L"Fart and Burp Special");
 }
