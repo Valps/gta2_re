@@ -16,3 +16,4 @@ Fix16 gAirRaidShellingPosWeight_Car = Fix16(0.38f);  // bias towards the initial
 Fix16 gAirRaidShellingPosWeight_Foot = Fix16(0.8f);  // bias towards the initial (siren) position
 
 u16 gFireAndWaterSeconds = 60;
+u16 gLowFPSSeconds = 40;

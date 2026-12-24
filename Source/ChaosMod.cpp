@@ -371,6 +371,15 @@ void ChaosManager::FireAndWater()
     DrawEffectBriefText(L"Fart and Burp Special");
 }
 
+void ChaosManager::SetLowFPS()
+{
+    mEffects[ChaosEffectsEnum::multiplayer_lag_7].bStatus = true;
+    mEffects[ChaosEffectsEnum::multiplayer_lag_7].mEffectType = EffectType::Temporary_1;
+    mEffects[ChaosEffectsEnum::multiplayer_lag_7].mTimer = GetScaledTiming(gLowFPSSeconds) * 30;
+
+    DrawEffectBriefText(L"Original Multiplayer Lag");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -406,6 +415,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::fire_and_water_6:
                 FireAndWater();
+                break;
+            case ChaosEffectsEnum::multiplayer_lag_7:
+                SetLowFPS();
                 break;
         }
 

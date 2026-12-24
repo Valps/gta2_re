@@ -97,7 +97,21 @@ s32 Game::GetFrameDurationMs_4B8BB0() const
 {
     if (bStartNetworkGame_7081F0 == false)
     {
-        return !field_30_fast_forward ? 33 : 11;
+        if (!field_30_fast_forward)
+        {
+            if (gChaosManager->IsActive(ChaosEffectsEnum::multiplayer_lag_7))
+            {
+                return 50;
+            }
+            else
+            {
+                return 33;
+            }
+        }
+        else
+        {
+            return 11;
+        }
     }
     return field_34_network_frame_ms;
 }

@@ -14,6 +14,7 @@ enum
     all_lights_purple_4 = 4,
     air_raid_5 = 5,
     fire_and_water_6 = 6,
+    multiplayer_lag_7 = 7,
 
     num_of_effects,
 };
@@ -81,6 +82,7 @@ class ChaosManager
     void AllLightsPurple();
     void StartAirRaid();
     void FireAndWater();
+    void SetLowFPS();
 
     inline bool IsActive(s32 effect_id)
     {
