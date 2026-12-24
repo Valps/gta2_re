@@ -13,6 +13,7 @@ enum
     claude_is_among_us_3 = 3,
     all_lights_purple_4 = 4,
     air_raid_5 = 5,
+    fire_and_water_6 = 6,
 
     num_of_effects,
 };
@@ -73,6 +74,12 @@ class ChaosManager
     void ZoomPlayerSprite();
     void AllLightsPurple();
     void StartAirRaid();
+    void FireAndWater();
+
+    inline bool IsActive(s32 effect_id)
+    {
+        return mEffects[effect_id].bStatus;
+    }
 
     bool mIsActive;
     u16 mOnTime;

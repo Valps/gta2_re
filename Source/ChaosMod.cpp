@@ -297,6 +297,15 @@ void ChaosManager::StartAirRaid()
     DrawEffectBriefText(L"Air Raid");
 }
 
+void ChaosManager::FireAndWater()
+{
+    mEffects[ChaosEffectsEnum::fire_and_water_6].bStatus = true;
+    mEffects[ChaosEffectsEnum::fire_and_water_6].mEffectType = EffectType::Temporary_1;
+    mEffects[ChaosEffectsEnum::fire_and_water_6].mTimer = 60 * 30;
+
+    DrawEffectBriefText(L"Fart and Burp Special");
+}
+
 void ChaosManager::Service()
 {
     mCurrTime--;
@@ -323,6 +332,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::air_raid_5:
                 StartAirRaid();
+                break;
+            case ChaosEffectsEnum::fire_and_water_6:
+                FireAndWater();
                 break;
         }
         

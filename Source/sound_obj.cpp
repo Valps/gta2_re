@@ -30,6 +30,9 @@
 #include "car_shop_event.hpp"
 #include <math.h>
 
+#include "ParticleManager.hpp"
+#include "ChaosMod.hpp"
+
 // Forward declarations: the functions below are in address order
 EXTERN_GLOBAL(u16, gObjSoundDelayKind17_6751D0);
 EXTERN_GLOBAL(u16, gObjSoundDelayKind7_6751D2);
@@ -5896,6 +5899,26 @@ void sound_obj::HandlePedVoiceEvent_423080(Sound_Params* pParams)
     else if (voice == 20)
     {
         samp = field_1454_anRandomTable[0] % 2 + 309;
+
+        if (gChaosManager->IsActive(ChaosEffectsEnum::fire_and_water_6))
+        {
+            if (pPed->field_168_game_object && pPed->field_168_game_object->field_80_sprite_ptr)
+            {  
+                if (field_1454_anRandomTable[0] % 2 == 0)
+                {
+                    // Burp
+                    gParticle_8_6FD5E8->EmitFireTruckSprayParticle_53FAE0(pPed->field_168_game_object->field_80_sprite_ptr);
+                }
+                else
+                {
+                    // Fart
+                    pPed->field_168_game_object->field_80_sprite_ptr->field_0_rotation += Ang16(720);
+                    gParticle_8_6FD5E8->EmitFlameStreamSegment_53F4C0(pPed->field_168_game_object->field_80_sprite_ptr);
+                    pPed->field_168_game_object->field_80_sprite_ptr->field_0_rotation -= Ang16(720);
+                }
+            }
+        }
+        
     }
     else if (voice == 25)
     {
