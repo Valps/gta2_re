@@ -269,6 +269,41 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             break;
         }
 
+        case ChaosEffectsEnum::high_high_15:
+        {
+            Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
+            Car* pCar = pPlayerPed->get_car_416B60();
+
+            s16 curr_timer = mEffects[effect_idx].mTimer;
+            if (curr_timer > (gTeleportHighSeconds * 30) * 1)
+            {
+                if (pCar)
+                {
+                    pCar->SetPosition_443D00(pPlayerPed->get_cam_x(), pPlayerPed->get_cam_y(), Fix16(7));
+                }
+                else
+                {
+                    pPlayerPed->field_168_game_object->Teleport_545530(pPlayerPed->get_cam_x(), pPlayerPed->get_cam_y(), Fix16(7));
+                }
+            }
+            else
+            {
+                // Let the player fall
+                if (!pCar)
+                {
+                    pPlayerPed->field_208_invulnerability = gTeleportHighInvulTime;
+                    gGame_0x40_67E008->field_38_local_player->EnableAllControls_56A000();
+                }
+                else
+                {
+                    gGame_0x40_67E008->field_38_local_player->EnableEnterVehicles_56A040();
+                }
+
+                mEffects[effect_idx].bStatus = false;
+                mEffects[effect_idx].mTimer = 0;
+            }
+            break;
+        }
     }
 }
 
@@ -543,6 +578,39 @@ void ChaosManager::DisableTraffic()
     DrawEffectBriefText(L"Ghost Town");
 }
 
+void ChaosManager::TeleportHigh()
+{
+    // TODO: unsafe effect, it may crash the game at very specific circumstances
+    Player* pPlayer = gGame_0x40_67E008->field_38_local_player;
+    Ped* pPlayerPed = pPlayer->field_2C4_player_ped;
+    Car* pCar = pPlayerPed->get_car_416B60();
+    if (!pPlayer->field_2D0_aux_cam_active && !pPlayer->field_2C8_aux_ped && !pPlayer->field_28_wasted_or_busted && !pPlayer->field_640_busted
+        && (pPlayerPed->GetPedState_403990() == ped_state_1::flee_or_running_1
+        || pPlayerPed->GetPedState_403990() == ped_state_1::walking_0
+        || pPlayerPed->GetPedState_403990() == ped_state_1::standing_still_7
+        || pPlayerPed->GetPedState_403990() == ped_state_1::in_car_10)
+        && (!pCar || !pCar->IsTrainModel_403BA0())
+        && !pPlayerPed->field_21C_bf.bOnFire)
+    {
+        if (pCar)
+        {
+            pCar->SetPosition_443D00(pPlayerPed->get_cam_x(), pPlayerPed->get_cam_y(), Fix16(7));
+            pPlayer->DisableEnterVehicles_56A030();
+        }
+        else
+        {
+            pPlayerPed->field_168_game_object->Teleport_545530(pPlayerPed->get_cam_x(), pPlayerPed->get_cam_y(), Fix16(7));
+            pPlayer->DisableAllControls_569FF0();
+        }
+
+        mEffects[ChaosEffectsEnum::high_high_15].bStatus = true;
+        mEffects[ChaosEffectsEnum::high_high_15].mEffectType = EffectType::Temporary_1;
+        mEffects[ChaosEffectsEnum::high_high_15].mTimer = GetScaledTiming(gTeleportHighSeconds * 2) * 30;
+    }
+
+    DrawEffectBriefText(L"I can show you the world!");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -554,7 +622,7 @@ void ChaosManager::Service()
     if (!mCurrTime)
     {
         // Activate a random effect
-        u16 effect_type = GetRandomEffect();
+        u16 effect_type = 15;//GetRandomEffect();
 
         switch (effect_type)
         {
@@ -603,15 +671,16 @@ void ChaosManager::Service()
             case ChaosEffectsEnum::no_traffic_14:
                 DisableTraffic();
                 break;
+            case ChaosEffectsEnum::high_high_15:
+                TeleportHigh();
+                break;
         }
 
         mLastEffectActivated = effect_type;
 
         bWasPlayerOnCarOnActivation = gGame_0x40_67E008->field_38_local_player->GetPlayerCar_5698E0() != NULL;
-        
+
         // Reset pager timer
-        //gHud_2B00_706620->field_620_pagers.ClearPager_5D3280(mPagerIdx);
-        //mPagerIdx = gHud_2B00_706620->field_620_pagers.CreateTimer_5D31F0(mWaitTime);
         gHud_2B00_706620->field_620_pagers.ClearChaosPager();
         gHud_2B00_706620->field_620_pagers.CreateChaosTimer(mWaitTime);
         mCurrTime = mWaitTime * 30;

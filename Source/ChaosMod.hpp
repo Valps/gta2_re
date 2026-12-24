@@ -24,6 +24,7 @@ enum
     honk_always_12 = 12,
     busy_traffic_13 = 13,
     no_traffic_14 = 14,
+    high_high_15 = 15,
 
     num_of_effects,
 };
@@ -99,6 +100,7 @@ class ChaosManager
     void HonkAlways();
     void BusyTraffic();
     void DisableTraffic();
+    void TeleportHigh();
 
     inline bool IsActive(s32 effect_id)
     {
