@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Function.hpp"
+#include "Object_5C.hpp"
 
 namespace ChaosEffectsEnum
 {
@@ -11,6 +12,7 @@ enum
     electrocute_all_npcs_2 = 2,
     claude_is_among_us_3 = 3,
     all_lights_purple_4 = 4,
+    air_raid_5 = 5,
 
     num_of_effects,
 };
@@ -70,12 +72,15 @@ class ChaosManager
     void ElectrocuteAllNpcs();
     void ZoomPlayerSprite();
     void AllLightsPurple();
+    void StartAirRaid();
 
     bool mIsActive;
     u16 mOnTime;
     u16 mWaitTime;   // time between activations
     s16 mCurrTime;   // time remaining to activate
     s32 mPagerIdx;
+
+    Object* mAirRaidSoundObj;
 
     ChaosEffect mEffects[ChaosEffectsEnum::num_of_effects];
 };

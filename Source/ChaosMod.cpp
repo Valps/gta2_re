@@ -5,6 +5,7 @@
 #include "Player.hpp"
 #include "Police.hpp"
 #include "Char_Pool.hpp"
+#include "Object_5C.hpp"
 #include "explosion_type.hpp"
 
 ChaosManager* gChaosManager;
@@ -12,14 +13,20 @@ ChaosSettings gChaosSettings;
 
 Fix16 gCamMargin = Fix16(3);
 
+s16 gAirRaidAlarmTime = 75;
+s16 gAirRaidExplosionTimeDur = 100;
+s16 gAirRaidRadius = 4;
+u16 gAirRaidFramesBetweenShells = 10;
+Fix16_Vec gAirRaidCentralCoords;
+
 ChaosManager::ChaosManager()
 {
-    
+    mAirRaidSoundObj = NULL;
 }
 
 ChaosManager::~ChaosManager()
 {
-
+    mAirRaidSoundObj = NULL;
 }
 
 void ChaosManager::DrawEffectBriefText(const wchar_t* pText)
@@ -35,6 +42,7 @@ void ChaosManager::KeepEffect(u16 effect_idx)
     switch (effect_idx)
     {
         case ChaosEffectsEnum::claude_is_among_us_3:
+        {
             Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
             if (pPlayerPed && pPlayerPed->field_168_game_object)
             {
@@ -45,6 +53,40 @@ void ChaosManager::KeepEffect(u16 effect_idx)
                 }
             }
             break;
+        }
+            
+        case ChaosEffectsEnum::air_raid_5:
+        {
+            s16 curr_timer = mEffects[ChaosEffectsEnum::air_raid_5].mTimer;
+            if (curr_timer > gAirRaidExplosionTimeDur)
+            {
+                // Do nothing
+            }
+            else
+            {
+                // Bomb
+                if (curr_timer % gAirRaidFramesBetweenShells == 0)
+                {
+                    // randomize explosion position (Iranian precision bombing :p)
+                    s8 offset_x = gRng_6F6784.get_int_4F7AE0(2 * gAirRaidRadius + 1) - gAirRaidRadius;
+                    s8 offset_y = gRng_6F6784.get_int_4F7AE0(2 * gAirRaidRadius + 1) - gAirRaidRadius;
+                    
+                    Fix16 explosion_xpos = gAirRaidCentralCoords.x + Fix16(offset_x);
+                    Fix16 explosion_ypos = gAirRaidCentralCoords.y + Fix16(offset_y);
+
+                    Fix16 explosion_zpos = gMap_0x370_6F6268->FindGroundZForCoord_4E5B60(explosion_xpos, explosion_ypos);
+                    
+                    gObject_5C_6F8F84->CreateExplosion_52A3D0(explosion_xpos,
+                                                            explosion_ypos,
+                                                            explosion_zpos,
+                                                            kAngZero_6F804C,
+                                                            explosion_type::item_19,
+                                                            0);
+                }
+            }
+            break;
+        }
+        
     }
 }
 
@@ -53,6 +95,7 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
     switch (effect_idx)
     {
         case ChaosEffectsEnum::claude_is_among_us_3:
+        {
             Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
             if (pPlayerPed && pPlayerPed->field_168_game_object)
             {
@@ -62,6 +105,12 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
                     pSprt->field_38_zoom = mEffects[effect_idx].mBackupValue;
                 }
             }
+            break;
+        }
+
+        case ChaosEffectsEnum::air_raid_5:
+            mAirRaidSoundObj->Dealloc_5291B0();
+            mAirRaidSoundObj = NULL;
             break;
     }
 }
@@ -163,6 +212,27 @@ void ChaosManager::ZoomPlayerSprite()
     DrawEffectBriefText(L"Claude is Among Us");
 }
 
+void ChaosManager::StartAirRaid()
+{
+    mEffects[ChaosEffectsEnum::air_raid_5].bStatus = true;
+    mEffects[ChaosEffectsEnum::air_raid_5].mEffectType = EffectType::Temporary_1;
+    mEffects[ChaosEffectsEnum::air_raid_5].mTimer = gAirRaidAlarmTime + gAirRaidExplosionTimeDur;  // 2.5 + 2 seconds
+
+    Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
+
+    gAirRaidCentralCoords.x = pPlayerPed->get_cam_x();
+    gAirRaidCentralCoords.y = pPlayerPed->get_cam_y();
+    gAirRaidCentralCoords.z = pPlayerPed->get_cam_z();
+
+    mAirRaidSoundObj = gObject_5C_6F8F84->NewWithPedRefIdx_5299F0(objects::sound_object_type_1_278, // Play "forever"
+                                                                    0x13,  // Prison alarm
+                                                                    gAirRaidCentralCoords.x,
+                                                                    gAirRaidCentralCoords.y,
+                                                                    gAirRaidCentralCoords.z);
+
+    DrawEffectBriefText(L"Air Raid");
+}
+
 void ChaosManager::Service()
 {
     mCurrTime--;
@@ -186,6 +256,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::all_lights_purple_4:
                 AllLightsPurple();
+                break;
+            case ChaosEffectsEnum::air_raid_5:
+                StartAirRaid();
                 break;
         }
         
