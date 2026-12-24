@@ -244,7 +244,8 @@ void ChaosManager::SetupChaosManager()
         mTimeScaler = Fix16(1);  // Default: 1
 
         // Effect timer
-        mPagerIdx = gHud_2B00_706620->field_620_pagers.CreateTimer_5D31F0(mWaitTime);
+        //mPagerIdx = gHud_2B00_706620->field_620_pagers.CreateTimer_5D31F0(mWaitTime)
+        gHud_2B00_706620->field_620_pagers.CreateChaosTimer(mWaitTime);
     }
 
     // Clear effects data
@@ -426,8 +427,10 @@ void ChaosManager::Service()
         bWasPlayerOnCarOnActivation = gGame_0x40_67E008->field_38_local_player->GetPlayerCar_5698E0() != NULL;
         
         // Reset pager timer
-        gHud_2B00_706620->field_620_pagers.ClearPager_5D3280(mPagerIdx);
-        mPagerIdx = gHud_2B00_706620->field_620_pagers.CreateTimer_5D31F0(mWaitTime);
+        //gHud_2B00_706620->field_620_pagers.ClearPager_5D3280(mPagerIdx);
+        //mPagerIdx = gHud_2B00_706620->field_620_pagers.CreateTimer_5D31F0(mWaitTime);
+        gHud_2B00_706620->field_620_pagers.ClearChaosPager();
+        gHud_2B00_706620->field_620_pagers.CreateChaosTimer(mWaitTime);
         mCurrTime = mWaitTime * 30;
     }
 

@@ -347,7 +347,11 @@ class Hud_Pager_C_Array
     EXPORT void AddTime_5D32F0(s32 pager_idx, s32 time_to_add);
     EXPORT void ClearCounterOnly_5D3310(s32 pager_idx);
 
+    void CreateChaosTimer(s32 seconds);
+    void ClearChaosPager();
+
     Hud_Pager field_0_pagers_array[5];
+    Hud_Pager chaos_pager;
 };
 
 inline u8 __stdcall get_sprite_width_4C7220(s16 user_sprite_idx)

@@ -1946,6 +1946,10 @@ void Hud_Pager_C_Array::DrawPagers_5D3040()
     s32 width = (get_sprite_width_4C7220(117) / 2) + 3;
 
     s32 ypos = gGameSession_67E8E0.IsBonusStage_4C59A0() ? 36 : 104;
+
+    chaos_pager.DrawPager_5D2AB0(width, ypos);
+    ypos += totalSpriteHeight;
+
     for (s32 i = 0; i < GTA2_COUNTOF(field_0_pagers_array); i++)
     {
         field_0_pagers_array[i].DrawPager_5D2AB0(width, ypos);
@@ -1960,6 +1964,7 @@ void Hud_Pager_C_Array::UpdatePagers_5D31B0()
     {
         field_0_pagers_array[i].Service_5D2320();
     }
+    chaos_pager.Service_5D2320();
 }
 
 MATCH_FUNC(0x5d31f0)
@@ -1976,6 +1981,30 @@ s32 Hud_Pager_C_Array::CreateTimer_5D31F0(s32 seconds) // returns the new Pager 
         return id;
     }
     return -1;
+}
+
+void Hud_Pager_C_Array::CreateChaosTimer(s32 seconds)
+{
+    if (chaos_pager.IsTimerOff_4C7170())
+    {
+        chaos_pager.SetTimer_4C7120(30 * seconds);
+    }
+}
+
+void Hud_Pager_C_Array::ClearChaosPager()
+{
+    SoundObject* pSound = chaos_pager.field_8_sound;
+    Hud_Pager* pPager = &chaos_pager;
+    pPager->field_0_timer = -1;
+    pPager->field_4_ptr_counter = NULL;
+
+    if (pSound)
+    {
+        pSound->Release_40EF20();
+        pSound->field_C_pAny.pNextFree = gRoot_sound_66B038.field_0_pFreeList;
+        gRoot_sound_66B038.field_0_pFreeList = pSound;
+        pPager->field_8_sound = NULL;
+    }
 }
 
 MATCH_FUNC(0x5d3220)
