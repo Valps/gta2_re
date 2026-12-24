@@ -22,4 +22,5 @@ u16 gMartialLawSeconds = 75;
 u16 gBeybladeSeconds = 5;
 u16 gTowTrucksEverySeconds = 65;
 u16 gHonkAlways = 40;
+u16 gBusyTraffic = 85;
 

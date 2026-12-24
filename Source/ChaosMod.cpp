@@ -524,6 +524,15 @@ void ChaosManager::HonkAlways()
     DrawEffectBriefText(L"HONK");
 }
 
+void ChaosManager::BusyTraffic()
+{
+    mEffects[ChaosEffectsEnum::busy_traffic_13].bStatus = true;
+    mEffects[ChaosEffectsEnum::busy_traffic_13].mEffectType = EffectType::Temporary_1;
+    mEffects[ChaosEffectsEnum::busy_traffic_13].mTimer = GetScaledTiming(gBusyTraffic) * 30;
+
+    DrawEffectBriefText(L"Busy Traffic");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -577,6 +586,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::honk_always_12:
                 HonkAlways();
+                break;
+            case ChaosEffectsEnum::busy_traffic_13:
+                BusyTraffic();
                 break;
         }
 

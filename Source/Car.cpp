@@ -7121,7 +7121,14 @@ bool TrafficSpawner::SpawnTrafficCar_582480(s32 spawn_type, s32 arrow_direction,
     s32 found_z;
     Fix16 ground_z;
 
-    if (gCarManager_6C_677930->field_28_recycled_cars + gCarManager_6C_677930->field_40_proto_recycled_cars == 16 || arrow_direction == blocked_direction ||
+    s32 max_cars = 16;
+
+    if (gChaosManager->IsActive(ChaosEffectsEnum::busy_traffic_13))
+    {
+        max_cars = 100;
+    }
+
+    if (gCarManager_6C_677930->field_28_recycled_cars + gCarManager_6C_677930->field_40_proto_recycled_cars == max_cars || arrow_direction == blocked_direction ||
         gCarManager_6C_677930->field_54_spawn_block > 0)
     {
         return false;

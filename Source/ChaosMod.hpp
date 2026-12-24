@@ -22,6 +22,7 @@ enum
     beyblade_10 = 10,
     tow_trucks_everywhere_11 = 11,
     honk_always_12 = 12,
+    busy_traffic_13 = 13,
 
     num_of_effects,
 };
@@ -95,6 +96,7 @@ class ChaosManager
     void StartBeyblade();
     void TowTrucksEverywhere();
     void HonkAlways();
+    void BusyTraffic();
 
     inline bool IsActive(s32 effect_id)
     {
