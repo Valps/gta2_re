@@ -21,6 +21,7 @@ enum
     martial_law_9 = 9,
     beyblade_10 = 10,
     tow_trucks_everywhere_11 = 11,
+    honk_always_12 = 12,
 
     num_of_effects,
 };
@@ -93,6 +94,7 @@ class ChaosManager
     void DoMartialLaw();
     void StartBeyblade();
     void TowTrucksEverywhere();
+    void HonkAlways();
 
     inline bool IsActive(s32 effect_id)
     {

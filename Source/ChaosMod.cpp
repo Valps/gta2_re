@@ -249,7 +249,25 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
-            
+        
+        case ChaosEffectsEnum::honk_always_12:
+        {
+            for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
+            {
+                if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6)
+                {
+                    Sprite* pSprt = pCarIter->GetSprite_440840();
+                    if (gGame_0x40_67E008->IsSpriteInAnyPlayerView_4B9890(pSprt, 1)
+                        || gGame_0x40_67E008->IsSpriteInBoundsOrFollowedByAnyPlayer_4B9830(pSprt, gCamMargin))
+                    {
+                        //pCarIter->field_AC_sound_event = 1;  // hummmm....
+                        pCarIter->HonkHorn_4417F0();
+                    }
+                }
+            }
+            break;
+        }
+
     }
 }
 
@@ -497,6 +515,15 @@ void ChaosManager::TowTrucksEverywhere()
     DrawEffectBriefText(L"Two Tow Tow Two!");
 }
 
+void ChaosManager::HonkAlways()
+{
+    mEffects[ChaosEffectsEnum::honk_always_12].bStatus = true;
+    mEffects[ChaosEffectsEnum::honk_always_12].mEffectType = EffectType::Temporary_1;
+    mEffects[ChaosEffectsEnum::honk_always_12].mTimer = GetScaledTiming(gHonkAlways) * 30;
+
+    DrawEffectBriefText(L"HONK");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -547,6 +574,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::tow_trucks_everywhere_11:
                 TowTrucksEverywhere();
+                break;
+            case ChaosEffectsEnum::honk_always_12:
+                HonkAlways();
                 break;
         }
 

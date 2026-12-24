@@ -1957,6 +1957,11 @@ void sound_obj::HandleCarHornSound_415570(Sound_Params* pParams, SoundPosEntry* 
                     }
                 }
 
+                if (gChaosManager->IsActive(ChaosEffectsEnum::honk_always_12))
+                {
+                    tryPlay = true;
+                }
+
                 if (tryPlay && CalculateDistance_419020((Fix16(15) / Fix16(2)) * (Fix16(15) / Fix16(2))))
                 {
                     const u8 vol = pCar->GetCarInfoIdx_411940() == car_model_enum::TRAINCAB ? 127 : 20;
