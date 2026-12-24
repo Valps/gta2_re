@@ -97,7 +97,8 @@ void ChaosManager::DrawEffectBriefText(const wchar_t* pText)
     gHud_2B00_706620->field_1080_pickup_text.CalcTextWidth_5D53E0();
 }
 
-void ChaosManager::KeepEffect(u16 effect_idx)
+// Keep the temporary effects going on, or working
+void ChaosManager::MaintainEffect(u16 effect_idx)
 {
     switch (effect_idx)
     {
@@ -171,8 +172,11 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
         }
 
         case ChaosEffectsEnum::air_raid_5:
-            mAirRaidSoundObj->Dealloc_5291B0();
-            mAirRaidSoundObj = NULL;
+            if (mAirRaidSoundObj)
+            {
+                mAirRaidSoundObj->Dealloc_5291B0();
+                mAirRaidSoundObj = NULL;
+            }
             break;
     }
 }
@@ -347,6 +351,7 @@ void ChaosManager::Service()
                 break;
         }
         
+        // Reset pager timer
         gHud_2B00_706620->field_620_pagers.ClearPager_5D3280(mPagerIdx);
         mPagerIdx = gHud_2B00_706620->field_620_pagers.CreateTimer_5D31F0(mWaitTime);
         mCurrTime = mWaitTime * 30;
@@ -359,7 +364,7 @@ void ChaosManager::Service()
         {
             if (mEffects[i].mTimer > 0)
             {
-                KeepEffect(i);
+                MaintainEffect(i);
                 mEffects[i].mTimer--;
             }
             else

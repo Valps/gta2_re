@@ -63,7 +63,7 @@ class ChaosManager
     void SetupChaosManager();
     void Service();
 
-    void KeepEffect(u16 effect_idx);
+    void MaintainEffect(u16 effect_idx);
     void DeactivateEffect(u16 effect_idx);
 
     void DrawEffectBriefText(const wchar_t* pText);
