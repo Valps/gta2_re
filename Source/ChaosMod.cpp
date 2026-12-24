@@ -97,6 +97,22 @@ void ChaosManager::DrawEffectBriefText(const wchar_t* pText)
     gHud_2B00_706620->field_1080_pickup_text.CalcTextWidth_5D53E0();
 }
 
+u16 ChaosManager::GetRandomEffect()
+{
+    u16 effect_id;
+    bool effect_chosen = false;
+    while (!effect_chosen)
+    {
+        effect_id = (u16)gRng_6F6784.get_int_4F7AE0(ChaosEffectsEnum::num_of_effects);
+
+        if (!mEffects[effect_id].bForceDisable)
+        {
+            effect_chosen = true;
+        }
+    }
+    return effect_id;
+}
+
 // Keep the temporary effects going on, or working
 void ChaosManager::MaintainEffect(u16 effect_idx)
 {
@@ -325,7 +341,8 @@ void ChaosManager::Service()
     if (!mCurrTime)
     {
         // Activate a random effect
-        s16 effect_type = gRng_6F6784.get_int_4F7AE0(ChaosEffectsEnum::num_of_effects);
+        u16 effect_type = GetRandomEffect();
+
         switch (effect_type)
         {
             case ChaosEffectsEnum::increase_wanted_level_0:

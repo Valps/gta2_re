@@ -66,6 +66,7 @@ class ChaosManager
     void MaintainEffect(u16 effect_idx);
     void DeactivateEffect(u16 effect_idx);
 
+    u16 GetRandomEffect();
     void DrawEffectBriefText(const wchar_t* pText);
 
     void IncreaseWantedLevel();
