@@ -12,6 +12,8 @@
 ChaosManager* gChaosManager;
 ChaosSettings gChaosSettings;
 
+EXTERN_GLOBAL(Ang16, kAngZero_706610);
+
 Fix16 gCamMargin = Fix16(3);
 
 Fix16_Vec gAirRaidCentralCoords;
@@ -116,7 +118,9 @@ u16 ChaosManager::GetRandomEffect()
     {
         effect_id = (u16)gRng_6F6784.get_int_4F7AE0(ChaosEffectsEnum::num_of_effects);
 
-        if (!mEffects[effect_id].bForceDisable && effect_id != (u16)mLastEffectActivated) // Do not repeat
+        if (!mEffects[effect_id].bForceDisable          // Not disabled
+            && effect_id != (u16)mLastEffectActivated   // Do not repeat
+            && !IsActive(effect_id))                    // Not enabled yet
         {
             effect_chosen = true;
         }
@@ -195,6 +199,23 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             break;
         }
         
+        case ChaosEffectsEnum::rotate_hud_8:
+        {
+            s16 curr_timer = mEffects[ChaosEffectsEnum::rotate_hud_8].mTimer;
+            if (curr_timer > (gRotateHUDSecondsBase * 30) * 2)
+            {
+                kAngZero_706610 = Ang16(360);
+            }
+            else if (curr_timer > (gRotateHUDSecondsBase * 30) * 1)
+            {
+                kAngZero_706610 = Ang16(720);
+            }
+            else
+            {
+                kAngZero_706610 = Ang16(1080);
+            }
+            break;
+        }
     }
 }
 
@@ -222,6 +243,10 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
                 mAirRaidSoundObj->Dealloc_5291B0();
                 mAirRaidSoundObj = NULL;
             }
+            break;
+
+        case ChaosEffectsEnum::rotate_hud_8:
+            kAngZero_706610 = Ang16(0);
             break;
     }
 }
@@ -381,6 +406,15 @@ void ChaosManager::SetLowFPS()
     DrawEffectBriefText(L"Original Multiplayer Lag");
 }
 
+void ChaosManager::StartRotatingHUD()
+{
+    mEffects[ChaosEffectsEnum::rotate_hud_8].bStatus = true;
+    mEffects[ChaosEffectsEnum::rotate_hud_8].mEffectType = EffectType::Temporary_1;
+    mEffects[ChaosEffectsEnum::rotate_hud_8].mTimer = GetScaledTiming(gRotateHUDSecondsBase * 3) * 30;
+
+    DrawEffectBriefText(L"Rotate HUD");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -419,6 +453,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::multiplayer_lag_7:
                 SetLowFPS();
+                break;
+            case ChaosEffectsEnum::rotate_hud_8:
+                StartRotatingHUD();
                 break;
         }
 

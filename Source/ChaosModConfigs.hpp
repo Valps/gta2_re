@@ -17,3 +17,7 @@ Fix16 gAirRaidShellingPosWeight_Foot = Fix16(0.8f);  // bias towards the initial
 
 u16 gFireAndWaterSeconds = 60;
 u16 gLowFPSSeconds = 40;
+u16 gRotateHUDSecondsBase = 25; // 25 * 3
+
+
+
