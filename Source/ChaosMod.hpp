@@ -91,6 +91,7 @@ class ChaosManager
     u16 mWaitTime;   // time between activations
     s16 mCurrTime;   // time remaining to activate
     s32 mPagerIdx;
+    s16 mLastEffectActivated;
 
     Object* mAirRaidSoundObj;
 

@@ -95,13 +95,14 @@ void ChaosManager::DrawEffectBriefText(const wchar_t* pText)
 
 u16 ChaosManager::GetRandomEffect()
 {
+    // TODO: add a retries limit to avoid infinite loop in the worst case
     u16 effect_id;
     bool effect_chosen = false;
     while (!effect_chosen)
     {
         effect_id = (u16)gRng_6F6784.get_int_4F7AE0(ChaosEffectsEnum::num_of_effects);
 
-        if (!mEffects[effect_id].bForceDisable)
+        if (!mEffects[effect_id].bForceDisable && effect_id != (u16)mLastEffectActivated) // Do not repeat
         {
             effect_chosen = true;
         }
@@ -195,6 +196,7 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
 
 void ChaosManager::ManageDisabledEffects()
 {
+    // Provisional function, may be used later
     mEffects[ChaosEffectsEnum::explode_all_cars_onscreen_1].bForceDisable = true;
 }
 
@@ -205,6 +207,7 @@ void ChaosManager::SetupChaosManager()
         mIsActive = gChaosSettings.mActived;
         mWaitTime = gChaosSettings.mWaitTimeSeconds;
         mCurrTime = mWaitTime * 30;
+        mLastEffectActivated = -1;
 
         // Effect timer
         mPagerIdx = gHud_2B00_706620->field_620_pagers.CreateTimer_5D31F0(mWaitTime);
@@ -371,6 +374,8 @@ void ChaosManager::Service()
                 FireAndWater();
                 break;
         }
+
+        mLastEffectActivated = effect_type;
         
         // Reset pager timer
         gHud_2B00_706620->field_620_pagers.ClearPager_5D3280(mPagerIdx);

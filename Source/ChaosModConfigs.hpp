@@ -2,6 +2,8 @@
 
 #include "Function.hpp"
 
+// Timing
+
 u16 gAllLightsPurpleSeconds = 30;
 u16 gZoomPlayerSpriteSeconds = 75;
 
