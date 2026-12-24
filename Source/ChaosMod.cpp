@@ -179,13 +179,17 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
 
 void ChaosManager::SetupChaosManager()
 {
-    mIsActive = gChaosSettings.mActived;
-    mWaitTime = gChaosSettings.mWaitTimeSeconds;
-    mCurrTime = mWaitTime * 30;
+    if (mIsActive)
+    {
+        mIsActive = gChaosSettings.mActived;
+        mWaitTime = gChaosSettings.mWaitTimeSeconds;
+        mCurrTime = mWaitTime * 30;
 
-    mPagerIdx = gHud_2B00_706620->field_620_pagers.CreateTimer_5D31F0(mWaitTime);
+        // Effect timer
+        mPagerIdx = gHud_2B00_706620->field_620_pagers.CreateTimer_5D31F0(mWaitTime);
+    }
 
-    // Clear effects
+    // Clear effects data
     for (u32 i = 0; i < GTA2_COUNTOF(mEffects); i++)
     {
         mEffects[i].bStatus = false;
@@ -308,6 +312,11 @@ void ChaosManager::FireAndWater()
 
 void ChaosManager::Service()
 {
+    if (!mIsActive)
+    {
+        return;
+    }
+
     mCurrTime--;
     if (!mCurrTime)
     {
