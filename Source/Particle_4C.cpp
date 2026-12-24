@@ -1468,6 +1468,12 @@ bool Particle_4C::UpdateCollisionBurst_state_31_34_53BAC0()
 
     spread = Ang16::Fix16_To_Ang16_40F540(kFpOne64th_6FD328 * (Fix16(field_46_sub_state) + Fix16(gRng_6F6784.get_int_4F7AE0(static_cast<s16>(field_46_sub_state))) - kFpFour_6FD4AC));
 
+    // Fix flamethrower and water stream crash
+    if (pChar && pChar->field_7C_pPed && !pChar->field_7C_pPed->field_168_game_object)
+    {
+        return true;
+    }
+
     if (pChar)
     {
         vel = pChar->field_7C_pPed->GetVelocityVector_45B520();
