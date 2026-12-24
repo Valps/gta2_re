@@ -20,6 +20,7 @@ enum
     rotate_hud_8 = 8,
     martial_law_9 = 9,
     beyblade_10 = 10,
+    tow_trucks_everywhere_11 = 11,
 
     num_of_effects,
 };
@@ -91,6 +92,7 @@ class ChaosManager
     void StartRotatingHUD();
     void DoMartialLaw();
     void StartBeyblade();
+    void TowTrucksEverywhere();
 
     inline bool IsActive(s32 effect_id)
     {

@@ -488,6 +488,15 @@ void ChaosManager::StartBeyblade()
     DrawEffectBriefText(L"Beyblade Let it RIP");
 }
 
+void ChaosManager::TowTrucksEverywhere()
+{
+    mEffects[ChaosEffectsEnum::tow_trucks_everywhere_11].bStatus = true;
+    mEffects[ChaosEffectsEnum::tow_trucks_everywhere_11].mEffectType = EffectType::Temporary_1;
+    mEffects[ChaosEffectsEnum::tow_trucks_everywhere_11].mTimer = GetScaledTiming(gTowTrucksEverySeconds) * 30;
+
+    DrawEffectBriefText(L"Two Tow Tow Two!");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -535,6 +544,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::beyblade_10:
                 StartBeyblade();
+                break;
+            case ChaosEffectsEnum::tow_trucks_everywhere_11:
+                TowTrucksEverywhere();
                 break;
         }
 

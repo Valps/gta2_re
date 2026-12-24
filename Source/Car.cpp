@@ -45,6 +45,7 @@
 #include "root_sound.hpp"
 #include "sprite.hpp"
 #include "TextTable.hpp"
+#include "ChaosMod.hpp"
 #include "winmain.hpp"
 
 // field_A4_light_flags bits of CarLightFlags8: bEmergencyLights, bLightFlashing and bHeadlightFlash
@@ -614,6 +615,12 @@ MATCH_FUNC(0x444ab0)
 u32 CarManager::SelectTrafficCarModel_444AB0(Player* pPlayer, gmp_zone_info* pZoneInfo, Fix16 density_scale, u16* pOutCategory)
 {
     s32 result;
+
+    if (gChaosManager->IsActive(ChaosEffectsEnum::tow_trucks_everywhere_11))
+    {
+        return car_model_enum::TOWTRUCK;
+    }
+
     Fix16 density_calc = Fix16(pZoneInfo->field_0_car_density) / Fix16(1000);
     if (density_calc == gFix16_6777CC)
     {
