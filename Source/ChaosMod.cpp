@@ -19,6 +19,66 @@ s16 gAirRaidRadius = 4;
 u16 gAirRaidFramesBetweenShells = 10;
 Fix16_Vec gAirRaidCentralCoords;
 
+Fix16 gNPCRadiusScare = Fix16(8);
+
+void ScareAllDrivers(Fix16 x, Fix16 y, Fix16 z)
+{
+    for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
+    {
+        if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
+            && pCarIter->field_5C_AI)
+        {
+            Fix16 distance = Fix16::MaxAbsDistance_42A6B0(pCarIter->GetX_41E430(), pCarIter->GetY_41E440(), x, y);
+            if (distance < gNPCRadiusScare)
+            {
+                //HandleShootingAtCar_46FC90();
+                Ped* pDriver = pCarIter->field_54_driver;
+                if (pDriver)
+                {
+                    if (pDriver->PedTypeIs_45EDE0(ped_type::dummy_3))
+                    {
+                        Ped* pDriver2 = pCarIter->field_54_driver;
+                        if (pDriver2->get_objective_403A80() != objectives_enum::leave_car_36)
+                        {
+                            pDriver2->SpawnDriverRunAway_45C650(pCarIter, gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+void ScareAllNPCs(Fix16 x, Fix16 y, Fix16 z)
+{
+    // Seems to crash sometimes, not safe for use
+    /*
+    for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
+    {
+        if (!pPedIter->is_player_41B0A0() && pPedIter->field_28C_threat_reaction == threat_reaction_enum::run_away_3)
+        {
+            Fix16 distance = Fix16::MaxAbsDistance_42A6B0(pPedIter->get_cam_x(), pPedIter->get_cam_y(), x, y);
+            if (distance < gNPCRadiusScare)
+            {
+                if (pPedIter->field_16C_car)
+                {
+                    pPedIter->SetObjective(objectives_enum::leave_car_and_flee_34);
+                    pPedIter->SetTargetObjectiveCar(pPedIter->field_16C_car);
+                }
+                else
+                {
+                    pPedIter->SetObjective(objectives_enum::flee_on_foot_till_safe_1);
+                }
+                pPedIter->field_1B8_target_x = x;
+                pPedIter->field_1BC_target_y = y;
+                pPedIter->field_1C0_target_z = z;
+            }
+        }
+    }
+    */
+    ScareAllDrivers(x, y, z);
+}
+
 ChaosManager::ChaosManager()
 {
     mAirRaidSoundObj = NULL;
@@ -84,6 +144,8 @@ void ChaosManager::KeepEffect(u16 effect_idx)
                                                             0);
                 }
             }
+            // Scare people
+            gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped->AddThreateningPedToList_46FC70();
             break;
         }
         
@@ -229,6 +291,8 @@ void ChaosManager::StartAirRaid()
                                                                     gAirRaidCentralCoords.x,
                                                                     gAirRaidCentralCoords.y,
                                                                     gAirRaidCentralCoords.z);
+    
+    ScareAllNPCs(gAirRaidCentralCoords.x, gAirRaidCentralCoords.y, gAirRaidCentralCoords.z);
 
     DrawEffectBriefText(L"Air Raid");
 }
