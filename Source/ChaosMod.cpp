@@ -404,7 +404,6 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
                     pPursuitTarget->field_4_wanted_level = pPursuitTarget->field_0_criminal_ped->get_wanted_star_count_46EF00();
                 }
             }
-            //gRoot_sound_66B038.PlayVoice_40F090(voice_line::raceover_33);
             break;
         }
 
@@ -412,6 +411,9 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
             DrawEffectBriefText(L"Travel to the Future!");
             break;
 
+        case ChaosEffectsEnum::all_powerups_20:
+            gGame_0x40_67E008->field_38_local_player->ClearPowerUpsExceptJailCard_564CF0();
+            break;
     }
 }
 
@@ -790,6 +792,28 @@ void ChaosManager::StartOneHitKO()
     DrawEffectBriefText(L"One Hit, KO");
 }
 
+void ChaosManager::GetAllPowerups()
+{
+    Player* pPlayer = gGame_0x40_67E008->field_38_local_player;
+
+    for (s32 i = 0; i < GTA2_COUNTOF_S(pPlayer->field_6F4_power_up_timers); i++)
+    {
+        if (i != power_up_indices::Armor_3)
+        {
+            pPlayer->CollectPowerUp_564D60(i);
+            pPlayer->field_6F4_power_up_timers[i] = 2100;
+        }
+        else
+        {
+            pPlayer->field_6F4_power_up_timers[i] = 11;
+        }
+    }
+
+    mEffects[ChaosEffectsEnum::all_powerups_20].SetTemporaryEffect(GetScaledTiming(gAllPowerupsSeconds));
+
+    DrawEffectBriefText(L"All Powerups*");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -864,6 +888,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::ohko_19:
                 StartOneHitKO();
+                break;
+            case ChaosEffectsEnum::all_powerups_20:
+                GetAllPowerups();
                 break;
         }
         

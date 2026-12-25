@@ -29,6 +29,7 @@ enum
     to_the_future_17 = 17,
     trigger_car_bomb_18 = 18,
     ohko_19 = 19,
+    all_powerups_20 = 20,
 
     num_of_effects,
 };
@@ -119,6 +120,7 @@ class ChaosManager
     void TravelToFuture();
     void TriggerCarBomb();
     void StartOneHitKO();
+    void GetAllPowerups();
 
     inline bool IsActive(s32 effect_id)
     {

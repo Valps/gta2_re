@@ -32,4 +32,5 @@ u16 gTeleportHighInvulTime = 75; // enable invulnerability if the player is fall
 u16 gKillOnPunchSeconds = 65;
 u16 gTravelToTheFutureSeconds = 15;
 u16 gOHKOSeconds = 75;
+u16 gAllPowerupsSeconds = 75; // Only for deactivating the powerups at the end
 
