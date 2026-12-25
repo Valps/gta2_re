@@ -867,6 +867,8 @@ void PublicTransport::SetupTrainAndBusStops_5794B0()
     char_type track_name[8];
     gBusSpawned_6FF1CD = false;
     gBusSpawnDelay_6FF1D0 = 0;
+    gStationCount_6FF1CC = 0; // Fix crash after getting in and out of the game many times
+    
     if (!bSkip_trains_67D550)
     {
         for (u8 track_idx = 0; track_idx < 5; track_idx++)
