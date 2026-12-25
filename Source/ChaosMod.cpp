@@ -326,6 +326,38 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::ohko_19:
+        {
+            Player* pPlayer = gGame_0x40_67E008->field_38_local_player;
+            Ped* pPlayerPed = pPlayer->field_2C4_player_ped;
+            
+            if (!pPlayerPed)
+            {
+                break;
+            }
+
+            if (pPlayerPed->field_216_health > 1)
+            {
+                pPlayerPed->field_216_health = 1;
+            }
+
+            if (pPlayer->HasPowerUp_434920(power_up_indices::Armor_3))
+            {
+                pPlayer->field_6F4_power_up_timers[power_up_indices::Armor_3] = 0;
+            }
+
+            // I don't know if I want to remove invulnerability as well...
+            if (bHardcoreMode)
+            {
+                if (pPlayer->HasPowerUp_434920(power_up_indices::Invulnerability_6))
+                {
+                    pPlayer->field_6F4_power_up_timers[power_up_indices::Invulnerability_6] = 0;
+                    pPlayer->field_2C4_player_ped->ClearInvulnerable_45C050();
+                }
+            }
+            break;
+        }
     }
 }
 
@@ -713,6 +745,41 @@ void ChaosManager::TriggerCarBomb()
     DrawEffectBriefText(L"Tic-Tac BOOM");
 }
 
+void ChaosManager::StartOneHitKO()
+{
+    Player* pPlayer = gGame_0x40_67E008->field_38_local_player;
+    Ped* pPlayerPed = pPlayer->field_2C4_player_ped;
+
+    if (!pPlayerPed)
+    {
+        return;
+    }
+
+    if (pPlayerPed->field_216_health > 1)
+    {
+        pPlayerPed->field_216_health = 1;
+    }
+
+    if (pPlayer->HasPowerUp_434920(power_up_indices::Armor_3))
+    {
+        pPlayer->field_6F4_power_up_timers[power_up_indices::Armor_3] = 0;
+    }
+
+    // I don't know if I want to remove invulnerability as well...
+    if (bHardcoreMode)
+    {
+        if (pPlayer->HasPowerUp_434920(power_up_indices::Invulnerability_6))
+        {
+            pPlayer->field_6F4_power_up_timers[power_up_indices::Invulnerability_6] = 0;
+            pPlayer->field_2C4_player_ped->ClearInvulnerable_45C050();
+        }
+    }
+
+    mEffects[ChaosEffectsEnum::ohko_19].SetTemporaryEffect(GetScaledTiming(gOHKOSeconds));
+
+    DrawEffectBriefText(L"One Hit, KO");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -784,6 +851,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::trigger_car_bomb_18:
                 TriggerCarBomb();
+                break;
+            case ChaosEffectsEnum::ohko_19:
+                StartOneHitKO();
                 break;
         }
         

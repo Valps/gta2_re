@@ -28,6 +28,7 @@ enum
     kill_on_punch_16 = 16,
     to_the_future_17 = 17,
     trigger_car_bomb_18 = 18,
+    ohko_19 = 19,
 
     num_of_effects,
 };
@@ -63,6 +64,13 @@ struct ChaosEffect
     s32 mBackupValue;     // used to restore to previous value
 
     bool bForceDisable;   // Disable this effect
+
+    inline void SetTemporaryEffect(u16 seconds)
+    {
+        bStatus = true;
+        mEffectType = EffectType::Temporary_1;
+        mTimer = seconds * 30;
+    }
 };
 
 struct ChaosEffectsStatus
@@ -110,6 +118,7 @@ class ChaosManager
     void DoKillOnPunch();
     void TravelToFuture();
     void TriggerCarBomb();
+    void StartOneHitKO();
 
     inline bool IsActive(s32 effect_id)
     {

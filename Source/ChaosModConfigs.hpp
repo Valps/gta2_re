@@ -3,6 +3,8 @@
 #include "Function.hpp"
 #include "fix16.hpp"
 
+bool bHardcoreMode = false;     // TODO: implement on menu
+
 // Timing
 
 u16 gAllLightsPurpleSeconds = 85;
@@ -28,4 +30,5 @@ u16 gTeleportHighSeconds = 5;
 u16 gTeleportHighInvulTime = 75; // enable invulnerability if the player is falling on foot
 u16 gKillOnPunchSeconds = 65;
 u16 gTravelToTheFutureSeconds = 15;
+u16 gOHKOSeconds = 75;
 
