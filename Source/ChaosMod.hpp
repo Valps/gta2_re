@@ -27,6 +27,7 @@ enum
     high_high_15 = 15,
     kill_on_punch_16 = 16,
     to_the_future_17 = 17,
+    trigger_car_bomb_18 = 18,
 
     num_of_effects,
 };
@@ -108,6 +109,7 @@ class ChaosManager
     void TeleportHigh();
     void DoKillOnPunch();
     void TravelToFuture();
+    void TriggerCarBomb();
 
     inline bool IsActive(s32 effect_id)
     {

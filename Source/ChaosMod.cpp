@@ -18,6 +18,7 @@ ChaosManager* gChaosManager;
 ChaosSettings gChaosSettings;
 
 EXTERN_GLOBAL(Ang16, kAngZero_706610);
+//EXTERN_GLOBAL(u16, gBriefFont_7065C4);
 
 Fix16 gCamMargin = Fix16(3);
 
@@ -103,7 +104,7 @@ ChaosManager::~ChaosManager()
 
 void ChaosManager::DrawEffectBriefText(const wchar_t* pText)
 {
-    gHud_2B00_706620->chaos_effect_text.field_0_timer = 140;
+    gHud_2B00_706620->chaos_effect_text.field_0_timer = (char_type)140;
     wcscpy(gHud_2B00_706620->chaos_effect_text.field_2_str, pText);
     gHud_2B00_706620->chaos_effect_text.CalcTextWidth_5D53E0();
 }
@@ -666,6 +667,52 @@ void ChaosManager::TravelToFuture()
     mEffects[ChaosEffectsEnum::to_the_future_17].mTimer = GetScaledTiming(gTravelToTheFutureSeconds) * 30;
 }
 
+void ChaosManager::TriggerCarBomb()
+{
+    Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
+    Car* pPlayerCar = pPlayerPed->get_car_416B60();
+
+    if (pPlayerCar != NULL)
+    {
+        // Player is in a car, so choose his one
+        pPlayerCar->FireCarBomb_440F90(false);
+        //gHud_2B00_706620->field_650_texts.DisplayText_5D1F50(L"Think Fast!", 10, 450, gBriefFont_7065C4, 90);
+    }
+    else
+    {
+        // Player not in a car, so choose the closest one instead
+        Car* pClosest = NULL;
+        Fix16 max_dist = Fix16(9999);
+        Fix16 curr_dist;
+        for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
+        {
+            if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
+                && !pCarIter->IsMaxDamage_40F890())
+            {
+                Sprite* pSprt = pCarIter->GetSprite_440840();
+                if (gGame_0x40_67E008->IsSpriteInAnyPlayerView_4B9890(pSprt, 1)
+                    || gGame_0x40_67E008->IsSpriteInBoundsOrFollowedByAnyPlayer_4B9830(pSprt, gCamMargin))
+                {
+                    curr_dist = Fix16::MaxAbsDistance_42A6B0(pPlayerPed->get_cam_x(), pPlayerPed->get_cam_y(), pCarIter->GetX_41E430(), pCarIter->GetY_41E440());
+
+                    if (curr_dist < max_dist)
+                    {
+                        max_dist = curr_dist;
+                        pClosest = pCarIter;
+                    }
+                }
+            }
+        }
+        if (pClosest)
+        {
+            pClosest->FireCarBomb_440F90(false);
+            //gHud_2B00_706620->field_650_texts.DisplayText_5D1F50(L"Think Fast!", 10, 450, gBriefFont_7065C4, 90);
+        }
+    }
+
+    DrawEffectBriefText(L"Tic-Tac BOOM");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -734,6 +781,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::to_the_future_17:
                 TravelToFuture();
+                break;
+            case ChaosEffectsEnum::trigger_car_bomb_18:
+                TriggerCarBomb();
                 break;
         }
         
