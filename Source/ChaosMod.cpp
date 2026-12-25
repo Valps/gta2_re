@@ -5,6 +5,7 @@
 #include "Game.hpp"
 #include "Player.hpp"
 #include "Police.hpp"
+#include "debug.hpp"
 #include "Char_Pool.hpp"
 #include "Object_5C.hpp"
 #include "Police.hpp"
@@ -48,9 +49,9 @@ void ChaosManager::DrawEffectBriefText(const wchar_t* pText)
 
 void ChaosManager::DrawEffectTimers()
 {
-    wchar_t buffer[60];
+    wchar_t buffer[30];
 
-    if (!mDrawEffectTimers)
+    if (!mDrawEffectTimers || bSkip_user_67D506)
     {
         return;
     }
@@ -66,8 +67,6 @@ void ChaosManager::DrawEffectTimers()
         {
             u16 seconds = (u16)(mEffects[i].mTimer / 30);
             swprintf(buffer, L"%2d:%02d %s", seconds / 60, seconds % 60, GetEffectName(i));
-
-            //gGtx_0x106C_703DD4->GetLineSpacing_5AA800(gStyleTextFont_703BAA);
 
             DrawText_5D7720(buffer, 470, ypos, gStyleTextFont_703BAA, text_palette_type, pPlayer->field_790_hud_palette - 1, 0, 0);
             ypos -= 20;
@@ -472,6 +471,19 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
                     pPedIter->SetObjective(objectives_enum::no_obj_0);
                     pPedIter->SetStatesForObjective_4633E0(false);
                 }
+            }
+            break;
+        }
+
+        case ChaosEffectsEnum::disable_hud_28:
+        {
+            if (mEffects[ChaosEffectsEnum::disable_hud_28].mBackupValue)
+            {
+                bSkip_user_67D506 = true;
+            }
+            else
+            {
+                bSkip_user_67D506 = false;
             }
             break;
         }
@@ -884,7 +896,7 @@ void ChaosManager::DoAngryDrivers()
 {
     mEffects[ChaosEffectsEnum::angry_drivers_21].SetTemporaryEffect(GetScaledTiming(gAngryDrivers));
 
-    DrawEffectBriefText(L"Angry Drivers");
+    DrawEffectBriefText(L"Agressive Drivers");
 }
 
 void ChaosManager::DoUndecidedDrivers()
@@ -929,6 +941,20 @@ void ChaosManager::RemoveGangCarMarks()
     mEffects[ChaosEffectsEnum::no_gang_marks_27].SetTemporaryEffect(GetScaledTiming(gNoGangCarMarksSeconds));
 
     DrawEffectBriefText(L"No gang car marks*");
+}
+
+void ChaosManager::DisableHUD()
+{
+    if (!mEffects[ChaosEffectsEnum::disable_hud_28].bStatus)
+    {
+        mEffects[ChaosEffectsEnum::disable_hud_28].mBackupValue = (s32)bSkip_user_67D506;
+    }
+
+    mEffects[ChaosEffectsEnum::disable_hud_28].SetTemporaryEffect(GetScaledTiming(gDisableHUD));
+
+    bSkip_user_67D506 = true;
+
+    DrawEffectBriefText(L"No HUD"); // This won't show on screen :p
 }
 
 void ChaosManager::Service()
@@ -1029,6 +1055,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::no_gang_marks_27:
                 RemoveGangCarMarks();
+                break;
+            case ChaosEffectsEnum::disable_hud_28:
+                DisableHUD();
                 break;
         }
         

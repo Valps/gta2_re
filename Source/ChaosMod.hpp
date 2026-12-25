@@ -39,6 +39,7 @@ enum
     superstar_25 = 25,
     gang_marking_26 = 26,
     no_gang_marks_27 = 27,
+    disable_hud_28 = 28,
 
     num_of_effects,
 };
@@ -138,6 +139,7 @@ class ChaosManager
     void Superstar();
     void CarsWithGangMarkers();
     void RemoveGangCarMarks();
+    void DisableHUD();
 
     inline bool IsActive(s32 effect_id)
     {

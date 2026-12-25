@@ -101,9 +101,9 @@ const wchar_t* GetEffectName(u16 effect_idx)
         case ChaosEffectsEnum::rotate_hud_8:
             return L"Rot HUD";
         case ChaosEffectsEnum::martial_law_9:
-            return L"Army";
+            return L"Army law";
         case ChaosEffectsEnum::beyblade_10:
-            return L"Beybl";
+            return L"Beyblade";
         case ChaosEffectsEnum::tow_trucks_everywhere_11:
             return L"Tow Trck";
         case ChaosEffectsEnum::honk_always_12:
@@ -125,7 +125,7 @@ const wchar_t* GetEffectName(u16 effect_idx)
         case ChaosEffectsEnum::all_powerups_20:
             return L"Powerups";
         case ChaosEffectsEnum::angry_drivers_21:
-            return L"Angry";
+            return L"Agressiv";
         case ChaosEffectsEnum::undecided_drivers_22:
             return L"Lefters";
         case ChaosEffectsEnum::cop_cars_everywhere_23:
@@ -138,6 +138,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"GangMark";
         case ChaosEffectsEnum::no_gang_marks_27:
             return L"NoMarks";
+        case ChaosEffectsEnum::disable_hud_28:
+            return L"No HUD";
 
         default:
             return L"???";
