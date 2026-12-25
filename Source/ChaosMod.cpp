@@ -386,6 +386,24 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::superstar_25:
+        {
+            Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
+            for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
+            {
+                if (pPedIter->PedTypeIs_45EDE0(ped_type::dummy_3) && pPedIter->field_168_game_object
+                    && !pPedIter->isDead_403B60() && !pPedIter->IsLawEnforcement_45B4E0())
+                {
+                    pPedIter->ClearPanicking_403960();
+                    pPedIter->SetObjective2_463830(objectives_enum::follow_char_9);
+                    pPedIter->SetInternalTargetPed_403AE0(pPlayerPed);
+                    pPedIter->SetObjective(objectives_enum::no_obj_0);
+                    pPedIter->SetStatesForObjective_4633E0(false);
+                }
+            }
+            break;
+        }
     }
 }
 
@@ -440,6 +458,22 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
         case ChaosEffectsEnum::all_powerups_20:
             gGame_0x40_67E008->field_38_local_player->ClearPowerUpsExceptJailCard_564CF0();
             break;
+
+        case ChaosEffectsEnum::superstar_25:
+        {
+            for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
+            {
+                if (pPedIter->PedTypeIs_45EDE0(ped_type::dummy_3)
+                    && pPedIter->GetInternalObjective_403A90() == objectives_enum::follow_car_on_foot_with_offset_56
+                    || pPedIter->GetInternalObjective_403A90() == objectives_enum::follow_char_9)
+                {
+                    pPedIter->SetObjective2_463830(objectives_enum::no_obj_0);
+                    pPedIter->SetObjective(objectives_enum::no_obj_0);
+                    pPedIter->SetStatesForObjective_4633E0(false);
+                }
+            }
+            break;
+        }
     }
 }
 
@@ -872,6 +906,13 @@ void ChaosManager::SetLargeExplosions()
     DrawEffectBriefText(L"All explosions large");
 }
 
+void ChaosManager::Superstar()
+{
+    mEffects[ChaosEffectsEnum::superstar_25].SetTemporaryEffect(GetScaledTiming(gSuperstarSeconds));
+
+    DrawEffectBriefText(L"Superstar!");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -961,6 +1002,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::large_explosions_24:
                 SetLargeExplosions();
+                break;
+            case ChaosEffectsEnum::superstar_25:
+                Superstar();
                 break;
         }
         
