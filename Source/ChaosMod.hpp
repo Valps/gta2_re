@@ -3,6 +3,8 @@
 #include "Function.hpp"
 #include "Object_5C.hpp"
 
+#define EFFECTS_HISTORY_SIZE 5
+
 class Ang16;
 
 namespace ChaosEffectsEnum
@@ -157,7 +159,7 @@ class ChaosManager
     s32 mPagerIdx;
     Fix16 mTimeScaler;      // Scale the temporary effects times
 
-    s16 mLastEffectsActivated[3];
+    s16 mLastEffectsActivated[EFFECTS_HISTORY_SIZE];
 
     Object* mAirRaidSoundObj;
 
