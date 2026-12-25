@@ -542,6 +542,10 @@ void ChaosManager::ManageDisabledEffects()
     {
         mEffects[ChaosEffectsEnum::solar_eclipse_30].bForceDisable = true;
     }
+    else
+    {
+        mEffects[ChaosEffectsEnum::all_lights_purple_4].bForceDisable = true;
+    }
 
     // Not safe effects, let the player decide
     if (bSafeMode)
