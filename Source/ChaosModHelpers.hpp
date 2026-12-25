@@ -1,0 +1,16 @@
+#pragma once
+
+#include "Function.hpp"
+
+class Fix16;
+class Sprite;
+
+extern Fix16 GetAveragePosition(Fix16 x1, Fix16 x2, Fix16 weight);
+
+extern bool IsSpriteInPlayerCamOrClose(Sprite* pSprt);
+
+extern void ScareAllDrivers(Fix16 x, Fix16 y, Fix16 z);
+
+extern void ScareAllNPCs(Fix16 x, Fix16 y, Fix16 z);
+
+extern const wchar_t* GetEffectName(u16 effect_idx);

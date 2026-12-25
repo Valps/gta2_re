@@ -108,6 +108,7 @@ class ChaosManager
     bool HasRecentlyActivated(s32 effect_id);
 
     void DrawEffectBriefText(const wchar_t* pText);
+    void DrawEffectTimers();
 
     void IncreaseWantedLevel();
     void ExplodeAllCarsOnScreen();
@@ -157,6 +158,7 @@ class ChaosManager
     u16 mWaitTime;   // time between activations
     s16 mCurrTime;   // time remaining to activate
     s32 mPagerIdx;
+    bool mDrawEffectTimers;
     Fix16 mTimeScaler;      // Scale the temporary effects times
 
     s16 mLastEffectsActivated[EFFECTS_HISTORY_SIZE];

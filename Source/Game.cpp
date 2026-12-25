@@ -423,6 +423,8 @@ void Game::Draw_4B92D0()
 
     gHud_2B00_706620->DrawGui_5D6860(); // user
 
+    gChaosManager->DrawEffectTimers();
+
     if (bDo_mike_67D5CC)
     {
         gMike_A80_6F7328->DebugDrawProfiling_4FF250();

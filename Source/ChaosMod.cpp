@@ -1,4 +1,5 @@
 #include "ChaosMod.hpp"
+#include "ChaosModHelpers.hpp"
 #include "Hud.hpp"
 #include "rng.hpp"
 #include "Game.hpp"
@@ -10,6 +11,8 @@
 #include "Car.hpp"
 #include "CarPhysics.hpp"
 #include "sound_obj.hpp"
+#include "Draw.hpp"
+#include "gtx_0x106C.hpp"
 #include "explosion_type.hpp"
 #include "voice_line.hpp"
 #include "ChaosModConfigs.hpp"
@@ -20,85 +23,11 @@ ChaosManager* gChaosManager;
 ChaosSettings gChaosSettings;
 
 EXTERN_GLOBAL(Ang16, kAngZero_706610);
-//EXTERN_GLOBAL(u16, gBriefFont_7065C4);
-
-Fix16 gCamMargin = Fix16(3);
+extern Fix16 gCamMargin;
 
 Fix16_Vec gAirRaidCentralCoords;
-Fix16 gNPCRadiusScare = Fix16(5);
 
 bool bWasPlayerOnCarOnActivation = false;
-
-// Average the position using a weight
-Fix16 GetAveragePosition(Fix16 x1, Fix16 x2, Fix16 weight)
-{
-    Fix16 compl_weight = Fix16(1) - weight;
-    return (x1 * weight) + (x2 * compl_weight);
-}
-
-bool IsSpriteInPlayerCamOrClose(Sprite* pSprt)
-{
-    return gGame_0x40_67E008->IsSpriteInAnyPlayerView_4B9890(pSprt, 1)
-        || gGame_0x40_67E008->IsSpriteInBoundsOrFollowedByAnyPlayer_4B9830(pSprt, gCamMargin);
-}
-
-void ScareAllDrivers(Fix16 x, Fix16 y, Fix16 z)
-{
-    for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
-    {
-        if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
-            && pCarIter->field_5C_AI)
-        {
-            Fix16 distance = Fix16::MaxAbsDistance_42A6B0(pCarIter->GetX_41E430(), pCarIter->GetY_41E440(), x, y);
-            if (distance < gNPCRadiusScare)
-            {
-                //HandleShootingAtCar_46FC90();
-                Ped* pDriver = pCarIter->field_54_driver;
-                if (pDriver)
-                {
-                    if (pDriver->PedTypeIs_45EDE0(ped_type::dummy_3))
-                    {
-                        Ped* pDriver2 = pCarIter->field_54_driver;
-                        if (pDriver2->get_objective_403A80() != objectives_enum::leave_car_36)
-                        {
-                            pDriver2->SpawnDriverRunAway_45C650(pCarIter, gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped);
-                        }
-                    }
-                }
-            }
-        }
-    }
-}
-
-void ScareAllNPCs(Fix16 x, Fix16 y, Fix16 z)
-{
-    // Seems to crash sometimes, not safe for use
-    /*
-    for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
-    {
-        if (!pPedIter->is_player_41B0A0() && pPedIter->field_28C_threat_reaction == threat_reaction_enum::run_away_3)
-        {
-            Fix16 distance = Fix16::MaxAbsDistance_42A6B0(pPedIter->get_cam_x(), pPedIter->get_cam_y(), x, y);
-            if (distance < gNPCRadiusScare)
-            {
-                if (pPedIter->field_16C_car)
-                {
-                    pPedIter->SetObjective(objectives_enum::leave_car_and_flee_34);
-                    pPedIter->SetTargetObjectiveCar(pPedIter->field_16C_car);
-                }
-                else
-                {
-                    pPedIter->SetObjective(objectives_enum::flee_on_foot_till_safe_1);
-                }
-                pPedIter->field_1B8_target_x = x;
-                pPedIter->field_1BC_target_y = y;
-                pPedIter->field_1C0_target_z = z;
-            }
-        }
-    }
-    */
-    ScareAllDrivers(x, y, z);
-}
 
 ChaosManager::ChaosManager()
 {
@@ -115,6 +44,35 @@ void ChaosManager::DrawEffectBriefText(const wchar_t* pText)
     gHud_2B00_706620->chaos_effect_text.field_0_timer = (char_type)140;
     wcscpy(gHud_2B00_706620->chaos_effect_text.field_2_str, pText);
     gHud_2B00_706620->chaos_effect_text.CalcTextWidth_5D53E0();
+}
+
+void ChaosManager::DrawEffectTimers()
+{
+    wchar_t buffer[60];
+
+    if (!mDrawEffectTimers)
+    {
+        return;
+    }
+
+    Player* pPlayer = gGame_0x40_67E008->field_38_local_player;
+    const s32 text_palette_type = (pPlayer->field_78C_hud_palette_type != palette_types_enum::user_remaps_7) ? palette_types_enum::sprites_2 : palette_types_enum::font_remaps_8;
+    
+    s16 ypos = 460;
+
+    for (u32 i = 0; i < GTA2_COUNTOF(mEffects); i++)
+    {
+        if (mEffects[i].bStatus && mEffects[i].mEffectType == EffectType::Temporary_1)
+        {
+            u16 seconds = (u16)(mEffects[i].mTimer / 30);
+            swprintf(buffer, L"%2d:%02d %s", seconds / 60, seconds % 60, GetEffectName(i));
+
+            //gGtx_0x106C_703DD4->GetLineSpacing_5AA800(gStyleTextFont_703BAA);
+
+            DrawText_5D7720(buffer, 470, ypos, gStyleTextFont_703BAA, text_palette_type, pPlayer->field_790_hud_palette - 1, 0, 0);
+            ypos -= 20;
+        }
+    }
 }
 
 void ChaosManager::RegisterEffectInHistory(u16 effect_idx)
@@ -545,11 +503,13 @@ void ChaosManager::ManageDisabledEffects()
 
 void ChaosManager::SetupChaosManager()
 {
+    mIsActive = gChaosSettings.mActived;
+
     if (mIsActive)
     {
-        mIsActive = gChaosSettings.mActived;
         mWaitTime = gChaosSettings.mWaitTimeSeconds;
         mCurrTime = mWaitTime * 30;
+        mDrawEffectTimers = false;
 
         for (s16 i = 0; i < GTA2_COUNTOF_S(mLastEffectsActivated); i++)
         {

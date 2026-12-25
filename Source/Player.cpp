@@ -36,6 +36,7 @@
 #include "winmain.hpp"
 #include "TagGame.hpp"
 #include "PlayerCrimeStats.hpp"
+#include "ChaosMod.hpp"
 #include <DINPUT.H>
 
 // Forward declarations: the functions below are in address order
@@ -57,6 +58,8 @@ DEFINE_GLOBAL_INIT(Ang16, kMaxJumpTurnSpeed_6FE450, Ang16(24), 0x6FE450);
 DEFINE_GLOBAL_INIT(Ang16, kMaxTurnSpeed_6FE700, Ang16(48), 0x6FE700);
 DEFINE_GLOBAL_INIT(Fix16, kOne_6FE614, Fix16(1), 0x6FE614);
 DEFINE_GLOBAL_INIT(Fix16, k_instant_gang_radius_6FE634, Fix16(8), 0x6FE634);
+
+EXTERN_GLOBAL(s32, MaxLineWidth_62689C);
 
 struct DebugTest
 {
@@ -1012,7 +1015,18 @@ void Player::Hud_Controls_565890(u16 action)
             case DIK_F8:
                 if (this->IsUser_41DC70())
                 {
-                    Start_GTA2Manager_5E4DE0();
+                    //Start_GTA2Manager_5E4DE0();
+                    if (gChaosManager->mDrawEffectTimers)
+                    {
+                        gChaosManager->mDrawEffectTimers = false;
+                        MaxLineWidth_62689C = 576;
+                    }
+                    else
+                    {
+                        gChaosManager->mDrawEffectTimers = true;
+                        MaxLineWidth_62689C = 400;
+                    }
+                    gHud_2B00_706620->field_DC_brief.FormatCurrentBrief_5D3470();
                 }
                 break;
             case DIK_F9:

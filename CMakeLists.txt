@@ -260,6 +260,8 @@ set(gta2_lib_src
   Source/ImGuiDebug.cpp
   Source/ChaosMod.hpp
   Source/ChaosMod.cpp
+  Source/ChaosModHelpers.hpp
+  Source/ChaosModHelpers.cpp
 )
 
 # global include dirs
