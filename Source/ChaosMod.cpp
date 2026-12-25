@@ -369,6 +369,23 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::undecided_drivers_22:
+        {
+            if (gpRng_67AB34->get_cur_rng_41CFE0() % gUndecidedDriversTicksBetween == 0)
+            {
+                for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
+                {
+                    if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
+                        && pCarIter->field_88_despawn_status != car_despawn_status::despawning_5
+                        && pCarIter->field_5C_AI)
+                    {
+                        pCarIter->field_5C_AI->field_24_bf.bChangingLane = true;
+                    }
+                }
+            }
+            break;
+        }
     }
 }
 
@@ -830,6 +847,13 @@ void ChaosManager::DoAngryDrivers()
     DrawEffectBriefText(L"Angry Drivers");
 }
 
+void ChaosManager::DoUndecidedDrivers()
+{
+    mEffects[ChaosEffectsEnum::undecided_drivers_22].SetTemporaryEffect(GetScaledTiming(gUndecidedDriversSeconds));
+
+    DrawEffectBriefText(L"Everyone likes the Left");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -910,6 +934,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::angry_drivers_21:
                 DoAngryDrivers();
+                break;
+            case ChaosEffectsEnum::undecided_drivers_22:
+                DoUndecidedDrivers();
                 break;
         }
         

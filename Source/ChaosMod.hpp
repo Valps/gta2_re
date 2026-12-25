@@ -31,6 +31,7 @@ enum
     ohko_19 = 19,
     all_powerups_20 = 20,
     angry_drivers_21 = 21,
+    undecided_drivers_22 = 22,
 
     num_of_effects,
 };
@@ -123,6 +124,7 @@ class ChaosManager
     void StartOneHitKO();
     void GetAllPowerups();
     void DoAngryDrivers();
+    void DoUndecidedDrivers();
 
     inline bool IsActive(s32 effect_id)
     {
