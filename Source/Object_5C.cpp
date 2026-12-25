@@ -29,6 +29,7 @@
 #include "map_0x370.hpp"
 #include "sprite.hpp"
 #include "block_face.hpp"
+#include "ChaosMod.hpp"
 
 DEFINE_GLOBAL(Object_5C*, gObject_5C_6F8F84, 0x6F8F84);
 DEFINE_GLOBAL(s32, gObjectCounter_Unused_6F8F88, 0x6f8f88);
@@ -3608,6 +3609,18 @@ Object* Object_5C::CreateExplosion_52A3D0(Fix16 x, Fix16 y, Fix16 z, Ang16 rot, 
         if (!pNewObject->field_C_pAny.pExplosion)
         {
             return NULL;
+        }
+
+        if (gChaosManager->IsActive(ChaosEffectsEnum::large_explosions_24))
+        {
+            // Avoid infinite explosions
+            if (kind == explosion_type::small_18 || kind == explosion_type::item_19
+                || kind == explosion_type::no_ring_32 || kind == explosion_type::small_33
+                || kind == explosion_type::building_45_22 || kind == explosion_type::building_225_23
+                || kind == explosion_type::building_135_24 || kind == explosion_type::building_315_25)
+            {
+                kind = explosion_type::large_20;
+            }
         }
 
         pNewObject->field_C_pAny.pExplosion->SetType_482A90(kind);

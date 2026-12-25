@@ -33,6 +33,7 @@ enum
     angry_drivers_21 = 21,
     undecided_drivers_22 = 22,
     cop_cars_everywhere_23 = 23,
+    large_explosions_24 = 24,
 
     num_of_effects,
 };
@@ -127,6 +128,7 @@ class ChaosManager
     void DoAngryDrivers();
     void DoUndecidedDrivers();
     void CopCarsEverywhere();
+    void SetLargeExplosions();
 
     inline bool IsActive(s32 effect_id)
     {

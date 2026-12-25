@@ -37,4 +37,5 @@ u16 gAngryDrivers = 75;
 u16 gUndecidedDriversSeconds = 85;
 u16 gUndecidedDriversTicksBetween = 60; // ticks
 u16 gCopCarsEverySeconds = 80;
+u16 gAllExplosionsLargeSeconds = 45;
 

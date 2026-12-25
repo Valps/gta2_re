@@ -865,6 +865,13 @@ void ChaosManager::CopCarsEverywhere()
     DrawEffectBriefText(L"Cop Car Show");
 }
 
+void ChaosManager::SetLargeExplosions()
+{
+    mEffects[ChaosEffectsEnum::large_explosions_24].SetTemporaryEffect(GetScaledTiming(gAllExplosionsLargeSeconds));
+
+    DrawEffectBriefText(L"All explosions large");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -951,6 +958,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::cop_cars_everywhere_23:
                 CopCarsEverywhere();
+                break;
+            case ChaosEffectsEnum::large_explosions_24:
+                SetLargeExplosions();
                 break;
         }
         
