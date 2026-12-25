@@ -7350,6 +7350,22 @@ bool TrafficSpawner::SpawnTrafficCar_582480(s32 spawn_type, s32 arrow_direction,
                         }
                     }
 
+                    if (gChaosManager->IsActive(ChaosEffectsEnum::cop_cars_everywhere_23))
+                    {
+                        switch (gPolice_7B8_6FEE40->field_65C_highest_crew_type_in_pursuit)
+                        {
+                            case crew_type::police_3:
+                                car_model = car_model_enum::COPCAR;
+                                break;
+                            case crew_type::fbi_4:
+                                car_model = car_model_enum::EDSELFBI;
+                                break;
+                            case crew_type::army_6:
+                                car_model = car_model_enum::GUNJEEP;
+                                break;
+                        }
+                    }
+
                     Fix16 max_speed = gCarInfo_808_678098->GetModelPhysicsFromIdx_4546B0(car_model)->field_28_max_speed;
                     Fix16 speed;
                     speed = GetRandomTrafficSpeed_583750(max_speed, &speed_kind);
@@ -7563,7 +7579,26 @@ bool TrafficSpawner::SpawnTrafficCar_582480(s32 spawn_type, s32 arrow_direction,
                                     else
                                     {
                                         pNewCar->IncrementCarStats_443D70(car_kind::recycled_1);
-                                        pNewCar->DespawnSoon_421490();
+                                        if (gChaosManager->IsActive(ChaosEffectsEnum::cop_cars_everywhere_23))
+                                        {
+                                            // Spawn traffic non-police cop car
+                                            if (traffic_category == k_traffic_gang)
+                                            {
+                                                pNewCar->AddGangDriver_440630(pGang);
+                                            }
+                                            else
+                                            {
+                                                //pNewCar->AssignRandomRemap_43A7D0();
+                                                pNewCar->SpawnDriverPed();
+                                            }
+                                            pNewCar->InitCarAIControl_440590();
+                                            pNewCar->StartEngine_426E00();
+                                            pNewCar->field_5C_AI->field_74_max_speed = gTrafficCarSpeed_6FF570;
+                                        }
+                                        else
+                                        {
+                                            pNewCar->DespawnSoon_421490();
+                                        }
                                     }
 
                                     gGame_0x40_67E008->ReduceTrafficSpawnCounterOfOtherViewers_4B9D60(pNewCar->field_50_car_sprite,

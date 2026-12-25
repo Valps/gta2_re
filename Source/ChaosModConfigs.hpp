@@ -36,4 +36,5 @@ u16 gAllPowerupsSeconds = 75; // Only for deactivating the powerups at the end
 u16 gAngryDrivers = 75;
 u16 gUndecidedDriversSeconds = 85;
 u16 gUndecidedDriversTicksBetween = 60; // ticks
+u16 gCopCarsEverySeconds = 80;
 

@@ -32,6 +32,7 @@ enum
     all_powerups_20 = 20,
     angry_drivers_21 = 21,
     undecided_drivers_22 = 22,
+    cop_cars_everywhere_23 = 23,
 
     num_of_effects,
 };
@@ -125,10 +126,20 @@ class ChaosManager
     void GetAllPowerups();
     void DoAngryDrivers();
     void DoUndecidedDrivers();
+    void CopCarsEverywhere();
 
     inline bool IsActive(s32 effect_id)
     {
         return mEffects[effect_id].bStatus;
+    }
+
+    inline void DeactivateSafe(s32 effect_id)
+    {
+        if (mEffects[effect_id].bStatus)
+        {
+            DeactivateEffect(effect_id);
+            mEffects[effect_id].bStatus = false;
+        }
     }
 
     bool mIsActive;

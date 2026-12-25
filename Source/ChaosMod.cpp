@@ -654,6 +654,8 @@ void ChaosManager::StartBeyblade()
 
 void ChaosManager::TowTrucksEverywhere()
 {
+    DeactivateSafe(ChaosEffectsEnum::cop_cars_everywhere_23);
+
     mEffects[ChaosEffectsEnum::tow_trucks_everywhere_11].bStatus = true;
     mEffects[ChaosEffectsEnum::tow_trucks_everywhere_11].mEffectType = EffectType::Temporary_1;
     mEffects[ChaosEffectsEnum::tow_trucks_everywhere_11].mTimer = GetScaledTiming(gTowTrucksEverySeconds) * 30;
@@ -854,6 +856,15 @@ void ChaosManager::DoUndecidedDrivers()
     DrawEffectBriefText(L"Everyone likes the Left");
 }
 
+void ChaosManager::CopCarsEverywhere()
+{
+    DeactivateSafe(ChaosEffectsEnum::tow_trucks_everywhere_11);
+
+    mEffects[ChaosEffectsEnum::cop_cars_everywhere_23].SetTemporaryEffect(GetScaledTiming(gCopCarsEverySeconds));
+
+    DrawEffectBriefText(L"Cop Car Show");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -865,7 +876,7 @@ void ChaosManager::Service()
     if (!mCurrTime)
     {
         // Activate a random effect
-        u16 effect_type = GetRandomEffect();
+        u16 effect_type = 23;//GetRandomEffect();
 
         switch (effect_type)
         {
@@ -937,6 +948,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::undecided_drivers_22:
                 DoUndecidedDrivers();
+                break;
+            case ChaosEffectsEnum::cop_cars_everywhere_23:
+                CopCarsEverywhere();
                 break;
         }
         
