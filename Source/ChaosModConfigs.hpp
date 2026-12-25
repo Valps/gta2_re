@@ -40,4 +40,5 @@ u16 gCopCarsEverySeconds = 80;
 u16 gAllExplosionsLargeSeconds = 45;
 u16 gSuperstarSeconds = 45;
 u16 gGangCarMarkingSeconds = 60;
+u16 gNoGangCarMarksSeconds = 90;
 

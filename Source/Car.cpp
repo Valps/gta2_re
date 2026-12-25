@@ -7560,7 +7560,10 @@ bool TrafficSpawner::SpawnTrafficCar_582480(s32 spawn_type, s32 arrow_direction,
                                                 pNewCar->field_50_car_sprite->SetRemap(gang_car_remap);
                                             }
                                             pNewCar->AddGangDriver_440630(pGang);
-                                            pNewCar->AttachGangIcon_440660(pGang->field_138_arrow_colour);
+                                            if (!gChaosManager->IsActive(ChaosEffectsEnum::no_gang_marks_27))
+                                            {
+                                                pNewCar->AttachGangIcon_440660(pGang->field_138_arrow_colour);
+                                            }
                                         }
                                         else
                                         {

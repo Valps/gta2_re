@@ -428,6 +428,25 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::no_gang_marks_27:
+        {
+            // This can be unsafe, better prevent new spawned cars from getting gang markers
+            /*
+            for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
+            {
+                if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
+                    && pCarIter->field_88_despawn_status != car_despawn_status::despawning_5 
+                    && pCarIter->field_0_attachments.GetGangIdxFromSpriteIfAny_5A71A0()
+                    && IsSpriteInPlayerCamOrClose(pCarIter->field_50_car_sprite))
+                {
+                    pCarIter->field_0_attachments.ClearGangIconSprite_5A7110();
+                    break;
+                }
+            }
+            */
+            break;
+        }
     }
 }
 
@@ -945,6 +964,13 @@ void ChaosManager::CarsWithGangMarkers()
     DrawEffectBriefText(L"Mark all cars!");
 }
 
+void ChaosManager::RemoveGangCarMarks()
+{
+    mEffects[ChaosEffectsEnum::no_gang_marks_27].SetTemporaryEffect(GetScaledTiming(gNoGangCarMarksSeconds));
+
+    DrawEffectBriefText(L"No gang car marks*");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -956,7 +982,7 @@ void ChaosManager::Service()
     if (!mCurrTime)
     {
         // Activate a random effect
-        u16 effect_type = 26;//GetRandomEffect();
+        u16 effect_type = 27;//GetRandomEffect();
 
         switch (effect_type)
         {
@@ -1040,6 +1066,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::gang_marking_26:
                 CarsWithGangMarkers();
+                break;
+            case ChaosEffectsEnum::no_gang_marks_27:
+                RemoveGangCarMarks();
                 break;
         }
         
