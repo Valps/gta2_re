@@ -64,6 +64,7 @@
 #include "sound_obj.hpp"
 #include "sprite.hpp"
 #include "TextTable.hpp"
+#include "ChaosMod.hpp"
 
 DEFINE_GLOBAL(u8, gNetDisconnectPlayersBits_6F56B8, 0x6F56B8);
 DEFINE_GLOBAL(u32, gNetworkPlayerIdx_6F56C8, 0x6F56C8);
@@ -1475,6 +1476,12 @@ EXPORT bool RunGameFrame_4DA850()
 
         if (bForceGameUpdate_6F5880 || bSkip_draw_67D4EA)
         {
+            updated_logic = true;
+        }
+        
+        if (gChaosManager->IsActive(ChaosEffectsEnum::to_the_future_17))
+        {
+            gFramesSinceDraw_6F58D8 = 0;
             updated_logic = true;
         }
 

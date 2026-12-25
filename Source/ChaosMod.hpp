@@ -26,6 +26,7 @@ enum
     no_traffic_14 = 14,
     high_high_15 = 15,
     kill_on_punch_16 = 16,
+    to_the_future_17 = 17,
 
     num_of_effects,
 };
@@ -46,7 +47,7 @@ struct ChaosSettings
     ChaosSettings()
     {
         mActived = true;
-        mWaitTimeSeconds = 10;
+        mWaitTimeSeconds = 30;
     }
 
     bool mActived;
@@ -106,6 +107,7 @@ class ChaosManager
     void DisableTraffic();
     void TeleportHigh();
     void DoKillOnPunch();
+    void TravelToFuture();
 
     inline bool IsActive(s32 effect_id)
     {

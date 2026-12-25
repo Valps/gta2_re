@@ -360,6 +360,7 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
             break;
 
         case ChaosEffectsEnum::martial_law_9:
+        {
             gPolice_7B8_6FEE40->field_65C_highest_crew_type_in_pursuit = crew_type::police_3; //mEffects[effect_idx].mBackupValue;
             for (u8 i = 0; i < 4; i++)
             {
@@ -371,6 +372,12 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
             }
             //gRoot_sound_66B038.PlayVoice_40F090(voice_line::raceover_33);
             break;
+        }
+
+        case ChaosEffectsEnum::to_the_future_17:
+            DrawEffectBriefText(L"To the Future!");
+            break;
+
     }
 }
 
@@ -646,6 +653,13 @@ void ChaosManager::DoKillOnPunch()
     DrawEffectBriefText(L"Punch Killer");
 }
 
+void ChaosManager::TravelToFuture()
+{
+    mEffects[ChaosEffectsEnum::to_the_future_17].bStatus = true;
+    mEffects[ChaosEffectsEnum::to_the_future_17].mEffectType = EffectType::Temporary_1;
+    mEffects[ChaosEffectsEnum::to_the_future_17].mTimer = GetScaledTiming(gTravelToTheFutureSeconds) * 30;
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -712,10 +726,12 @@ void ChaosManager::Service()
             case ChaosEffectsEnum::kill_on_punch_16:
                 DoKillOnPunch();
                 break;
+            case ChaosEffectsEnum::to_the_future_17:
+                TravelToFuture();
+                break;
         }
         
         RegisterEffectInHistory(effect_type);
-        //mLastEffectActivated = effect_type;
 
         bWasPlayerOnCarOnActivation = gGame_0x40_67E008->field_38_local_player->GetPlayerCar_5698E0() != NULL;
 

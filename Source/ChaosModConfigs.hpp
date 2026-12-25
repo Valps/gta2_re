@@ -27,5 +27,5 @@ u16 gNoTrafficSeconds = 65;
 u16 gTeleportHighSeconds = 5;  
 u16 gTeleportHighInvulTime = 75; // enable invulnerability if the player is falling on foot
 u16 gKillOnPunchSeconds = 65;
-
+u16 gTravelToTheFutureSeconds = 15;
 
