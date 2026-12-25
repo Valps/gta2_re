@@ -765,7 +765,7 @@ void ChaosManager::DisableTraffic()
     mEffects[ChaosEffectsEnum::no_traffic_14].mEffectType = EffectType::Temporary_1;
     mEffects[ChaosEffectsEnum::no_traffic_14].mTimer = GetScaledTiming(gNoTrafficSeconds) * 30;
 
-    DrawEffectBriefText(L"Ghost Town");
+    DrawEffectBriefText(L"No traffic");
 }
 
 void ChaosManager::TeleportHigh()
@@ -982,7 +982,7 @@ void ChaosManager::Service()
     if (!mCurrTime)
     {
         // Activate a random effect
-        u16 effect_type = 27;//GetRandomEffect();
+        u16 effect_type = GetRandomEffect();
 
         switch (effect_type)
         {
