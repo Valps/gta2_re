@@ -362,6 +362,7 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
                     && !pPedIter->isDead_403B60() && !pPedIter->IsLawEnforcement_45B4E0())
                 {
                     pPedIter->ClearPanicking_403960();
+                    pPedIter->field_28C_threat_reaction = threat_reaction_enum::no_reaction_0;
                     pPedIter->SetObjective2_463830(objectives_enum::follow_char_9);
                     pPedIter->SetInternalTargetPed_403AE0(pPlayerPed);
                     pPedIter->SetObjective(objectives_enum::no_obj_0);
@@ -493,6 +494,7 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
                     && pPedIter->GetInternalObjective_403A90() == objectives_enum::follow_car_on_foot_with_offset_56
                     || pPedIter->GetInternalObjective_403A90() == objectives_enum::follow_char_9)
                 {
+                    pPedIter->field_28C_threat_reaction = threat_reaction_enum::run_away_3;
                     pPedIter->SetObjective2_463830(objectives_enum::no_obj_0);
                     pPedIter->SetObjective(objectives_enum::no_obj_0);
                     pPedIter->SetStatesForObjective_4633E0(false);
