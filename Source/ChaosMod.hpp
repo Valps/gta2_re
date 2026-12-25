@@ -30,6 +30,7 @@ enum
     trigger_car_bomb_18 = 18,
     ohko_19 = 19,
     all_powerups_20 = 20,
+    angry_drivers_21 = 21,
 
     num_of_effects,
 };
@@ -121,6 +122,7 @@ class ChaosManager
     void TriggerCarBomb();
     void StartOneHitKO();
     void GetAllPowerups();
+    void DoAngryDrivers();
 
     inline bool IsActive(s32 effect_id)
     {

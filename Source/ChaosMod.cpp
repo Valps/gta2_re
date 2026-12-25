@@ -360,6 +360,15 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::angry_drivers_21:
+        {
+            for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
+            {
+                pPedIter->field_21C_bf.bDriveAggressively = true;
+            }
+            break;
+        }
     }
 }
 
@@ -814,6 +823,13 @@ void ChaosManager::GetAllPowerups()
     DrawEffectBriefText(L"All Powerups*");
 }
 
+void ChaosManager::DoAngryDrivers()
+{
+    mEffects[ChaosEffectsEnum::angry_drivers_21].SetTemporaryEffect(GetScaledTiming(gAngryDrivers));
+
+    DrawEffectBriefText(L"Angry Drivers");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -891,6 +907,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::all_powerups_20:
                 GetAllPowerups();
+                break;
+            case ChaosEffectsEnum::angry_drivers_21:
+                DoAngryDrivers();
                 break;
         }
         
