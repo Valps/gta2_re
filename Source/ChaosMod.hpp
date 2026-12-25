@@ -84,6 +84,9 @@ class ChaosManager
     u16 GetRandomEffect();
     void ManageDisabledEffects();
 
+    void RegisterEffectInHistory(u16 effect_idx);
+    bool HasRecentlyActivated(s32 effect_id);
+
     void DrawEffectBriefText(const wchar_t* pText);
 
     void IncreaseWantedLevel();
@@ -114,8 +117,9 @@ class ChaosManager
     u16 mWaitTime;   // time between activations
     s16 mCurrTime;   // time remaining to activate
     s32 mPagerIdx;
-    s16 mLastEffectActivated;
     Fix16 mTimeScaler;      // Scale the temporary effects times
+
+    s16 mLastEffectsActivated[3];
 
     Object* mAirRaidSoundObj;
 

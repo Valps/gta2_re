@@ -109,6 +109,28 @@ void ChaosManager::DrawEffectBriefText(const wchar_t* pText)
     gHud_2B00_706620->field_1080_pickup_text.CalcTextWidth_5D53E0();
 }
 
+void ChaosManager::RegisterEffectInHistory(u16 effect_idx)
+{
+    // Shift array
+    for (s16 i = GTA2_COUNTOF_S(mLastEffectsActivated) - 2; i >= 0; i--)
+    {
+        mLastEffectsActivated[i+1] = mLastEffectsActivated[i];
+    }
+    mLastEffectsActivated[0] = effect_idx;
+}
+
+bool ChaosManager::HasRecentlyActivated(s32 effect_id)
+{
+    for (s16 i = 0; i < GTA2_COUNTOF_S(mLastEffectsActivated); i++)
+    {
+        if (mLastEffectsActivated[i] == effect_id)
+        {
+            return true;
+        }
+    }
+    return false;
+}
+
 u16 ChaosManager::GetScaledTiming(u16 original_time)
 {
     return (Fix16(original_time) * mTimeScaler).ToInt();
@@ -124,7 +146,7 @@ u16 ChaosManager::GetRandomEffect()
         effect_id = (u16)gRng_6F6784.get_int_4F7AE0(ChaosEffectsEnum::num_of_effects);
 
         if (!mEffects[effect_id].bForceDisable          // Not disabled
-            && effect_id != (u16)mLastEffectActivated   // Do not repeat
+            && !HasRecentlyActivated(effect_id)         // Do not repeat
             && !IsActive(effect_id))                    // Not enabled yet
         {
             effect_chosen = true;
@@ -366,7 +388,11 @@ void ChaosManager::SetupChaosManager()
         mIsActive = gChaosSettings.mActived;
         mWaitTime = gChaosSettings.mWaitTimeSeconds;
         mCurrTime = mWaitTime * 30;
-        mLastEffectActivated = -1;
+
+        for (s16 i = 0; i < GTA2_COUNTOF_S(mLastEffectsActivated); i++)
+        {
+            mLastEffectsActivated[i] = -1;
+        }
 
         mTimeScaler = Fix16(1);  // Default: 1
 
@@ -687,8 +713,9 @@ void ChaosManager::Service()
                 DoKillOnPunch();
                 break;
         }
-
-        mLastEffectActivated = effect_type;
+        
+        RegisterEffectInHistory(effect_type);
+        //mLastEffectActivated = effect_type;
 
         bWasPlayerOnCarOnActivation = gGame_0x40_67E008->field_38_local_player->GetPlayerCar_5698E0() != NULL;
 
