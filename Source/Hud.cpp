@@ -2638,11 +2638,11 @@ void Hud_PickupText::CalcTextWidth_5D53E0()
 }
 
 MATCH_FUNC(0x5d5420)
-void Hud_PickupText::Draw_5D5420()
+void Hud_PickupText::Draw_5D5420(s32 ypos)
 {
     if (field_0_timer)
     {
-        DrawText_5D7720(field_2_str, (640 - field_84_text_width) / 2, 32, gPickupTextFont_7064B8, palette_types_enum::font_remaps_8, 5, 0, 0);
+        DrawText_5D7720(field_2_str, (640 - field_84_text_width) / 2, ypos, gPickupTextFont_7064B8, palette_types_enum::font_remaps_8, 5, 0, 0);
     }
 }
 
@@ -3394,7 +3394,8 @@ void Hud::DrawGui_5D6860()
         field_1108_health.DrawHealth_5D0260();
         field_4C_zone_name.DrawZoneName_5D5900();
         field_0_car_name.DrawCarName_5D4A10();
-        field_1080_pickup_text.Draw_5D5420();
+        field_1080_pickup_text.Draw_5D5420(32);
+        chaos_effect_text.Draw_5D5420(56);
         field_DC_brief.DrawBrief_5D3B80();
         field_620_pagers.DrawPagers_5D3040();
         field_650_texts.Service_5D2010();
@@ -3422,6 +3423,7 @@ void Hud::UpdateHUD_5D69D0()
     field_1028_wanted_level.UpdateWantedLevel_5D00B0();
     UpdateCarName_5D5350();
     field_1080_pickup_text.DecrementTimer_5D5690();
+    chaos_effect_text.DecrementTimer_5D5690();
     field_4C_zone_name.UpdateZoneName_5D5B60();
     field_DC_brief.UpdateBrief_5D44D0();
     field_620_pagers.UpdatePagers_5D31B0();
@@ -3457,6 +3459,7 @@ void Hud::RecalcTextLayout_5D6AB0()
     field_111C_message.FormatMessage_5D1860();
     field_12F0_mp_message.CalcTextWidth_5D56B0();
     field_1080_pickup_text.CalcTextWidth_5D53E0();
+    chaos_effect_text.CalcTextWidth_5D53E0();
 }
 
 MATCH_FUNC(0x5d6b00)

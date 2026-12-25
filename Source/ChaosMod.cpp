@@ -103,10 +103,9 @@ ChaosManager::~ChaosManager()
 
 void ChaosManager::DrawEffectBriefText(const wchar_t* pText)
 {
-    // TODO: temporary. Probably needs to implement its own HUD text
-    gHud_2B00_706620->field_1080_pickup_text.field_0_timer = 120;
-    wcscpy(gHud_2B00_706620->field_1080_pickup_text.field_2_str, pText);
-    gHud_2B00_706620->field_1080_pickup_text.CalcTextWidth_5D53E0();
+    gHud_2B00_706620->chaos_effect_text.field_0_timer = 140;
+    wcscpy(gHud_2B00_706620->chaos_effect_text.field_2_str, pText);
+    gHud_2B00_706620->chaos_effect_text.CalcTextWidth_5D53E0();
 }
 
 void ChaosManager::RegisterEffectInHistory(u16 effect_idx)

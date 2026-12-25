@@ -160,7 +160,7 @@ class Hud_PickupText
 {
   public:
     EXPORT void CalcTextWidth_5D53E0();
-    EXPORT void Draw_5D5420();
+    EXPORT void Draw_5D5420(s32 ypos);
     EXPORT void ShowPickupText_5D5600(u8 pickup_idx);
     EXPORT void DecrementTimer_5D5690();
     EXPORT Hud_PickupText();
@@ -755,6 +755,7 @@ class Hud
     Hud_GangRespectBars field_107C_gang_respect_bars;
     Hud_ShowCoords field_27B5_show_coords;
     Hud_PickupText field_1080_pickup_text;
+    Hud_PickupText chaos_effect_text;
     Hud_Health field_1108_health;
     Hud_UnderRoofArrowMarker field_110C_under_roof_arrow_marker;
     Hud_PlayerStats field_1118_player_stats;
