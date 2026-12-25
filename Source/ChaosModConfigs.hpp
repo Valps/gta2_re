@@ -39,4 +39,5 @@ u16 gUndecidedDriversTicksBetween = 60; // ticks
 u16 gCopCarsEverySeconds = 80;
 u16 gAllExplosionsLargeSeconds = 45;
 u16 gSuperstarSeconds = 45;
+u16 gGangCarMarkingSeconds = 60;
 

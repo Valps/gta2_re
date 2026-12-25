@@ -35,6 +35,7 @@ enum
     cop_cars_everywhere_23 = 23,
     large_explosions_24 = 24,
     superstar_25 = 25,
+    gang_marking_26 = 26,
 
     num_of_effects,
 };
@@ -55,7 +56,7 @@ struct ChaosSettings
     ChaosSettings()
     {
         mActived = true;
-        mWaitTimeSeconds = 30;
+        mWaitTimeSeconds = 10;
     }
 
     bool mActived;
@@ -131,6 +132,7 @@ class ChaosManager
     void CopCarsEverywhere();
     void SetLargeExplosions();
     void Superstar();
+    void CarsWithGangMarkers();
 
     inline bool IsActive(s32 effect_id)
     {

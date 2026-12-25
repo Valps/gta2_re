@@ -7588,7 +7588,6 @@ bool TrafficSpawner::SpawnTrafficCar_582480(s32 spawn_type, s32 arrow_direction,
                                             }
                                             else
                                             {
-                                                //pNewCar->AssignRandomRemap_43A7D0();
                                                 pNewCar->SpawnDriverPed();
                                             }
                                             pNewCar->InitCarAIControl_440590();

@@ -36,6 +36,12 @@ Fix16 GetAveragePosition(Fix16 x1, Fix16 x2, Fix16 weight)
     return (x1 * weight) + (x2 * compl_weight);
 }
 
+bool IsSpriteInPlayerCamOrClose(Sprite* pSprt)
+{
+    return gGame_0x40_67E008->IsSpriteInAnyPlayerView_4B9890(pSprt, 1)
+        || gGame_0x40_67E008->IsSpriteInBoundsOrFollowedByAnyPlayer_4B9830(pSprt, gCamMargin);
+}
+
 void ScareAllDrivers(Fix16 x, Fix16 y, Fix16 z)
 {
     for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
@@ -404,6 +410,24 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::gang_marking_26:
+        {
+            for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
+            {
+                if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
+                    && pCarIter->field_88_despawn_status != car_despawn_status::despawning_5 
+                    && !pCarIter->IsMaxDamage_40F890()
+                    && !pCarIter->field_0_attachments.GetGangIdxFromSpriteIfAny_5A71A0()
+                    && IsSpriteInPlayerCamOrClose(pCarIter->field_50_car_sprite))
+                {
+                    u8 gang_idx = 1 + gRng_6F6784.get_uint8_4F7B70(8);
+                    pCarIter->AttachGangIcon_440660(gang_idx);
+                    break;
+                }
+            }
+            break;
+        }
     }
 }
 
@@ -479,24 +503,25 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
 
 void ChaosManager::ManageDisabledEffects()
 {
-    // Provisional function, may be used later
-
     // Very OP or not fun effects
     if (!bHardcoreMode)
     {
         mEffects[ChaosEffectsEnum::explode_all_cars_onscreen_1].bForceDisable = true;
     }
 
-    // Avoid during debug/development, because is boring
-    #ifdef DISABLE_BORING_EFFECTS
-    mEffects[ChaosEffectsEnum::multiplayer_lag_7].bForceDisable = true;
-    #endif
-
     // Not safe effects, let the player decide
     if (bSafeMode)
     {
         mEffects[ChaosEffectsEnum::beyblade_10].bForceDisable = true; 
     }
+
+    // Completely unstable, crash very often
+    mEffects[ChaosEffectsEnum::gang_marking_26].bForceDisable = true;
+
+    // Avoid during debug/development, because is boring
+    #ifdef DISABLE_BORING_EFFECTS
+        mEffects[ChaosEffectsEnum::multiplayer_lag_7].bForceDisable = true;
+    #endif
 }
 
 void ChaosManager::SetupChaosManager()
@@ -913,6 +938,13 @@ void ChaosManager::Superstar()
     DrawEffectBriefText(L"Superstar!");
 }
 
+void ChaosManager::CarsWithGangMarkers()
+{
+    mEffects[ChaosEffectsEnum::gang_marking_26].SetTemporaryEffect(GetScaledTiming(gGangCarMarkingSeconds));
+
+    DrawEffectBriefText(L"Mark all cars!");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -924,7 +956,7 @@ void ChaosManager::Service()
     if (!mCurrTime)
     {
         // Activate a random effect
-        u16 effect_type = 23;//GetRandomEffect();
+        u16 effect_type = 26;//GetRandomEffect();
 
         switch (effect_type)
         {
@@ -1005,6 +1037,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::superstar_25:
                 Superstar();
+                break;
+            case ChaosEffectsEnum::gang_marking_26:
+                CarsWithGangMarkers();
                 break;
         }
         
