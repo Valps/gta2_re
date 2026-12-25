@@ -4,6 +4,7 @@
 #include "fix16.hpp"
 
 bool bHardcoreMode = false;     // TODO: implement on menu
+bool bSafeMode = true;
 
 // Timing
 

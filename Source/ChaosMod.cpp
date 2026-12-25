@@ -14,6 +14,8 @@
 #include "voice_line.hpp"
 #include "ChaosModConfigs.hpp"
 
+#define DISABLE_BORING_EFFECTS 1   // Only for development purposes, as the user must experience them :)
+
 ChaosManager* gChaosManager;
 ChaosSettings gChaosSettings;
 
@@ -418,13 +420,21 @@ void ChaosManager::ManageDisabledEffects()
     // Provisional function, may be used later
 
     // Very OP or not fun effects
-    mEffects[ChaosEffectsEnum::explode_all_cars_onscreen_1].bForceDisable = true;
+    if (!bHardcoreMode)
+    {
+        mEffects[ChaosEffectsEnum::explode_all_cars_onscreen_1].bForceDisable = true;
+    }
 
-    // Avoid during debug, because is boring
+    // Avoid during debug/development, because is boring
+    #ifdef DISABLE_BORING_EFFECTS
     mEffects[ChaosEffectsEnum::multiplayer_lag_7].bForceDisable = true;
+    #endif
 
     // Not safe effects, let the player decide
-    mEffects[ChaosEffectsEnum::beyblade_10].bForceDisable = true; 
+    if (bSafeMode)
+    {
+        mEffects[ChaosEffectsEnum::beyblade_10].bForceDisable = true; 
+    }
 }
 
 void ChaosManager::SetupChaosManager()
