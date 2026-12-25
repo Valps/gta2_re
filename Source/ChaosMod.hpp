@@ -40,6 +40,7 @@ enum
     gang_marking_26 = 26,
     no_gang_marks_27 = 27,
     disable_hud_28 = 28,
+    show_all_arrows_29 = 29,
 
     num_of_effects,
 };
@@ -140,6 +141,7 @@ class ChaosManager
     void CarsWithGangMarkers();
     void RemoveGangCarMarks();
     void DisableHUD();
+    void ShowAllArrows();
 
     inline bool IsActive(s32 effect_id)
     {

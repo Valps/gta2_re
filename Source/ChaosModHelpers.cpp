@@ -140,6 +140,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"NoMarks";
         case ChaosEffectsEnum::disable_hud_28:
             return L"No HUD";
+        case ChaosEffectsEnum::show_all_arrows_29:
+            return L"All Arrw";
 
         default:
             return L"???";

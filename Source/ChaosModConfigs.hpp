@@ -41,5 +41,6 @@ u16 gAllExplosionsLargeSeconds = 45;
 u16 gSuperstarSeconds = 45;
 u16 gGangCarMarkingSeconds = 60;
 u16 gNoGangCarMarksSeconds = 90;
-u16 gDisableHUD = 55;
+u16 gDisableHUDSeconds = 55;
+u16 gShowAllArrowsSeconds = 60;
 

@@ -487,6 +487,19 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::show_all_arrows_29:
+        {
+            if (mEffects[ChaosEffectsEnum::show_all_arrows_29].mBackupValue)
+            {
+                bShow_all_arrows_67D6E7 = true;
+            }
+            else
+            {
+                bShow_all_arrows_67D6E7 = false;
+            }
+            break;
+        }
     }
 }
 
@@ -950,11 +963,25 @@ void ChaosManager::DisableHUD()
         mEffects[ChaosEffectsEnum::disable_hud_28].mBackupValue = (s32)bSkip_user_67D506;
     }
 
-    mEffects[ChaosEffectsEnum::disable_hud_28].SetTemporaryEffect(GetScaledTiming(gDisableHUD));
+    mEffects[ChaosEffectsEnum::disable_hud_28].SetTemporaryEffect(GetScaledTiming(gDisableHUDSeconds));
 
     bSkip_user_67D506 = true;
 
     DrawEffectBriefText(L"No HUD"); // This won't show on screen :p
+}
+
+void ChaosManager::ShowAllArrows()
+{
+    if (!mEffects[ChaosEffectsEnum::show_all_arrows_29].bStatus)
+    {
+        mEffects[ChaosEffectsEnum::show_all_arrows_29].mBackupValue = (s32)bShow_all_arrows_67D6E7;
+    }
+
+    mEffects[ChaosEffectsEnum::show_all_arrows_29].SetTemporaryEffect(GetScaledTiming(gShowAllArrowsSeconds));
+
+    bShow_all_arrows_67D6E7 = true;
+
+    DrawEffectBriefText(L"All Arrows");
 }
 
 void ChaosManager::Service()
@@ -1058,6 +1085,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::disable_hud_28:
                 DisableHUD();
+                break;
+            case ChaosEffectsEnum::show_all_arrows_29:
+                ShowAllArrows();
                 break;
         }
         
