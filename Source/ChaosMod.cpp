@@ -375,7 +375,7 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
         }
 
         case ChaosEffectsEnum::to_the_future_17:
-            DrawEffectBriefText(L"To the Future!");
+            DrawEffectBriefText(L"Travel to the Future!");
             break;
 
     }
@@ -384,8 +384,15 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
 void ChaosManager::ManageDisabledEffects()
 {
     // Provisional function, may be used later
+
+    // Very OP or not fun effects
     mEffects[ChaosEffectsEnum::explode_all_cars_onscreen_1].bForceDisable = true;
+
+    // Avoid during debug, because is boring
     mEffects[ChaosEffectsEnum::multiplayer_lag_7].bForceDisable = true;
+
+    // Not safe effects, let the player decide
+    mEffects[ChaosEffectsEnum::beyblade_10].bForceDisable = true; 
 }
 
 void ChaosManager::SetupChaosManager()
@@ -581,7 +588,7 @@ void ChaosManager::TowTrucksEverywhere()
     mEffects[ChaosEffectsEnum::tow_trucks_everywhere_11].mEffectType = EffectType::Temporary_1;
     mEffects[ChaosEffectsEnum::tow_trucks_everywhere_11].mTimer = GetScaledTiming(gTowTrucksEverySeconds) * 30;
 
-    DrawEffectBriefText(L"Two Tow Tow Two!");
+    DrawEffectBriefText(L"Tow Two Tow Twocks!");
 }
 
 void ChaosManager::HonkAlways()
