@@ -93,6 +93,8 @@ DEFINE_GLOBAL(s32, gNetTimerSeconds_6F5944, 0x6F5944);
 DEFINE_GLOBAL(u8, gNetTimerFlashing_6F59C0, 0x6F59C0);
 DEFINE_GLOBAL(NetworkGameSettings, gNetworkGameSettings_707098, 0x707098);
 
+bool gNoonLightMode;
+
 static T_gbh_SetBeginSceneCB pBeginSceneCB = NULL;
 
 class DllRaii
@@ -431,6 +433,18 @@ EXPORT void __stdcall Init_FrameRateLightingAndExplodingScores_5D8EB0()
     {
         gLighting_626A09 = 0;
         gLightingDrawFlag_7068F4 = 0;
+    }
+
+    // Always leave gLighting_626A09 true, but some changes must be made
+    if (!gLighting_626A09)
+    {
+        gLighting_626A09 = 1;
+        gLightingDrawFlag_7068F4 = 0x8000;
+        gNoonLightMode = true;
+    }
+    else
+    {
+        gNoonLightMode = false;
     }
 
     if (gSpriteMaskCache_67AF1C)

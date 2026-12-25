@@ -43,4 +43,6 @@ u16 gGangCarMarkingSeconds = 60;
 u16 gNoGangCarMarksSeconds = 90;
 u16 gDisableHUDSeconds = 55;
 u16 gShowAllArrowsSeconds = 60;
+u16 gSolarEclipseTransitionSeconds = 30; // Light to dark, and vice-versa
+u16 gSolarEclipseFullDarkSeconds = 20;  // total: 30 + 20 + 30
 

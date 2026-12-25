@@ -117,6 +117,8 @@ EXTERN_GLOBAL(Ang16, kAngZero_6F804C);
 DEFINE_GLOBAL_INIT(Fix16, kFpOne_6F77C4, Fix16(1), 0x6F77C4);
 DEFINE_GLOBAL_INIT(Fix16, kFpTwo_6F77C8, Fix16(2), 0x6F77C8);
 
+extern bool gNoonLightMode;
+
 static inline bool is_car_weapon(s32& weapon_idx)
 {
     return weapon_idx >= weapon_type::car_bomb && weapon_idx <= 27;
@@ -3567,7 +3569,17 @@ MATCH_FUNC(0x50b150)
 void ScriptThread::SCRCMD_SET_AMBIENT_50B150()
 {
     SCR_SET_AMBIENT* pCmd = reinterpret_cast<SCR_SET_AMBIENT*>(gBasePtr_6F8070);
-    gpMapRenderer_6F66E4->SetAmbientLevel_4E9D50(pCmd->field_8_level, pCmd->field_C_time);
+    if (gNoonLightMode)
+    {
+        pCmd->field_8_level = Fix16(1).mValue;
+        pCmd->field_C_time = 0;
+        gpMapRenderer_6F66E4->SetAmbientLevel_4E9D50(pCmd->field_8_level, pCmd->field_C_time);
+    }
+    else
+    {
+        gpMapRenderer_6F66E4->SetAmbientLevel_4E9D50(pCmd->field_8_level, pCmd->field_C_time);
+    }
+    
     ScriptThread::Next_503620(gBasePtr_6F8070);
 }
 

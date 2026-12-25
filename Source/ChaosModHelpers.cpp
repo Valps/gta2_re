@@ -133,7 +133,7 @@ const wchar_t* GetEffectName(u16 effect_idx)
         case ChaosEffectsEnum::large_explosions_24:
             return L"LargeExp";
         case ChaosEffectsEnum::superstar_25:
-            return L"Super*";
+            return L"Super *";
         case ChaosEffectsEnum::gang_marking_26:
             return L"GangMark";
         case ChaosEffectsEnum::no_gang_marks_27:
@@ -142,6 +142,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"No HUD";
         case ChaosEffectsEnum::show_all_arrows_29:
             return L"All Arrw";
+        case ChaosEffectsEnum::solar_eclipse_30:
+            return L"Sol Ecli";
 
         default:
             return L"???";

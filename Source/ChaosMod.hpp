@@ -41,6 +41,7 @@ enum
     no_gang_marks_27 = 27,
     disable_hud_28 = 28,
     show_all_arrows_29 = 29,
+    solar_eclipse_30 = 30,
 
     num_of_effects,
 };
@@ -142,6 +143,7 @@ class ChaosManager
     void RemoveGangCarMarks();
     void DisableHUD();
     void ShowAllArrows();
+    void StartSolarEclipse();
 
     inline bool IsActive(s32 effect_id)
     {

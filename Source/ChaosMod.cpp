@@ -11,6 +11,7 @@
 #include "Police.hpp"
 #include "Car.hpp"
 #include "CarPhysics.hpp"
+#include "MapRenderer.hpp"
 #include "sound_obj.hpp"
 #include "Draw.hpp"
 #include "gtx_0x106C.hpp"
@@ -25,10 +26,12 @@ ChaosSettings gChaosSettings;
 
 EXTERN_GLOBAL(Ang16, kAngZero_706610);
 extern Fix16 gCamMargin;
+extern bool gNoonLightMode;
 
 Fix16_Vec gAirRaidCentralCoords;
 
 bool bWasPlayerOnCarOnActivation = false;
+u8 gSolarEclipsePhase = 0;
 
 ChaosManager::ChaosManager()
 {
@@ -404,6 +407,29 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             */
             break;
         }
+
+        case ChaosEffectsEnum::solar_eclipse_30:
+        {
+            if (mEffects[effect_idx].mTimer < (gSolarEclipseTransitionSeconds + gSolarEclipseFullDarkSeconds * 30))
+            {
+                if (gSolarEclipsePhase == 1)
+                {
+                    gSolarEclipsePhase = 2;
+                }
+
+                if (mEffects[effect_idx].mTimer < (gSolarEclipseTransitionSeconds * 30))
+                {
+                    if (gSolarEclipsePhase == 2)
+                    {
+                        gSolarEclipsePhase = 3;
+                        s32 light = Fix16(1).mValue- 1; //mEffects[ChaosEffectsEnum::solar_eclipse_30].mBackupValue;
+                        u16 cycles = gSolarEclipseTransitionSeconds * 30;
+                        gpMapRenderer_6F66E4->SetAmbientLevel_4E9D50(light, cycles);
+                    }
+                }
+            }
+            break;
+        }
     }
 }
 
@@ -511,6 +537,12 @@ void ChaosManager::ManageDisabledEffects()
         mEffects[ChaosEffectsEnum::explode_all_cars_onscreen_1].bForceDisable = true;
     }
 
+    // Exclusive effects
+    if (!gNoonLightMode)
+    {
+        mEffects[ChaosEffectsEnum::solar_eclipse_30].bForceDisable = true;
+    }
+
     // Not safe effects, let the player decide
     if (bSafeMode)
     {
@@ -546,6 +578,11 @@ void ChaosManager::SetupChaosManager()
         // Effect timer
         //mPagerIdx = gHud_2B00_706620->field_620_pagers.CreateTimer_5D31F0(mWaitTime)
         gHud_2B00_706620->field_620_pagers.CreateChaosTimer(mWaitTime);
+    }
+
+    if (gNoonLightMode)
+    {
+        gpMapRenderer_6F66E4->field_0_ambient = Fix16(1);
     }
 
     // Clear effects data
@@ -984,6 +1021,32 @@ void ChaosManager::ShowAllArrows()
     DrawEffectBriefText(L"All Arrows");
 }
 
+void ChaosManager::StartSolarEclipse()  // Noon light mode only
+{
+    u16 full_time = 2 * gSolarEclipseTransitionSeconds + gSolarEclipseFullDarkSeconds;
+
+    if (!mEffects[ChaosEffectsEnum::solar_eclipse_30].bStatus)
+    {
+        mEffects[ChaosEffectsEnum::solar_eclipse_30].mBackupValue = gpMapRenderer_6F66E4->field_0_ambient.mValue;
+
+        mEffects[ChaosEffectsEnum::solar_eclipse_30].SetTemporaryEffect(GetScaledTiming(full_time));
+
+        // full day   (maybe not necessary)
+        s32 light = Fix16(1).mValue - 1;  
+        u16 cycles = 0;
+        gpMapRenderer_6F66E4->SetAmbientLevel_4E9D50(light, cycles);
+
+        // Start to get dark
+        light = 0;
+        cycles = gSolarEclipseTransitionSeconds * 30;
+        gpMapRenderer_6F66E4->SetAmbientLevel_4E9D50(light, cycles);
+
+        gSolarEclipsePhase = 1;
+    }
+
+    DrawEffectBriefText(L"Solar Eclipse");
+}
+
 void ChaosManager::Service()
 {
     if (!mIsActive)
@@ -1088,6 +1151,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::show_all_arrows_29:
                 ShowAllArrows();
+                break;
+            case ChaosEffectsEnum::solar_eclipse_30:
+                StartSolarEclipse();
                 break;
         }
         
