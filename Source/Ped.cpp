@@ -1599,7 +1599,8 @@ void Ped::HandleClosePedInteraction_45CAA0()
                 pNearPed->field_290_death_cause = ped_death_cause::punched_10;
                 pNearPed->field_264_killer_id_timer = 50;
 
-                if (gChaosManager->IsActive(ChaosEffectsEnum::kill_on_punch_16))
+                if (gChaosManager->IsActive(ChaosEffectsEnum::kill_on_punch_16)
+                    && PedTypeIs_45EDE0(ped_type::player_2))
                 {
                     pNearPed->Kill_46F9D0();
                     return;
