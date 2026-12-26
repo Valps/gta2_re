@@ -277,6 +277,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"ShapePed";
         case ChaosEffectsEnum::shoot_backwards_39:
             return L"BackShot";
+        case ChaosEffectsEnum::hell_lighting_40:
+            return L"Hell";
 
         default:
             return L"???";

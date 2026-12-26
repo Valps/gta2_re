@@ -139,6 +139,17 @@ void __stdcall LightGrid::SubmitLightsInArea_4D6E50(s32 min_x, s32 min_y, s32 ma
                 {
                     sLight.field_10_colour = (pLight->field_10_argb & 0xFF000000) | 0x00AA00AA;
                 }
+                else if (gChaosManager->IsActive(ChaosEffectsEnum::hell_lighting_40))
+                {
+                    if (gChaosManager->bHardcoreMode)
+                    {
+                        sLight.field_10_colour = (pLight->field_10_argb & 0xFF000000) | 0x00AA0000; // darker
+                    }
+                    else
+                    {
+                        sLight.field_10_colour = (pLight->field_10_argb & 0xFF000000) | 0x00FF0000;
+                    }
+                }
                 else
                 {
                     sLight.field_10_colour = pLight->field_10_argb;

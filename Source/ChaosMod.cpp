@@ -657,6 +657,12 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::hell_lighting_40:
+        {
+            gpMapRenderer_6F66E4->field_0_ambient.mValue = mEffects[effect_idx].mBackupValue;
+            break;
+        }
     }
 }
 
@@ -673,15 +679,25 @@ void ChaosManager::DeactivateAllEffects()
     }
 }
 
+// Change settings according to hardcore mode
+void ChaosManager::ManageHardcoreMode()
+{
+    if (bHardcoreMode)
+    {
+        gHellLightAmbient = Fix16(0.1f); // darker hell lighting
+        gAirRaidShellingPosWeight_Car = Fix16(0.2f); // more biased towards the player
+        gAirRaidShellingPosWeight_Foot = Fix16(0.5f); // idem
+    }
+    else
+    {
+        // Very OP or not fun effects
+        mEffects[ChaosEffectsEnum::explode_all_cars_onscreen_1].bForceDisable = true;
+    }
+}
+
 // Disable effects based on user configurations
 void ChaosManager::ManageDisabledEffects()
 {
-    // Very OP or not fun effects
-    if (!bHardcoreMode)
-    {
-        mEffects[ChaosEffectsEnum::explode_all_cars_onscreen_1].bForceDisable = true;
-    }
-
     // Exclusive effects
     if (!gNoonLightMode)
     {
@@ -690,6 +706,7 @@ void ChaosManager::ManageDisabledEffects()
     else
     {
         mEffects[ChaosEffectsEnum::all_lights_purple_4].bForceDisable = true;
+        mEffects[ChaosEffectsEnum::hell_lighting_40].bForceDisable = true;
     }
 
     // Not safe effects, let the player decide
@@ -757,6 +774,7 @@ void ChaosManager::SetupChaosManager()
         mEffects[i].bForceDisable = false;
     }
 
+    ManageHardcoreMode();
     ManageDisabledEffects();
 }
 
@@ -815,6 +833,8 @@ void ChaosManager::ElectrocuteAllNpcs()
 
 void ChaosManager::AllLightsPurple()
 {
+    DeactivateSafe(ChaosEffectsEnum::hell_lighting_40);
+
     u32 i = ChaosEffectsEnum::all_lights_purple_4;
     mEffects[i].bStatus = true;
     mEffects[i].mEffectType = EffectType::Temporary_1;
@@ -1291,6 +1311,18 @@ void ChaosManager::DoShootBackwards()
     }
 }
 
+void ChaosManager::DoHellLighting()
+{
+    DeactivateSafe(ChaosEffectsEnum::all_lights_purple_4);
+
+    mEffects[ChaosEffectsEnum::hell_lighting_40].BackupValue(gpMapRenderer_6F66E4->field_0_ambient.mValue);
+    mEffects[ChaosEffectsEnum::hell_lighting_40].SetTemporaryEffect(GetScaledTiming(gHellLightingSeconds));
+
+    gpMapRenderer_6F66E4->field_0_ambient = gHellLightAmbient;
+
+    DrawEffectBriefText(L"Hell lighting");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1303,7 +1335,7 @@ void ChaosManager::Service()
     if (!mCurrTime)
     {
         // Activate a random effect
-        u16 effect_type = 39;//GetRandomEffect();
+        u16 effect_type = 40;//GetRandomEffect();
 
         switch (effect_type)
         {
@@ -1426,6 +1458,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::shoot_backwards_39:
                 DoShootBackwards();
+                break;
+            case ChaosEffectsEnum::hell_lighting_40:
+                DoHellLighting();
                 break;
         }
         

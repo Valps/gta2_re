@@ -3,13 +3,13 @@
 #include "Function.hpp"
 #include "fix16.hpp"
 
-// Timing
+// Default timing
 
 u16 gAllLightsPurpleSeconds = 85;
 u16 gZoomPlayerSpriteSeconds = 75;
 
 s16 gAirRaidAlarmTime = 75;
-s16 gAirRaidExplosionTimeDur = 100;
+s16 gAirRaidExplosionTimeDur = 100; // shelling ticks duration
 s16 gAirRaidRadius = 4;
 u16 gAirRaidFramesBetweenShells = 10;
 Fix16 gAirRaidShellingPosWeight_Car = Fix16(0.38f);  // bias towards the initial (siren) position
@@ -54,4 +54,6 @@ u16 gRainbowCarsTicksBetween = 10; // ticks
 u16 gShapeshifterPedsSeconds = 65;
 u16 gShapeshifterPedsTicksBetween = 10; // ticks
 u16 gBackwardShootingSeconds = 65;
+u16 gHellLightingSeconds = 70;
+Fix16 gHellLightAmbient = Fix16(0.25f);
 

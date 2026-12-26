@@ -51,6 +51,7 @@ enum
     rainbow_cars_37 = 37,
     shapeshifter_peds_38 = 38,
     shoot_backwards_39 = 39,
+    hell_lighting_40 = 40,
 
     num_of_effects,
 };
@@ -125,6 +126,7 @@ class ChaosManager
     u16 GetScaledTiming(u16 original_time);
     u16 GetRandomEffect();
     void ManageDisabledEffects();
+    void ManageHardcoreMode();
 
     void RegisterEffectInHistory(u16 effect_idx);
     bool HasRecentlyActivated(s32 effect_id);
@@ -172,6 +174,7 @@ class ChaosManager
     void DoRainbowCars();
     void DoShapeshifterPeds();
     void DoShootBackwards();
+    void DoHellLighting();
 
     inline bool IsActive(s32 effect_id)
     {
