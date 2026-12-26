@@ -33,6 +33,7 @@ EXTERN_GLOBAL(Fix16, kFpOneEighth_706CC8);
 #include "rng.hpp"
 #include "ScriptManager.hpp"
 #include "SpriteGrid.hpp"
+#include "ChaosMod.hpp"
 
 DEFINE_GLOBAL_INIT(Fix16, kFP16Quarter_706CF4, Fix16(0x1000, 0), 0x706CF4);
 DEFINE_GLOBAL_INIT(Fix16, kFP16Two_706EC0, Fix16(2), 0x706EC0);
@@ -230,6 +231,16 @@ Object* Weapon::spawn_bullet_5DCF60(s32 bullet_type, Fix16 xpos, Fix16 ypos, Fix
     // arguments and computes y first
     Fix16 probe_x;
     Fix16 probe_y;
+
+    if (gChaosManager->IsActive(ChaosEffectsEnum::shoot_backwards_39))
+    {
+        // If it's a ped that is not a player, and hardcore mode is active, do not reverse angle
+        if (!field_24_pPed || field_24_pPed->PedTypeIs_45EDE0(ped_type::player_2)
+            || !gChaosManager->bHardcoreMode)
+        {
+            rot += Ang16(720); // Reverse angle
+        }
+    }
 
     Sprite* pProbeSprite = gObject_5C_6F8F84->field_58_collision_probe_sprite;
     Object* pNewBullet = gObject_5C_6F8F84->NewPhysicsObj_5299B0(bullet_type, xpos, ypos, zpos, rot);

@@ -1277,6 +1277,20 @@ void ChaosManager::DoShapeshifterPeds()
     DrawEffectBriefText(L"Shapeshifter peds");
 }
 
+void ChaosManager::DoShootBackwards()
+{
+    mEffects[ChaosEffectsEnum::shoot_backwards_39].SetTemporaryEffect(GetScaledTiming(gBackwardShootingSeconds));
+
+    if (bHardcoreMode)
+    {
+        DrawEffectBriefText(L"Player backward bullets");
+    }
+    else
+    {
+        DrawEffectBriefText(L"Backward bullets");
+    }
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1289,7 +1303,7 @@ void ChaosManager::Service()
     if (!mCurrTime)
     {
         // Activate a random effect
-        u16 effect_type = 38;//GetRandomEffect();
+        u16 effect_type = 39;//GetRandomEffect();
 
         switch (effect_type)
         {
@@ -1409,6 +1423,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::shapeshifter_peds_38:
                 DoShapeshifterPeds();
+                break;
+            case ChaosEffectsEnum::shoot_backwards_39:
+                DoShootBackwards();
                 break;
         }
         

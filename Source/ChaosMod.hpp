@@ -50,6 +50,7 @@ enum
     pacifist_mode_36 = 36,
     rainbow_cars_37 = 37,
     shapeshifter_peds_38 = 38,
+    shoot_backwards_39 = 39,
 
     num_of_effects,
 };
@@ -170,6 +171,7 @@ class ChaosManager
     void DoPacifistMode();
     void DoRainbowCars();
     void DoShapeshifterPeds();
+    void DoShootBackwards();
 
     inline bool IsActive(s32 effect_id)
     {

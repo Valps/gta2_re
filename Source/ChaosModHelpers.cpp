@@ -275,6 +275,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"Rainbow";
         case ChaosEffectsEnum::shapeshifter_peds_38:
             return L"ShapePed";
+        case ChaosEffectsEnum::shoot_backwards_39:
+            return L"BackShot";
 
         default:
             return L"???";
