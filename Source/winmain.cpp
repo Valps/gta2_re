@@ -2415,6 +2415,8 @@ s32 __stdcall WinMain_5E53F0(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR
 
                     if (bQuit)
                     {
+                        gChaosManager->DeactivateAllEffects();
+                        
                         if (bSkip_frontend_67D53B)
                         {
                             DestroyWindow(gHwnd_707F04);

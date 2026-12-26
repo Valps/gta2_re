@@ -569,6 +569,18 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
     }
 }
 
+void ChaosManager::DeactivateAllEffects()
+{
+    for (u32 i = 0; i < GTA2_COUNTOF(mEffects); i++)
+    {
+        if (mEffects[i].bStatus && mEffects[i].mEffectType == EffectType::Temporary_1)
+        {
+            DeactivateEffect(i);
+            mEffects[i].bStatus = false;
+        }
+    }
+}
+
 void ChaosManager::ManageDisabledEffects()
 {
     // Very OP or not fun effects

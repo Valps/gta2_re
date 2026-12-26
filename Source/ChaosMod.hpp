@@ -103,6 +103,7 @@ class ChaosManager
 
     void MaintainEffect(u16 effect_idx);
     void DeactivateEffect(u16 effect_idx);
+    void DeactivateAllEffects();
 
     u16 GetScaledTiming(u16 original_time);
     u16 GetRandomEffect();
