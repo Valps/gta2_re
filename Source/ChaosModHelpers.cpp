@@ -279,6 +279,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"BackShot";
         case ChaosEffectsEnum::hell_lighting_40:
             return L"Hell";
+        case ChaosEffectsEnum::randomize_pickups_41:
+            return L"RndPicks";
 
         default:
             return L"???";

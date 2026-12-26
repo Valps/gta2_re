@@ -2305,6 +2305,11 @@ bool Ped::HandlePickupCollision_45DE80(Object* pPickUp)
             model += 136;
         }
 
+        if (gChaosManager->IsActive(ChaosEffectsEnum::randomize_pickups_41))
+        {
+            model = 200 + gRng_6F6784.get_int_4F7AE0(41);
+        }
+
         if (model <= 227)
         {
             bCollected = AddWeaponWithAmmo_45DD30(model - 200, pPickUp->GetAmmo_4340A0());

@@ -52,6 +52,7 @@ enum
     shapeshifter_peds_38 = 38,
     shoot_backwards_39 = 39,
     hell_lighting_40 = 40,
+    randomize_pickups_41 = 41,
 
     num_of_effects,
 };
@@ -175,6 +176,7 @@ class ChaosManager
     void DoShapeshifterPeds();
     void DoShootBackwards();
     void DoHellLighting();
+    void DoRandomizePickups();
 
     inline bool IsActive(s32 effect_id)
     {

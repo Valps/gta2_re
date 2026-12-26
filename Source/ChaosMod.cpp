@@ -1323,6 +1323,13 @@ void ChaosManager::DoHellLighting()
     DrawEffectBriefText(L"Hell lighting");
 }
 
+void ChaosManager::DoRandomizePickups()
+{
+    mEffects[ChaosEffectsEnum::randomize_pickups_41].SetTemporaryEffect(GetScaledTiming(gRandomizePickupsSeconds));
+
+    DrawEffectBriefText(L"Randomize pickups*");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1335,7 +1342,7 @@ void ChaosManager::Service()
     if (!mCurrTime)
     {
         // Activate a random effect
-        u16 effect_type = 40;//GetRandomEffect();
+        u16 effect_type = 41;//GetRandomEffect();
 
         switch (effect_type)
         {
@@ -1461,6 +1468,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::hell_lighting_40:
                 DoHellLighting();
+                break;
+            case ChaosEffectsEnum::randomize_pickups_41:
+                DoRandomizePickups();
                 break;
         }
         

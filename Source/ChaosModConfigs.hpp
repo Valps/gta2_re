@@ -56,4 +56,5 @@ u16 gShapeshifterPedsTicksBetween = 10; // ticks
 u16 gBackwardShootingSeconds = 65;
 u16 gHellLightingSeconds = 70;
 Fix16 gHellLightAmbient = Fix16(0.25f);
+u16 gRandomizePickupsSeconds = 70;
 
