@@ -27,6 +27,7 @@ ChaosManager* gChaosManager;
 ChaosSettings gChaosSettings;
 
 EXTERN_GLOBAL(Ang16, kAngZero_706610);
+EXTERN_GLOBAL(s32, MaxLineWidth_62689C);
 extern Fix16 gCamMargin;
 extern bool gNoonLightMode;
 
@@ -621,6 +622,15 @@ void ChaosManager::SetupChaosManager()
         mIsActive = true;
         mDrawEffectTimers = false;
         mWaitTime = 30;
+    }
+
+    if (!mDrawEffectTimers)
+    {
+        MaxLineWidth_62689C = 576;
+    }
+    else
+    {
+        MaxLineWidth_62689C = 400;
     }
 
     if (mIsActive)
