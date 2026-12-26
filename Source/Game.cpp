@@ -1373,6 +1373,8 @@ Game::~Game()
         GTA2_DELETE_AND_NULL(gKanjiFont_6F5168);
     }
 
+    GTA2_DELETE_AND_NULL(gChaosManager);
+
     field_1C_draw_player = NULL;
     field_38_local_player = NULL;
 }
