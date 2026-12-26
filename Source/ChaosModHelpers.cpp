@@ -269,6 +269,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"NoWeapon";
         case ChaosEffectsEnum::ghost_town_35:
             return L"GhosTown";
+        case ChaosEffectsEnum::pacifist_mode_36:
+            return L"AllInvul";
 
         default:
             return L"???";

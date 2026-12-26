@@ -47,6 +47,7 @@ enum
     all_peds_muggers_33 = 33,
     remove_all_weapons_34 = 34,
     ghost_town_35 = 35,
+    pacifist_mode_36 = 36,
 
     num_of_effects,
 };
@@ -164,6 +165,7 @@ class ChaosManager
     void AllPedsMuggers();
     void RemoveAllWeapons();
     void DoGhostTown();
+    void DoPacifistMode();
 
     inline bool IsActive(s32 effect_id)
     {

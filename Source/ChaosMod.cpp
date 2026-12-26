@@ -482,6 +482,19 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::pacifist_mode_36:
+        {
+            for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
+            {
+                if (!pPedIter->isDead_403B60() && !pPedIter->field_208_invulnerability
+                    && IsSpriteInPlayerCamOrClose(pPedIter->GetSprite_46DF50()))
+                {
+                    pPedIter->field_208_invulnerability = 30 * gPacifistModeSeconds;
+                }
+            }
+            break;
+        }
     }
 }
 
@@ -584,6 +597,23 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
         case ChaosEffectsEnum::all_peds_muggers_33:
         {
             gPedManager_6787BC->field_7_make_all_muggers = false;
+            break;
+        }
+
+        case ChaosEffectsEnum::pacifist_mode_36:
+        {
+            for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
+            {
+                if (pPedIter->field_208_invulnerability
+                    && IsSpriteInPlayerCamOrClose(pPedIter->GetSprite_46DF50()))
+                {
+                    // If it is a player and have the invul powerup, do nothing. Else remove invul.
+                    if (!pPedIter->is_player_41B0A0() || !pPedIter->field_15C_player->HasPowerUp_434920(power_up_indices::Invulnerability_6))
+                    {
+                        pPedIter->field_208_invulnerability = 0;
+                    }
+                }
+            }
             break;
         }
     }
@@ -1185,6 +1215,13 @@ void ChaosManager::DoGhostTown()
     DrawEffectBriefText(L"Ghost Town");
 }
 
+void ChaosManager::DoPacifistMode()
+{
+    mEffects[ChaosEffectsEnum::pacifist_mode_36].SetTemporaryEffect(GetScaledTiming(gPacifistModeSeconds));
+
+    DrawEffectBriefText(L"Everyone invincible*");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1197,7 +1234,7 @@ void ChaosManager::Service()
     if (!mCurrTime)
     {
         // Activate a random effect
-        u16 effect_type = GetRandomEffect();
+        u16 effect_type = 36;//GetRandomEffect();
 
         switch (effect_type)
         {
@@ -1308,6 +1345,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::ghost_town_35:
                 DoGhostTown();
+                break;
+            case ChaosEffectsEnum::pacifist_mode_36:
+                DoPacifistMode();
                 break;
         }
         

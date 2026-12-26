@@ -48,4 +48,5 @@ u16 gHideAllArrowsSeconds = 65;
 u16 gLockToCurrWeaponSeconds = 45;
 u16 gAllPedsMuggersSeconds = 65;
 u16 gGhostTownSeconds = 45;
+u16 gPacifistModeSeconds = 60;
 
