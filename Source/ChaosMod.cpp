@@ -18,6 +18,7 @@
 #include "crt_stubs.hpp"
 #include "gtx_0x106C.hpp"
 #include "explosion_type.hpp"
+#include "char_anim_state_more.hpp"
 #include "voice_line.hpp"
 #include "ChaosModConfigs.hpp"
 
@@ -508,6 +509,28 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
                         && IsSpriteInPlayerCamOrClose(pCarIter->field_50_car_sprite))
                     {
                         pCarIter->AssignRandomRemap_43A7D0();
+                    }
+                }
+            }
+            break;
+        }
+
+        case ChaosEffectsEnum::shapeshifter_peds_38:
+        {
+            if (gpRng_67AB34->get_cur_rng_41CFE0() % gShapeshifterPedsTicksBetween == 0)
+            {
+                for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
+                {
+                    if (pPedIter->field_168_game_object 
+                        && pPedIter->field_168_game_object->field_6C_animation_state != Char_Anim_state::Charred_Corpse_21  // not colorful skeletons :p
+                        && IsSpriteInPlayerCamOrClose(pPedIter->GetSprite_46DF50()))
+                    {
+                        u8 new_remap = gRng_6F6784.get_uint8_4F7B70(53);
+                        u8 new_shape = gRng_6F6784.get_uint8_4F7B70(3);
+                        
+                        pPedIter->field_26C_graphic_type = new_shape;
+                        pPedIter->field_244_remap = new_remap;
+                        pPedIter->SetRemap_433C10(new_remap);
                     }
                 }
             }
@@ -1247,6 +1270,13 @@ void ChaosManager::DoRainbowCars()
     DrawEffectBriefText(L"Rainbow cars");
 }
 
+void ChaosManager::DoShapeshifterPeds()
+{
+    mEffects[ChaosEffectsEnum::shapeshifter_peds_38].SetTemporaryEffect(GetScaledTiming(gShapeshifterPedsSeconds));
+
+    DrawEffectBriefText(L"Shapeshifter peds");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1259,7 +1289,7 @@ void ChaosManager::Service()
     if (!mCurrTime)
     {
         // Activate a random effect
-        u16 effect_type = 37;//GetRandomEffect();
+        u16 effect_type = 38;//GetRandomEffect();
 
         switch (effect_type)
         {
@@ -1376,6 +1406,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::rainbow_cars_37:
                 DoRainbowCars();
+                break;
+            case ChaosEffectsEnum::shapeshifter_peds_38:
+                DoShapeshifterPeds();
                 break;
         }
         

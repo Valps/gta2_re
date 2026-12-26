@@ -273,7 +273,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"AllInvul";
         case ChaosEffectsEnum::rainbow_cars_37:
             return L"Rainbow";
-            break;
+        case ChaosEffectsEnum::shapeshifter_peds_38:
+            return L"ShapePed";
 
         default:
             return L"???";

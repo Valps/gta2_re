@@ -51,4 +51,6 @@ u16 gGhostTownSeconds = 45;
 u16 gPacifistModeSeconds = 60;
 u16 gRainbowCarsSeconds = 75;
 u16 gRainbowCarsTicksBetween = 10; // ticks
+u16 gShapeshifterPedsSeconds = 65;
+u16 gShapeshifterPedsTicksBetween = 10; // ticks
 

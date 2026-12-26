@@ -49,6 +49,7 @@ enum
     ghost_town_35 = 35,
     pacifist_mode_36 = 36,
     rainbow_cars_37 = 37,
+    shapeshifter_peds_38 = 38,
 
     num_of_effects,
 };
@@ -168,6 +169,7 @@ class ChaosManager
     void DoGhostTown();
     void DoPacifistMode();
     void DoRainbowCars();
+    void DoShapeshifterPeds();
 
     inline bool IsActive(s32 effect_id)
     {
