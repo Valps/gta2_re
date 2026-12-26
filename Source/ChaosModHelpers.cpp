@@ -271,6 +271,9 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"GhosTown";
         case ChaosEffectsEnum::pacifist_mode_36:
             return L"AllInvul";
+        case ChaosEffectsEnum::rainbow_cars_37:
+            return L"Rainbow";
+            break;
 
         default:
             return L"???";

@@ -48,6 +48,7 @@ enum
     remove_all_weapons_34 = 34,
     ghost_town_35 = 35,
     pacifist_mode_36 = 36,
+    rainbow_cars_37 = 37,
 
     num_of_effects,
 };
@@ -166,6 +167,7 @@ class ChaosManager
     void RemoveAllWeapons();
     void DoGhostTown();
     void DoPacifistMode();
+    void DoRainbowCars();
 
     inline bool IsActive(s32 effect_id)
     {

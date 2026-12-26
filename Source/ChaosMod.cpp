@@ -495,6 +495,24 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::rainbow_cars_37:
+        {
+            if (gpRng_67AB34->get_cur_rng_41CFE0() % gRainbowCarsTicksBetween == 0)
+            {
+                for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
+                {
+                    if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
+                        && pCarIter->field_88_despawn_status != car_despawn_status::despawning_5 
+                        && !pCarIter->IsMaxDamage_40F890()
+                        && IsSpriteInPlayerCamOrClose(pCarIter->field_50_car_sprite))
+                    {
+                        pCarIter->AssignRandomRemap_43A7D0();
+                    }
+                }
+            }
+            break;
+        }
     }
 }
 
@@ -607,7 +625,7 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
                 if (pPedIter->field_208_invulnerability
                     && IsSpriteInPlayerCamOrClose(pPedIter->GetSprite_46DF50()))
                 {
-                    // If it is a player and have the invul powerup, do nothing. Else remove invul.
+                    // If it is a player and have the invul powerup, do nothing. Or else remove invul.
                     if (!pPedIter->is_player_41B0A0() || !pPedIter->field_15C_player->HasPowerUp_434920(power_up_indices::Invulnerability_6))
                     {
                         pPedIter->field_208_invulnerability = 0;
@@ -1222,6 +1240,13 @@ void ChaosManager::DoPacifistMode()
     DrawEffectBriefText(L"Everyone invincible*");
 }
 
+void ChaosManager::DoRainbowCars()
+{
+    mEffects[ChaosEffectsEnum::rainbow_cars_37].SetTemporaryEffect(GetScaledTiming(gRainbowCarsSeconds));
+
+    DrawEffectBriefText(L"Rainbow cars");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1234,7 +1259,7 @@ void ChaosManager::Service()
     if (!mCurrTime)
     {
         // Activate a random effect
-        u16 effect_type = 36;//GetRandomEffect();
+        u16 effect_type = 37;//GetRandomEffect();
 
         switch (effect_type)
         {
@@ -1348,6 +1373,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::pacifist_mode_36:
                 DoPacifistMode();
+                break;
+            case ChaosEffectsEnum::rainbow_cars_37:
+                DoRainbowCars();
                 break;
         }
         
