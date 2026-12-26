@@ -16,3 +16,5 @@ extern void ScareAllNPCs(Fix16 x, Fix16 y, Fix16 z);
 extern const wchar_t* GetEffectName(u16 effect_idx);
 
 extern void GetIniItem_4B48D0(u8 type, char_type* ppRet, FILE* hIniFile);
+
+extern void ClampXYpos(Fix16& xpos, Fix16& ypos);

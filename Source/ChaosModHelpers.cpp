@@ -16,6 +16,27 @@ Fix16 GetAveragePosition(Fix16 x1, Fix16 x2, Fix16 weight)
     return (x1 * weight) + (x2 * compl_weight);
 }
 
+void ClampXYpos(Fix16& xpos, Fix16& ypos)
+{
+    if (xpos.ToUInt8() > 254)
+    {
+        xpos = Fix16(254);
+    }
+    if (xpos.ToUInt8() < 2)
+    {
+        xpos = Fix16(2);
+    }
+
+    if (ypos.ToUInt8() > 254)
+    {
+        ypos = Fix16(254);
+    }
+    if (ypos.ToUInt8() < 2)
+    {
+        ypos = Fix16(2);
+    }
+}
+
 bool IsSpriteInPlayerCamOrClose(Sprite* pSprt)
 {
     return gGame_0x40_67E008->IsSpriteInAnyPlayerView_4B9890(pSprt, 1)
