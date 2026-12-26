@@ -265,6 +265,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"CurrWeap";
         case ChaosEffectsEnum::all_peds_muggers_33:
             return L"Muggers";
+        case ChaosEffectsEnum::remove_all_weapons_34:
+            return L"NoWeapon";
 
         default:
             return L"???";

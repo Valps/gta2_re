@@ -45,6 +45,7 @@ enum
     hide_all_arrows_31 = 31,
     lock_to_curr_weapon_32 = 32,
     all_peds_muggers_33 = 33,
+    remove_all_weapons_34 = 34,
 
     num_of_effects,
 };
@@ -160,6 +161,7 @@ class ChaosManager
     void HideAllArrows();
     void LockToCurrentWeapon();
     void AllPedsMuggers();
+    void RemoveAllWeapons();
 
     inline bool IsActive(s32 effect_id)
     {

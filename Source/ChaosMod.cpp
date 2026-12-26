@@ -1167,6 +1167,16 @@ void ChaosManager::AllPedsMuggers()
     DrawEffectBriefText(L"All peds muggers");
 }
 
+void ChaosManager::RemoveAllWeapons()
+{
+    for (Player* pPlayer = gGame_0x40_67E008->IterateFirstPlayer_4B9CD0(); pPlayer; pPlayer = gGame_0x40_67E008->IterateNextPlayer_4B9D10())
+    {
+        pPlayer->RemovePlayerWeapons_564C50();
+    }
+
+    DrawEffectBriefText(L"Weapons removed");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1284,6 +1294,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::all_peds_muggers_33:
                 AllPedsMuggers();
+                break;
+            case ChaosEffectsEnum::remove_all_weapons_34:
+                RemoveAllWeapons();
                 break;
         }
         
