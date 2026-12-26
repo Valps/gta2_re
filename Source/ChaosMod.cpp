@@ -197,7 +197,7 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
                     s8 offset_x = gRng_6F6784.get_int_4F7AE0(2 * gAirRaidRadius + 1) - gAirRaidRadius;
                     s8 offset_y = gRng_6F6784.get_int_4F7AE0(2 * gAirRaidRadius + 1) - gAirRaidRadius;
                     
-                    Camera* pCam = &gGame_0x40_67E008->field_38_local_player->field_90_game_camera;
+                    Camera* pCam = gGame_0x40_67E008->field_38_local_player->get_camera_434900();
                     Fix16 cam_xpos = pCam->field_98_cur_pos.field_0_x;
                     Fix16 cam_ypos = pCam->field_98_cur_pos.field_4_y;
 
@@ -218,6 +218,8 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
                     Fix16 explosion_xpos = center_xpos + Fix16(offset_x);
                     Fix16 explosion_ypos = center_ypos + Fix16(offset_y);
 
+                    ClampXYpos(explosion_xpos, explosion_ypos); // avoid out of map bounds positions
+
                     Fix16 explosion_zpos = gMap_0x370_6F6268->FindGroundZForCoord_4E5B60(explosion_xpos, explosion_ypos);
                     
                     gObject_5C_6F8F84->CreateExplosion_52A3D0(explosion_xpos,
@@ -229,7 +231,7 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
                 }
             }
             // Scare people
-            gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped->AddThreateningPedToList_46FC70();
+            gGame_0x40_67E008->field_38_local_player->GetActivePed_4A5150()->AddThreateningPedToList_46FC70();
             break;
         }
         
@@ -300,7 +302,7 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
 
         case ChaosEffectsEnum::high_high_15:
         {
-            Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
+            Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->GetActivePed_4A5150();
             Car* pCar = pPlayerPed->get_car_416B60();
 
             s16 curr_timer = mEffects[effect_idx].mTimer;
@@ -394,7 +396,7 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
 
         case ChaosEffectsEnum::superstar_25:
         {
-            Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
+            Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->GetActivePed_4A5150();
             for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
             {
                 if (pPedIter->PedTypeIs_45EDE0(ped_type::dummy_3) && pPedIter->field_168_game_object
@@ -751,7 +753,7 @@ void ChaosManager::StartAirRaid()
     mEffects[ChaosEffectsEnum::air_raid_5].mEffectType = EffectType::Temporary_1;
     mEffects[ChaosEffectsEnum::air_raid_5].mTimer = gAirRaidAlarmTime + gAirRaidExplosionTimeDur;  // 2.5 + 2 seconds
 
-    Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
+    Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->GetActivePed_4A5150();
 
     gAirRaidCentralCoords.x = pPlayerPed->get_cam_x();
     gAirRaidCentralCoords.y = pPlayerPed->get_cam_y();
@@ -862,7 +864,7 @@ void ChaosManager::TeleportHigh()
 {
     // TODO: unsafe effect, it may crash the game at very specific circumstances
     Player* pPlayer = gGame_0x40_67E008->field_38_local_player;
-    Ped* pPlayerPed = pPlayer->field_2C4_player_ped;
+    Ped* pPlayerPed = pPlayer->GetActivePed_4A5150();
     Car* pCar = pPlayerPed->get_car_416B60();
     if (!pPlayer->field_2D0_aux_cam_active && !pPlayer->field_2C8_aux_ped && !pPlayer->field_28_wasted_or_busted && !pPlayer->field_640_busted
         && (pPlayerPed->GetPedState_403990() == ped_state_1::flee_or_running_1
@@ -909,7 +911,7 @@ void ChaosManager::TravelToFuture()
 
 void ChaosManager::TriggerCarBomb()
 {
-    Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
+    Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->GetActivePed_4A5150();
     Car* pPlayerCar = pPlayerPed->get_car_416B60();
 
     if (pPlayerCar != NULL)
