@@ -44,6 +44,7 @@ enum
     solar_eclipse_30 = 30,
     hide_all_arrows_31 = 31,
     lock_to_curr_weapon_32 = 32,
+    all_peds_muggers_33 = 33,
 
     num_of_effects,
 };
@@ -76,7 +77,7 @@ struct ChaosEffect
     bool bStatus;
     u16 mEffectType;      // EffectType
     s16 mTimer;
-    s32 mBackupValue;     // used to restore to previous value
+    s32 mBackupValue;     // used to restore a previous value of something
 
     bool bForceDisable;   // Disable this effect
 
@@ -85,6 +86,14 @@ struct ChaosEffect
         bStatus = true;
         mEffectType = EffectType::Temporary_1;
         mTimer = seconds * 30;
+    }
+
+    inline void BackupValue(s32 value)
+    {
+        if (!bStatus)
+        {
+            mBackupValue = value;
+        }
     }
 };
 
@@ -150,6 +159,7 @@ class ChaosManager
     void StartSolarEclipse();
     void HideAllArrows();
     void LockToCurrentWeapon();
+    void AllPedsMuggers();
 
     inline bool IsActive(s32 effect_id)
     {

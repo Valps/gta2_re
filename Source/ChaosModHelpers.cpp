@@ -263,6 +263,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"No Arrow";
         case ChaosEffectsEnum::lock_to_curr_weapon_32:
             return L"CurrWeap";
+        case ChaosEffectsEnum::all_peds_muggers_33:
+            return L"Muggers";
 
         default:
             return L"???";

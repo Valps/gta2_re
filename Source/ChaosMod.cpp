@@ -580,6 +580,12 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::all_peds_muggers_33:
+        {
+            gPedManager_6787BC->field_7_make_all_muggers = false;
+            break;
+        }
     }
 }
 
@@ -1150,6 +1156,17 @@ void ChaosManager::LockToCurrentWeapon()
     DrawEffectBriefText(L"Current weapon only");
 }
 
+void ChaosManager::AllPedsMuggers()
+{
+    mEffects[ChaosEffectsEnum::all_peds_muggers_33].BackupValue(gPedManager_6787BC->field_7_make_all_muggers);
+
+    mEffects[ChaosEffectsEnum::all_peds_muggers_33].SetTemporaryEffect(GetScaledTiming(gAllPedsMuggersSeconds));
+
+    gPedManager_6787BC->field_7_make_all_muggers = true;
+
+    DrawEffectBriefText(L"All peds muggers");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1264,6 +1281,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::lock_to_curr_weapon_32:
                 LockToCurrentWeapon();
+                break;
+            case ChaosEffectsEnum::all_peds_muggers_33:
+                AllPedsMuggers();
                 break;
         }
         
