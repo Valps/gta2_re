@@ -1136,6 +1136,13 @@ void ChaosManager::StartSolarEclipse()  // Noon light mode only
     DrawEffectBriefText(L"Solar Eclipse");
 }
 
+void ChaosManager::HideAllArrows()
+{
+    mEffects[ChaosEffectsEnum::hide_all_arrows_31].SetTemporaryEffect(GetScaledTiming(gHideAllArrowsSeconds));
+
+    DrawEffectBriefText(L"No Arrows");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1244,6 +1251,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::solar_eclipse_30:
                 StartSolarEclipse();
+                break;
+            case ChaosEffectsEnum::hide_all_arrows_31:
+                HideAllArrows();
                 break;
         }
         

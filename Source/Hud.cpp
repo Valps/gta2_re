@@ -25,6 +25,7 @@
 #include "rng.hpp"
 #include "root_sound.hpp"
 #include "TextTable.hpp"
+#include "ChaosMod.hpp"
 #include "winmain.hpp"
 
 DEFINE_GLOBAL(Hud*, gHud_2B00_706620, 0x706620);
@@ -217,7 +218,7 @@ void Hud_UnderRoofArrowMarker::Update_5CF730()
 MATCH_FUNC(0x5cf910)
 void Hud_UnderRoofArrowMarker::Draw_5CF910()
 {
-    if (field_A_ped_under_solid)
+    if (field_A_ped_under_solid && !gChaosManager->IsActive(ChaosEffectsEnum::hide_all_arrows_31))
     {
         const s32 palette_type = palette_types_enum::sprites_2;
         Player* pPlayer = gGame_0x40_67E008->field_38_local_player;
@@ -905,7 +906,7 @@ void Hud_Arrow::DrawArrow_5D0C90()
     Camera* pCam;
     s32 arrow_palette_type;
 
-    if (!HasNeitherTarget_4C6F80())
+    if (!HasNeitherTarget_4C6F80() && !gChaosManager->IsActive(ChaosEffectsEnum::hide_all_arrows_31))
     {
         if (IsVisible_4C7050())
         {

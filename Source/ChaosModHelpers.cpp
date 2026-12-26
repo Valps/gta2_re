@@ -259,6 +259,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"All Arrw";
         case ChaosEffectsEnum::solar_eclipse_30:
             return L"Sol Ecli";
+        case ChaosEffectsEnum::hide_all_arrows_31:
+            return L"No Arrow";
 
         default:
             return L"???";

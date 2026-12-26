@@ -42,6 +42,7 @@ enum
     disable_hud_28 = 28,
     show_all_arrows_29 = 29,
     solar_eclipse_30 = 30,
+    hide_all_arrows_31 = 31,
 
     num_of_effects,
 };
@@ -146,6 +147,7 @@ class ChaosManager
     void DisableHUD();
     void ShowAllArrows();
     void StartSolarEclipse();
+    void HideAllArrows();
 
     inline bool IsActive(s32 effect_id)
     {
