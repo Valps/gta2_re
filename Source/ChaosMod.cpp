@@ -14,6 +14,8 @@
 #include "MapRenderer.hpp"
 #include "sound_obj.hpp"
 #include "Draw.hpp"
+#include "file.hpp"
+#include "crt_stubs.hpp"
 #include "gtx_0x106C.hpp"
 #include "explosion_type.hpp"
 #include "voice_line.hpp"
@@ -41,6 +43,42 @@ ChaosManager::ChaosManager()
 ChaosManager::~ChaosManager()
 {
     mAirRaidSoundObj = NULL;
+}
+
+void ChaosManager::LoadConfigFile(const char* pFilePath)
+{
+    char disabled_mod_out[32];
+    char hardcore_out[32];
+    char safemode_out[32];
+    char time_effects_out[32];
+    char draw_timers_out[32];
+
+    FILE* hIniFile = crt::fopen(pFilePath, "rt");
+    if (!hIniFile)
+    {
+        bUseDefaultSettings = true; // use default config
+        return;
+    }
+    bUseDefaultSettings = false;
+
+    GetIniItem_4B48D0(0, disabled_mod_out, hIniFile);
+    GetIniItem_4B48D0(1, hardcore_out, hIniFile);
+    GetIniItem_4B48D0(2, safemode_out, hIniFile);
+    GetIniItem_4B48D0(3, time_effects_out, hIniFile);
+    GetIniItem_4B48D0(4, draw_timers_out, hIniFile);
+
+    crt::fclose(hIniFile);
+
+    s32 disabled = atoi(disabled_mod_out);
+    s32 hardcore_mode = atoi(hardcore_out);
+    s32 safe_mode = atoi(safemode_out);
+    s32 draw_timers = atoi(draw_timers_out);
+
+    mWaitTime = (u16)atoi(time_effects_out);
+    mIsActive = (disabled == 0);
+    bHardcoreMode = (hardcore_mode != 0);
+    bSafeMode = (safe_mode != 0);
+    mDrawEffectTimers = (draw_timers != 0);
 }
 
 void ChaosManager::DrawEffectBriefText(const wchar_t* pText)
@@ -566,13 +604,16 @@ void ChaosManager::ManageDisabledEffects()
 
 void ChaosManager::SetupChaosManager()
 {
-    mIsActive = gChaosSettings.mActived;
+    if (bUseDefaultSettings)
+    {
+        mIsActive = true;
+        mDrawEffectTimers = false;
+        mWaitTime = 30;
+    }
 
     if (mIsActive)
     {
-        mWaitTime = gChaosSettings.mWaitTimeSeconds;
         mCurrTime = mWaitTime * 30;
-        mDrawEffectTimers = false;
 
         for (s16 i = 0; i < GTA2_COUNTOF_S(mLastEffectsActivated); i++)
         {
@@ -582,7 +623,6 @@ void ChaosManager::SetupChaosManager()
         mTimeScaler = Fix16(1);  // Default: 1
 
         // Effect timer
-        //mPagerIdx = gHud_2B00_706620->field_620_pagers.CreateTimer_5D31F0(mWaitTime)
         gHud_2B00_706620->field_620_pagers.CreateChaosTimer(mWaitTime);
     }
 

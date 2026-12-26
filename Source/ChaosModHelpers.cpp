@@ -3,6 +3,8 @@
 #include "Game.hpp"
 #include "Car.hpp"
 #include "Player.hpp"
+#include "file.hpp"
+#include "error.hpp"
 
 Fix16 gCamMargin = Fix16(3);
 Fix16 gNPCRadiusScare = Fix16(5);
@@ -76,6 +78,93 @@ void ScareAllNPCs(Fix16 x, Fix16 y, Fix16 z)
     }
     */
     ScareAllDrivers(x, y, z);
+}
+
+void GetIniItem_4B48D0(u8 type, char_type* ppRet, FILE* hIniFile)
+{
+    char_type type_buf[52];
+    char_type output_buf[32];
+
+    u16 pos = 0;
+    char_type letter = File::SkipWhitespace_4A7340(hIniFile);
+    while (!letter)
+    {
+        if (feof(hIniFile))
+        {
+            strcpy(ppRet, "");
+            return;
+        }
+        letter = File::SkipWhitespace_4A7340(hIniFile);
+    }
+
+    if (letter)
+    {
+        if ((letter < 'a' || letter > 'z') && (letter < 'A' || letter > 'Z'))
+        {
+            FatalError_4A38C0(Gta2Error::InvalidFirstLineCharacter, "C:\\Splitting\\GTA2\\Source\\frontend2.cpp", 5014);
+        }
+
+        while (letter != '=')
+        {
+            output_buf[pos++] = letter;
+            letter = File::SkipWhitespace_4A7340(hIniFile);
+            if (!letter)
+            {
+                FatalError_4A38C0(Gta2Error::LineInterruptedByNewline, "C:\\Splitting\\GTA2\\Source\\frontend2.cpp", 5026);
+            }
+            if (pos > 0xFFu)
+            {
+                FatalError_4A38C0(Gta2Error::LabelTooLong, "C:\\Splitting\\GTA2\\Source\\frontend2.cpp", 5031);
+            }
+        }
+        output_buf[pos] = 0;
+
+        switch (type)
+        {
+            case 0:
+                strcpy(type_buf, "DisableMod");
+                break;
+            case 1:
+                strcpy(type_buf, "HardcoreMode");
+                break;
+            case 2:
+                strcpy(type_buf, "SafeMode");
+                break;
+            case 3:
+                strcpy(type_buf, "TimeBetweenEffects");
+                break;
+            case 4:
+                strcpy(type_buf, "DrawEffectTimers");
+                break;
+            default:
+                FatalError_4A38C0(Gta2Error::UndefinedLabel, "C:\\Splitting\\GTA2\\Source\\frontend2.cpp", 5056);
+                break;
+        }
+
+        if (strcmp(type_buf, output_buf) == 0)
+        {
+            pos = 0;
+            letter = File::SkipWhitespace_4A7340(hIniFile);
+            if (letter)
+            {
+                do
+                {
+                    output_buf[pos++] = letter;
+                    letter = File::SkipWhitespace_4A7340(hIniFile);
+                    if (pos > 31u)
+                    {
+                        FatalError_4A38C0(Gta2Error::LineDataTooLong, "C:\\Splitting\\GTA2\\Source\\frontend2.cpp", 5074);
+                    }
+                } while (letter);
+            }
+            output_buf[pos] = 0;
+            strcpy(ppRet, output_buf);
+        }
+        else
+        {
+            FatalError_4A38C0(Gta2Error::UnexpectedLabel, "C:\\Splitting\\GTA2\\Source\\frontend2.cpp", 5086);
+        }
+    }
 }
 
 const wchar_t* GetEffectName(u16 effect_idx)

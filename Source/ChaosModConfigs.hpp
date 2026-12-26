@@ -3,9 +3,6 @@
 #include "Function.hpp"
 #include "fix16.hpp"
 
-bool bHardcoreMode = false;     // TODO: implement on menu
-bool bSafeMode = true;
-
 // Timing
 
 u16 gAllLightsPurpleSeconds = 85;

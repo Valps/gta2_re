@@ -98,6 +98,7 @@ class ChaosManager
     ChaosManager();
     ~ChaosManager();
     void SetupChaosManager();
+    void LoadConfigFile(const char* pFilePath);
     void Service();
 
     void MaintainEffect(u16 effect_idx);
@@ -163,7 +164,9 @@ class ChaosManager
     u16 mOnTime;
     u16 mWaitTime;   // time between activations
     s16 mCurrTime;   // time remaining to activate
-    s32 mPagerIdx;
+    bool bUseDefaultSettings;
+    bool bHardcoreMode;
+    bool bSafeMode;
     bool mDrawEffectTimers;
     Fix16 mTimeScaler;      // Scale the temporary effects times
 

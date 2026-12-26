@@ -154,6 +154,7 @@ MATCH_FUNC(0x4B8C40)
 void Game::LoadGameFiles_4B8C40()
 {
     char_type gci_path[256];
+    char_type chaos_ini_path[256];
 
     gText_0x14_704DFC->Load_5B5E90();
     if (bSkip_audio_67D6BE == false)
@@ -204,6 +205,9 @@ void Game::LoadGameFiles_4B8C40()
     {
         gKanjiFont_6F5168->InitGlyphCaches_4D2B40();
     }
+
+    strcpy(chaos_ini_path, "ChaosMod.ini");
+    gChaosManager->LoadConfigFile(chaos_ini_path);
 }
 
 MATCH_FUNC(0x4B8E00)
