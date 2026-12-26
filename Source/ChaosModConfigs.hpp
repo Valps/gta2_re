@@ -23,7 +23,7 @@ u16 gBeybladeSeconds = 5;
 u16 gTowTrucksEverySeconds = 65;
 u16 gHonkAlwaysSeconds = 40;
 u16 gBusyTrafficSeconds = 85;
-u16 gNoTrafficSeconds = 45;
+u16 gNoTrafficSeconds = 50;
 u16 gTeleportHighSeconds = 5;  
 u16 gTeleportHighInvulTime = 75; // enable invulnerability if the player is falling on foot
 u16 gKillOnPunchSeconds = 65;
@@ -47,4 +47,5 @@ u16 gSolarEclipseFullDarkSeconds = 20;  // total: 30 + 20 + 30
 u16 gHideAllArrowsSeconds = 65;
 u16 gLockToCurrWeaponSeconds = 45;
 u16 gAllPedsMuggersSeconds = 65;
+u16 gGhostTownSeconds = 45;
 

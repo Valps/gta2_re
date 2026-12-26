@@ -17,6 +17,7 @@
 #include "debug.hpp"
 #include "error.hpp"
 #include "rng.hpp"
+#include "ChaosMod.hpp"
 
 #include "Frontend.hpp" // For the cheat bools
 
@@ -586,6 +587,11 @@ void PedManager::SpawnDummies_46EB60(Camera* pCam)
 MATCH_FUNC(0x470330)
 void PedManager::Dummies_470330()
 {
+    if (gChaosManager->IsActive(ChaosEffectsEnum::ghost_town_35))
+    {
+        return;
+    }
+
     s16 max_dummies = gPedManager_6787BC->field_0_max_dummy_chars;
     if (gPolice_7B8_6FEE40->field_654_max_wanted_level > cop_level_enum::police_3)
     {

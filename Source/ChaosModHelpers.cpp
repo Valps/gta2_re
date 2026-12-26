@@ -267,6 +267,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"Muggers";
         case ChaosEffectsEnum::remove_all_weapons_34:
             return L"NoWeapon";
+        case ChaosEffectsEnum::ghost_town_35:
+            return L"GhosTown";
 
         default:
             return L"???";

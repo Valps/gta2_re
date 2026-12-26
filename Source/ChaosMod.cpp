@@ -633,6 +633,7 @@ void ChaosManager::ManageDisabledEffects()
     // Avoid during debug/development, because is boring
     #ifdef DISABLE_BORING_EFFECTS
         mEffects[ChaosEffectsEnum::multiplayer_lag_7].bForceDisable = true;
+        mEffects[ChaosEffectsEnum::remove_all_weapons_34].bForceDisable = true;
     #endif
 }
 
@@ -1177,6 +1178,13 @@ void ChaosManager::RemoveAllWeapons()
     DrawEffectBriefText(L"Weapons removed");
 }
 
+void ChaosManager::DoGhostTown()
+{
+    mEffects[ChaosEffectsEnum::ghost_town_35].SetTemporaryEffect(GetScaledTiming(gGhostTownSeconds));
+
+    DrawEffectBriefText(L"Ghost Town");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1297,6 +1305,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::remove_all_weapons_34:
                 RemoveAllWeapons();
+                break;
+            case ChaosEffectsEnum::ghost_town_35:
+                DoGhostTown();
                 break;
         }
         

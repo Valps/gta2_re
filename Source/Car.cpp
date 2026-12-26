@@ -7025,7 +7025,8 @@ bool TrafficSpawner::SpawnTrafficCarFacing_583260(s32 angle_face)
 MATCH_FUNC(0x583670)
 void TrafficSpawner::GenerateTraffic_583670()
 {
-    if (gChaosManager->IsActive(ChaosEffectsEnum::no_traffic_14))
+    if (gChaosManager->IsActive(ChaosEffectsEnum::no_traffic_14)
+        || gChaosManager->IsActive(ChaosEffectsEnum::ghost_town_35))
     {
         return;
     }

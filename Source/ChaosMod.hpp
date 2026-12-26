@@ -46,6 +46,7 @@ enum
     lock_to_curr_weapon_32 = 32,
     all_peds_muggers_33 = 33,
     remove_all_weapons_34 = 34,
+    ghost_town_35 = 35,
 
     num_of_effects,
 };
@@ -162,6 +163,7 @@ class ChaosManager
     void LockToCurrentWeapon();
     void AllPedsMuggers();
     void RemoveAllWeapons();
+    void DoGhostTown();
 
     inline bool IsActive(s32 effect_id)
     {
