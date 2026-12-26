@@ -1143,6 +1143,13 @@ void ChaosManager::HideAllArrows()
     DrawEffectBriefText(L"No Arrows");
 }
 
+void ChaosManager::LockToCurrentWeapon()
+{
+    mEffects[ChaosEffectsEnum::lock_to_curr_weapon_32].SetTemporaryEffect(GetScaledTiming(gLockToCurrWeaponSeconds));
+
+    DrawEffectBriefText(L"Current weapon only");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1254,6 +1261,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::hide_all_arrows_31:
                 HideAllArrows();
+                break;
+            case ChaosEffectsEnum::lock_to_curr_weapon_32:
+                LockToCurrentWeapon();
                 break;
         }
         

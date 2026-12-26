@@ -45,4 +45,5 @@ u16 gSolarEclipseTransitionSeconds = 30; // Light to dark, and vice-versa
 u16 gSolarEclipseFullDarkSeconds = 20;  // total: 30 + 20 + 30
 
 u16 gHideAllArrowsSeconds = 65;
+u16 gLockToCurrWeaponSeconds = 45;
 

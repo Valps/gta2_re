@@ -5,6 +5,7 @@
 #include "Player.hpp"
 #include "debug.hpp"
 #include "error.hpp"
+#include "ChaosMod.hpp"
 #include "root_sound.hpp"
 
 DEFINE_GLOBAL(WeaponPool*, gWeapon_30_Pool_707014, 0x707014);
@@ -94,7 +95,10 @@ bool WeaponManager::allocate_5E3D50(s32 weapon_kind, u8 ammo, Car* pCar)
     {
         if (pCar->IsDrivenByPlayer_4118D0())
         {
-            pCar->field_54_driver->field_15C_player->SetWeapon_564910(pWeapon);
+            if (!gChaosManager->IsActive(ChaosEffectsEnum::lock_to_curr_weapon_32))
+            {
+                pCar->field_54_driver->field_15C_player->SetWeapon_564910(pWeapon);
+            }
             return bAddedAmmo;
         }
     }

@@ -261,6 +261,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"Sol Ecli";
         case ChaosEffectsEnum::hide_all_arrows_31:
             return L"No Arrow";
+        case ChaosEffectsEnum::lock_to_curr_weapon_32:
+            return L"CurrWeap";
 
         default:
             return L"???";

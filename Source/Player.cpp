@@ -398,6 +398,11 @@ bool Player::AddWeaponWithAmmo_564960(s32 weapon_kind, u8 ammo)
 MATCH_FUNC(0x5649D0)
 void Player::SelectNextOrPrevWeapon_5649D0(bool go_forwards, bool go_backwards)
 {
+    if (gChaosManager->IsActive(ChaosEffectsEnum::lock_to_curr_weapon_32))
+    {
+        return;
+    }
+    
     Ped* pPlayerPed = GetPlayerPed_4A5130();
 
     if (!field_31_kf_weapon_mode)

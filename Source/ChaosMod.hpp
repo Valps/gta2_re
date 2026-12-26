@@ -43,6 +43,7 @@ enum
     show_all_arrows_29 = 29,
     solar_eclipse_30 = 30,
     hide_all_arrows_31 = 31,
+    lock_to_curr_weapon_32 = 32,
 
     num_of_effects,
 };
@@ -148,6 +149,7 @@ class ChaosManager
     void ShowAllArrows();
     void StartSolarEclipse();
     void HideAllArrows();
+    void LockToCurrentWeapon();
 
     inline bool IsActive(s32 effect_id)
     {
