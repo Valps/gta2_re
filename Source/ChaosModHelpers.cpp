@@ -16,6 +16,7 @@ Fix16 GetAveragePosition(Fix16 x1, Fix16 x2, Fix16 weight)
     return (x1 * weight) + (x2 * compl_weight);
 }
 
+// Keep X and Y between "2" and "254", so it will be in map bounds
 void ClampXYpos(Fix16& xpos, Fix16& ypos)
 {
     if (xpos.ToUInt8() > 254)
@@ -37,12 +38,14 @@ void ClampXYpos(Fix16& xpos, Fix16& ypos)
     }
 }
 
+// If a sprite is next to the player: on-screen + a bit of off-screen area
 bool IsSpriteInPlayerCamOrClose(Sprite* pSprt)
 {
     return gGame_0x40_67E008->IsSpriteInAnyPlayerView_4B9890(pSprt, 1)
         || gGame_0x40_67E008->IsSpriteInBoundsOrFollowedByAnyPlayer_4B9830(pSprt, gCamMargin);
 }
 
+// Make all drivers get out and run from the player at XYZ pos
 void ScareAllDrivers(Fix16 x, Fix16 y, Fix16 z)
 {
     for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
@@ -101,6 +104,7 @@ void ScareAllNPCs(Fix16 x, Fix16 y, Fix16 z)
     ScareAllDrivers(x, y, z);
 }
 
+// Get an ChaosMod.ini item. It outputs at "ppRet".
 void GetIniItem_4B48D0(u8 type, char_type* ppRet, FILE* hIniFile)
 {
     char_type type_buf[52];
@@ -188,6 +192,7 @@ void GetIniItem_4B48D0(u8 type, char_type* ppRet, FILE* hIniFile)
     }
 }
 
+// Get a short nick of a given effect 
 const wchar_t* GetEffectName(u16 effect_idx)
 {
     switch (effect_idx)

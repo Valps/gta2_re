@@ -46,6 +46,7 @@ ChaosManager::~ChaosManager()
     mAirRaidSoundObj = NULL;
 }
 
+// Load the Chaos Mod .ini configuration file. Called when the game loads up the game files
 void ChaosManager::LoadConfigFile(const char* pFilePath)
 {
     char disabled_mod_out[32];
@@ -62,6 +63,7 @@ void ChaosManager::LoadConfigFile(const char* pFilePath)
     }
     bUseDefaultSettings = false;
 
+    // Get all configs from the file
     GetIniItem_4B48D0(0, disabled_mod_out, hIniFile);
     GetIniItem_4B48D0(1, hardcore_out, hIniFile);
     GetIniItem_4B48D0(2, safemode_out, hIniFile);
@@ -69,6 +71,8 @@ void ChaosManager::LoadConfigFile(const char* pFilePath)
     GetIniItem_4B48D0(4, draw_timers_out, hIniFile);
 
     crt::fclose(hIniFile);
+
+    // Convert string to int, and then config the mod based on the values
 
     s32 disabled = atoi(disabled_mod_out);
     s32 hardcore_mode = atoi(hardcore_out);
@@ -82,6 +86,7 @@ void ChaosManager::LoadConfigFile(const char* pFilePath)
     mDrawEffectTimers = (draw_timers != 0);
 }
 
+// Text showing the name of the effect on the screen
 void ChaosManager::DrawEffectBriefText(const wchar_t* pText)
 {
     gHud_2B00_706620->chaos_effect_text.field_0_timer = (char_type)140;
@@ -89,6 +94,7 @@ void ChaosManager::DrawEffectBriefText(const wchar_t* pText)
     gHud_2B00_706620->chaos_effect_text.CalcTextWidth_5D53E0();
 }
 
+// Draw the minutes and seconds for each temporary effect
 void ChaosManager::DrawEffectTimers()
 {
     wchar_t buffer[30];
@@ -116,6 +122,7 @@ void ChaosManager::DrawEffectTimers()
     }
 }
 
+// If an effect was activated, register it on the history array by shifiting it and setting the effect id
 void ChaosManager::RegisterEffectInHistory(u16 effect_idx)
 {
     // Shift array
@@ -126,6 +133,7 @@ void ChaosManager::RegisterEffectInHistory(u16 effect_idx)
     mLastEffectsActivated[0] = effect_idx;
 }
 
+// Check if an effect is on the history array
 bool ChaosManager::HasRecentlyActivated(s32 effect_id)
 {
     for (s16 i = 0; i < GTA2_COUNTOF_S(mLastEffectsActivated); i++)
@@ -138,11 +146,13 @@ bool ChaosManager::HasRecentlyActivated(s32 effect_id)
     return false;
 }
 
+// Scale the effect timers (shorter or longer periods) if needed
 u16 ChaosManager::GetScaledTiming(u16 original_time)
 {
     return (Fix16(original_time) * mTimeScaler).ToInt();
 }
 
+// Pick a random effect. The process obey some rules to prevent redundancy
 u16 ChaosManager::GetRandomEffect()
 {
     // TODO: add a retries limit to avoid infinite loop in the worst case
@@ -475,6 +485,7 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
     }
 }
 
+// Ending a temporary effect
 void ChaosManager::DeactivateEffect(u16 effect_idx)
 {
     switch (effect_idx)
@@ -572,6 +583,7 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
     }
 }
 
+// Used when exiting a district/area/map
 void ChaosManager::DeactivateAllEffects()
 {
     for (u32 i = 0; i < GTA2_COUNTOF(mEffects); i++)
@@ -584,6 +596,7 @@ void ChaosManager::DeactivateAllEffects()
     }
 }
 
+// Disable effects based on user configurations
 void ChaosManager::ManageDisabledEffects()
 {
     // Very OP or not fun effects
@@ -617,6 +630,7 @@ void ChaosManager::ManageDisabledEffects()
     #endif
 }
 
+// Set-up all essential attributes. Called when game is booting a map
 void ChaosManager::SetupChaosManager()
 {
     if (bUseDefaultSettings)
@@ -667,6 +681,10 @@ void ChaosManager::SetupChaosManager()
 
     ManageDisabledEffects();
 }
+
+/*
+    Initialization of all effects
+*/
 
 void ChaosManager::IncreaseWantedLevel()
 {
@@ -863,6 +881,7 @@ void ChaosManager::DisableTraffic()
 void ChaosManager::TeleportHigh()
 {
     // TODO: unsafe effect, it may crash the game at very specific circumstances
+    // but I restricted it a lot, so maybe it's fine
     Player* pPlayer = gGame_0x40_67E008->field_38_local_player;
     Ped* pPlayerPed = pPlayer->GetActivePed_4A5150();
     Car* pCar = pPlayerPed->get_car_416B60();
@@ -1117,6 +1136,7 @@ void ChaosManager::StartSolarEclipse()  // Noon light mode only
     DrawEffectBriefText(L"Solar Eclipse");
 }
 
+// Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
     if (!mIsActive)
