@@ -42,6 +42,8 @@
 #include "CollisionSoundQueue.hpp"
 #include "ExplodingScore_100.hpp"
 #include "CarAI.hpp"
+#include "ChaosMod.hpp"
+#include "ChaosModHelpers.hpp"
 #include <direct.h>
 #include <vector>
 #include <stdarg.h>
@@ -1364,6 +1366,36 @@ void CC ImGuiDebugDraw()
     if (gGame_0x40_67E008)
     {
         // Put in-game debug stuff here
+
+        if (ImGui::TreeNode("Chaos Mod Debug") && gChaosManager)
+        {
+            static u16 effect_idx = 0;
+            static char effect_name[15];
+            ImGui::SliderU16("ID", &effect_idx, 0, ChaosEffectsEnum::num_of_effects - 1);
+            wchar_to_char(GetEffectName(effect_idx), effect_name, 14);
+            ImGui::Text(effect_name);
+
+            if (ImGui::Button("Activate Effect"))
+            {
+                gChaosManager->ActivateEffect(effect_idx);
+            }
+
+            if (ImGui::Button("Deactivate Effect"))
+            {
+                gChaosManager->DeactivateSafe(effect_idx);
+            }
+
+            if (ImGui::Button("Start random effect"))
+            {
+                gChaosManager->mCurrTime = 1;
+            }
+
+            if (ImGui::Button("Reset Timer"))
+            {
+                gChaosManager->ResetChaosTimer();
+            }
+            ImGui::TreePop();
+        }
 
         Sprite* pPlayerSprite = GetPlayerSprite();
         if (ImGui::Button("Water cannon peds"))
