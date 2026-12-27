@@ -1683,6 +1683,23 @@ void ChaosManager::DoFastClaude()
     DrawEffectBriefText(L"Fast Claude");
 }
 
+void ChaosManager::DoExitCar()
+{
+    for (Player* pPlayer = gGame_0x40_67E008->IterateFirstPlayer_4B9CD0(); pPlayer; pPlayer = gGame_0x40_67E008->IterateNextPlayer_4B9D10())
+    {
+        Car* pPlayerCar = pPlayer->field_2C4_player_ped->field_16C_car;
+        if (pPlayerCar && !pPlayerCar->IsTrainModel_403BA0())
+        {
+            Ped* pPed = pPlayer->field_2C4_player_ped;
+            pPed->SetObjective2_463830(objectives_enum::no_obj_0);
+            pPed->SetObjective(objectives_enum::leave_car_36);
+            pPed->SetTargetObjectiveCar(pPed->get_car_416B60());
+        }
+    }
+
+    DrawEffectBriefText(L"Exit car");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1879,6 +1896,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::fast_claude_51:
             DoFastClaude();
+            break;
+        case ChaosEffectsEnum::exit_car_52:
+            DoExitCar();
             break;
     }
     

@@ -301,6 +301,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"Rev Want";
         case ChaosEffectsEnum::fast_claude_51:
             return L"FastPlyr";
+        case ChaosEffectsEnum::exit_car_52:
+            return L"Exit Car";
 
         default:
             return L"???";

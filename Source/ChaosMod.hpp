@@ -63,6 +63,7 @@ enum
     reverse_gang_respects_49 = 49,
     reverse_wanted_level_50 = 50,
     fast_claude_51 = 51,
+    exit_car_52 = 52,
 
     num_of_effects,
 };
@@ -201,6 +202,7 @@ class ChaosManager
     void ReverseGangRespects();
     void ReverseWantedLevel();
     void DoFastClaude();
+    void DoExitCar();
 
     inline bool IsActive(s32 effect_id)
     {
