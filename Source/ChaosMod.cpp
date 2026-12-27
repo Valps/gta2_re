@@ -13,6 +13,7 @@
 #include "CarPhysics.hpp"
 #include "MapRenderer.hpp"
 #include "WeaponManager.hpp"
+#include "Gang.hpp"
 #include "sound_obj.hpp"
 #include "Draw.hpp"
 #include "file.hpp"
@@ -1609,6 +1610,21 @@ void ChaosManager::MakeElectrogunOP()
     }
 }
 
+void ChaosManager::RandomizeGangRespects()
+{
+    for (Player* pPlayer = gGame_0x40_67E008->IterateFirstPlayer_4B9CD0(); pPlayer; pPlayer = gGame_0x40_67E008->IterateNextPlayer_4B9D10())
+    {
+        u8 player_idx = pPlayer->get_idx_4219D0();
+        for (Gang* pGangIter = gGangPool_CA8_67E274->FirstGang_4BECA0(); pGangIter; pGangIter = gGangPool_CA8_67E274->NextGang_4BECE0())
+        {
+            s8 new_gang_respect = -5 + gRng_6F6784.get_uint8_4F7B70(11);
+            pGangIter->SetRespect_4BEE30(player_idx, 20 * new_gang_respect);
+        }
+    }
+
+    DrawEffectBriefText(L"Randomize gang respects");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1793,6 +1809,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::overpowered_electro_47:
             MakeElectrogunOP();
+            break;
+        case ChaosEffectsEnum::randomize_gang_respects_48:
+            RandomizeGangRespects();
             break;
     }
     

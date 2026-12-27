@@ -59,6 +59,7 @@ enum
     everyone_naked_45 = 45,
     open_all_doors_46 = 46,
     overpowered_electro_47 = 47,
+    randomize_gang_respects_48 = 48,
 
     num_of_effects,
 };
@@ -193,6 +194,7 @@ class ChaosManager
     void DoEveryoneNaked();
     void OpenAllDoors();
     void MakeElectrogunOP();
+    void RandomizeGangRespects();
 
     inline bool IsActive(s32 effect_id)
     {

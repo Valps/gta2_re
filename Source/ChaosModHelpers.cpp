@@ -293,6 +293,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"DoorOpen";
         case ChaosEffectsEnum::overpowered_electro_47:
             return L"OP Elect";
+        case ChaosEffectsEnum::randomize_gang_respects_48:
+            return L"Rnd Resp";
 
         default:
             return L"???";
