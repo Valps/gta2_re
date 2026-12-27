@@ -57,6 +57,7 @@ enum
     oil_spin_43 = 43,
     disable_steer_assist_44 = 44,
     everyone_naked_45 = 45,
+    open_all_doors_46 = 46,
 
     num_of_effects,
 };
@@ -189,6 +190,7 @@ class ChaosManager
     void StartOilSpin();
     void DisableSteerAssist();
     void DoEveryoneNaked();
+    void OpenAllDoors();
 
     inline bool IsActive(s32 effect_id)
     {

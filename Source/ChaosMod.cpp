@@ -670,6 +670,40 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::open_all_doors_46:
+        {
+            for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
+            {
+                if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
+                    && pCarIter->field_88_despawn_status != car_despawn_status::despawning_5 
+                    && !pCarIter->IsMaxDamage_40F890()
+                    && !pCarIter->IsTrainModel_403BA0()
+                    && IsSpriteInPlayerCamOrClose(pCarIter->field_50_car_sprite))
+                {
+                    pCarIter->OpenAllDoors_43B380();
+                }
+            }
+            // Sometimes the cops still need to open a door even if it's already open :(
+            /*
+            for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
+            {
+                if (pPedIter->field_168_game_object 
+                    && !pPedIter->isDead_403B60()
+                    && (pPedIter->field_168_game_object->field_6C_animation_state == Char_Anim_state::Entering_Car_6 
+                        || pPedIter->field_168_game_object->field_6C_animation_state == Char_Anim_state::Carjacking_9)
+                    && IsSpriteInPlayerCamOrClose(pPedIter->GetSprite_46DF50()))
+                {
+                    if (pPedIter->field_168_game_object->field_68_animation_frame > 1
+                        && pPedIter->field_168_game_object->field_68_animation_frame < 6)
+                    {
+                        pPedIter->field_168_game_object->field_68_animation_frame = 6; // Advance frames
+                    }
+                }
+            }
+            */
+            break;
+        }
     }
 }
 
@@ -1547,6 +1581,13 @@ void ChaosManager::DoEveryoneNaked()
     DrawEffectBriefText(L"Everyone naked");
 }
 
+void ChaosManager::OpenAllDoors()
+{
+    mEffects[ChaosEffectsEnum::open_all_doors_46].SetTemporaryEffect(GetScaledTiming(gOpenAllDoors));
+
+    DrawEffectBriefText(L"All car doors open");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1725,6 +1766,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::everyone_naked_45:
             DoEveryoneNaked();
+            break;
+        case ChaosEffectsEnum::open_all_doors_46:
+            OpenAllDoors();
             break;
     }
     
