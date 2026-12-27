@@ -1503,153 +1503,7 @@ void ChaosManager::Service()
         // Activate a random effect
         u16 effect_type = GetRandomEffect();
 
-        switch (effect_type)
-        {
-            case ChaosEffectsEnum::increase_wanted_level_0:
-                IncreaseWantedLevel();
-                break;
-            case ChaosEffectsEnum::explode_all_cars_onscreen_1:
-                ExplodeAllCarsOnScreen();
-                break;
-            case ChaosEffectsEnum::electrocute_all_npcs_2:
-                ElectrocuteAllNpcs();
-                break;
-            case ChaosEffectsEnum::claude_is_among_us_3:
-                ZoomPlayerSprite();
-                break;
-            case ChaosEffectsEnum::all_lights_purple_4:
-                AllLightsPurple();
-                break;
-            case ChaosEffectsEnum::air_raid_5:
-                StartAirRaid();
-                break;
-            case ChaosEffectsEnum::fire_and_water_6:
-                FireAndWater();
-                break;
-            case ChaosEffectsEnum::multiplayer_lag_7:
-                SetLowFPS();
-                break;
-            case ChaosEffectsEnum::rotate_hud_8:
-                StartRotatingHUD();
-                break;
-            case ChaosEffectsEnum::martial_law_9:
-                DoMartialLaw();
-                break;
-            case ChaosEffectsEnum::beyblade_10:
-                StartBeyblade();
-                break;
-            case ChaosEffectsEnum::tow_trucks_everywhere_11:
-                TowTrucksEverywhere();
-                break;
-            case ChaosEffectsEnum::honk_always_12:
-                HonkAlways();
-                break;
-            case ChaosEffectsEnum::busy_traffic_13:
-                BusyTraffic();
-                break;
-            case ChaosEffectsEnum::no_traffic_14:
-                DisableTraffic();
-                break;
-            case ChaosEffectsEnum::high_high_15:
-                TeleportHigh();
-                break;
-            case ChaosEffectsEnum::kill_on_punch_16:
-                DoKillOnPunch();
-                break;
-            case ChaosEffectsEnum::to_the_future_17:
-                TravelToFuture();
-                break;
-            case ChaosEffectsEnum::trigger_car_bomb_18:
-                TriggerCarBomb();
-                break;
-            case ChaosEffectsEnum::ohko_19:
-                StartOneHitKO();
-                break;
-            case ChaosEffectsEnum::all_powerups_20:
-                GetAllPowerups();
-                break;
-            case ChaosEffectsEnum::angry_drivers_21:
-                DoAngryDrivers();
-                break;
-            case ChaosEffectsEnum::undecided_drivers_22:
-                DoUndecidedDrivers();
-                break;
-            case ChaosEffectsEnum::cop_cars_everywhere_23:
-                CopCarsEverywhere();
-                break;
-            case ChaosEffectsEnum::large_explosions_24:
-                SetLargeExplosions();
-                break;
-            case ChaosEffectsEnum::superstar_25:
-                Superstar();
-                break;
-            case ChaosEffectsEnum::gang_marking_26:
-                CarsWithGangMarkers();
-                break;
-            case ChaosEffectsEnum::no_gang_marks_27:
-                RemoveGangCarMarks();
-                break;
-            case ChaosEffectsEnum::disable_hud_28:
-                DisableHUD();
-                break;
-            case ChaosEffectsEnum::show_all_arrows_29:
-                ShowAllArrows();
-                break;
-            case ChaosEffectsEnum::solar_eclipse_30:
-                StartSolarEclipse();
-                break;
-            case ChaosEffectsEnum::hide_all_arrows_31:
-                HideAllArrows();
-                break;
-            case ChaosEffectsEnum::lock_to_curr_weapon_32:
-                LockToCurrentWeapon();
-                break;
-            case ChaosEffectsEnum::all_peds_muggers_33:
-                AllPedsMuggers();
-                break;
-            case ChaosEffectsEnum::remove_all_weapons_34:
-                RemoveAllWeapons();
-                break;
-            case ChaosEffectsEnum::ghost_town_35:
-                DoGhostTown();
-                break;
-            case ChaosEffectsEnum::pacifist_mode_36:
-                DoPacifistMode();
-                break;
-            case ChaosEffectsEnum::rainbow_cars_37:
-                DoRainbowCars();
-                break;
-            case ChaosEffectsEnum::shapeshifter_peds_38:
-                DoShapeshifterPeds();
-                break;
-            case ChaosEffectsEnum::shoot_backwards_39:
-                DoShootBackwards();
-                break;
-            case ChaosEffectsEnum::hell_lighting_40:
-                DoHellLighting();
-                break;
-            case ChaosEffectsEnum::randomize_pickups_41:
-                DoRandomizePickups();
-                break;
-            case ChaosEffectsEnum::randomize_language_42:
-                DoRandomizeLanguage();
-                break;
-            case ChaosEffectsEnum::oil_spin_43:
-                StartOilSpin();
-                break;
-            case ChaosEffectsEnum::disable_steer_assist_44:
-                DisableSteerAssist();
-                break;
-        }
-        
-        RegisterEffectInHistory(effect_type);
-
-        bWasPlayerOnCarOnActivation = gGame_0x40_67E008->field_38_local_player->GetPlayerCar_5698E0() != NULL;
-
-        // Reset pager timer
-        gHud_2B00_706620->field_620_pagers.ClearChaosPager();
-        gHud_2B00_706620->field_620_pagers.CreateChaosTimer(mWaitTime);
-        mCurrTime = mWaitTime * 30;
+        ActivateEffect(effect_type);
     }
 
     // handle temporary effects
@@ -1669,4 +1523,156 @@ void ChaosManager::Service()
             }
         }
     }
+}
+
+// Start an effect
+void ChaosManager::ActivateEffect(u16 effect_idx)
+{
+    switch (effect_idx)
+    {
+        case ChaosEffectsEnum::increase_wanted_level_0:
+            IncreaseWantedLevel();
+            break;
+        case ChaosEffectsEnum::explode_all_cars_onscreen_1:
+            ExplodeAllCarsOnScreen();
+            break;
+        case ChaosEffectsEnum::electrocute_all_npcs_2:
+            ElectrocuteAllNpcs();
+            break;
+        case ChaosEffectsEnum::claude_is_among_us_3:
+            ZoomPlayerSprite();
+            break;
+        case ChaosEffectsEnum::all_lights_purple_4:
+            AllLightsPurple();
+            break;
+        case ChaosEffectsEnum::air_raid_5:
+            StartAirRaid();
+            break;
+        case ChaosEffectsEnum::fire_and_water_6:
+            FireAndWater();
+            break;
+        case ChaosEffectsEnum::multiplayer_lag_7:
+            SetLowFPS();
+            break;
+        case ChaosEffectsEnum::rotate_hud_8:
+            StartRotatingHUD();
+            break;
+        case ChaosEffectsEnum::martial_law_9:
+            DoMartialLaw();
+            break;
+        case ChaosEffectsEnum::beyblade_10:
+            StartBeyblade();
+            break;
+        case ChaosEffectsEnum::tow_trucks_everywhere_11:
+            TowTrucksEverywhere();
+            break;
+        case ChaosEffectsEnum::honk_always_12:
+            HonkAlways();
+            break;
+        case ChaosEffectsEnum::busy_traffic_13:
+            BusyTraffic();
+            break;
+        case ChaosEffectsEnum::no_traffic_14:
+            DisableTraffic();
+            break;
+        case ChaosEffectsEnum::high_high_15:
+            TeleportHigh();
+            break;
+        case ChaosEffectsEnum::kill_on_punch_16:
+            DoKillOnPunch();
+            break;
+        case ChaosEffectsEnum::to_the_future_17:
+            TravelToFuture();
+            break;
+        case ChaosEffectsEnum::trigger_car_bomb_18:
+            TriggerCarBomb();
+            break;
+        case ChaosEffectsEnum::ohko_19:
+            StartOneHitKO();
+            break;
+        case ChaosEffectsEnum::all_powerups_20:
+            GetAllPowerups();
+            break;
+        case ChaosEffectsEnum::angry_drivers_21:
+            DoAngryDrivers();
+            break;
+        case ChaosEffectsEnum::undecided_drivers_22:
+            DoUndecidedDrivers();
+            break;
+        case ChaosEffectsEnum::cop_cars_everywhere_23:
+            CopCarsEverywhere();
+            break;
+        case ChaosEffectsEnum::large_explosions_24:
+            SetLargeExplosions();
+            break;
+        case ChaosEffectsEnum::superstar_25:
+            Superstar();
+            break;
+        case ChaosEffectsEnum::gang_marking_26:
+            CarsWithGangMarkers();
+            break;
+        case ChaosEffectsEnum::no_gang_marks_27:
+            RemoveGangCarMarks();
+            break;
+        case ChaosEffectsEnum::disable_hud_28:
+            DisableHUD();
+            break;
+        case ChaosEffectsEnum::show_all_arrows_29:
+            ShowAllArrows();
+            break;
+        case ChaosEffectsEnum::solar_eclipse_30:
+            StartSolarEclipse();
+            break;
+        case ChaosEffectsEnum::hide_all_arrows_31:
+            HideAllArrows();
+            break;
+        case ChaosEffectsEnum::lock_to_curr_weapon_32:
+            LockToCurrentWeapon();
+            break;
+        case ChaosEffectsEnum::all_peds_muggers_33:
+            AllPedsMuggers();
+            break;
+        case ChaosEffectsEnum::remove_all_weapons_34:
+            RemoveAllWeapons();
+            break;
+        case ChaosEffectsEnum::ghost_town_35:
+            DoGhostTown();
+            break;
+        case ChaosEffectsEnum::pacifist_mode_36:
+            DoPacifistMode();
+            break;
+        case ChaosEffectsEnum::rainbow_cars_37:
+            DoRainbowCars();
+            break;
+        case ChaosEffectsEnum::shapeshifter_peds_38:
+            DoShapeshifterPeds();
+            break;
+        case ChaosEffectsEnum::shoot_backwards_39:
+            DoShootBackwards();
+            break;
+        case ChaosEffectsEnum::hell_lighting_40:
+            DoHellLighting();
+            break;
+        case ChaosEffectsEnum::randomize_pickups_41:
+            DoRandomizePickups();
+            break;
+        case ChaosEffectsEnum::randomize_language_42:
+            DoRandomizeLanguage();
+            break;
+        case ChaosEffectsEnum::oil_spin_43:
+            StartOilSpin();
+            break;
+        case ChaosEffectsEnum::disable_steer_assist_44:
+            DisableSteerAssist();
+            break;
+    }
+    
+    RegisterEffectInHistory(effect_idx);
+
+    bWasPlayerOnCarOnActivation = gGame_0x40_67E008->field_38_local_player->GetPlayerCar_5698E0() != NULL;
+
+    // Reset pager timer
+    gHud_2B00_706620->field_620_pagers.ClearChaosPager();
+    gHud_2B00_706620->field_620_pagers.CreateChaosTimer(mWaitTime);
+    mCurrTime = mWaitTime * 30;
 }
