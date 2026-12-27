@@ -771,6 +771,9 @@ void ChaosManager::ManageDisabledEffects()
     // Completely unstable, crash very often
     mEffects[ChaosEffectsEnum::gang_marking_26].bForceDisable = true;
 
+    // Buggy
+    mEffects[ChaosEffectsEnum::disable_steer_assist_44].bForceDisable = true;
+
     // Avoid during debug/development, because is boring
     #ifdef DISABLE_BORING_EFFECTS
         mEffects[ChaosEffectsEnum::multiplayer_lag_7].bForceDisable = true;
@@ -1430,6 +1433,13 @@ void ChaosManager::StartOilSpin()
     DrawEffectBriefText(L"Oily streets");
 }
 
+void ChaosManager::DisableSteerAssist()
+{
+    mEffects[ChaosEffectsEnum::disable_steer_assist_44].SetTemporaryEffect(GetScaledTiming(gDisableSteerAssistSeconds));
+
+    DrawEffectBriefText(L"No steer assistance");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1442,7 +1452,7 @@ void ChaosManager::Service()
     if (!mCurrTime)
     {
         // Activate a random effect
-        u16 effect_type = 43;//GetRandomEffect();
+        u16 effect_type = 44;//GetRandomEffect();
 
         switch (effect_type)
         {
@@ -1577,6 +1587,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::oil_spin_43:
                 StartOilSpin();
+                break;
+            case ChaosEffectsEnum::disable_steer_assist_44:
+                DisableSteerAssist();
                 break;
         }
         

@@ -55,6 +55,7 @@ enum
     randomize_pickups_41 = 41,
     randomize_language_42 = 42,
     oil_spin_43 = 43,
+    disable_steer_assist_44 = 44,
 
     num_of_effects,
 };
@@ -182,6 +183,7 @@ class ChaosManager
     void DoRandomizePickups();
     void DoRandomizeLanguage();
     void StartOilSpin();
+    void DisableSteerAssist();
 
     inline bool IsActive(s32 effect_id)
     {

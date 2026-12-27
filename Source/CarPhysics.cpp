@@ -19,6 +19,7 @@
 #include "error.hpp"
 #include "map_0x370.hpp"
 #include "rng.hpp"
+#include "ChaosMod.hpp"
 #include "block_face.hpp"
 #include "car_surface_type_more.hpp"
 
@@ -3403,6 +3404,15 @@ Fix16 CarPhysics::MinGasPedalPressure_5626C0()
 MATCH_FUNC(0x5626f0)
 void CarPhysics::ApplyArrowSteerAssist_5626F0()
 {
+    if (gChaosManager->IsActive(ChaosEffectsEnum::disable_steer_assist_44))
+    {
+        Ped* pDriver = field_5C_pCar->GetDriver_4118B0();
+        if (pDriver && pDriver->is_player_41B0A0())
+        {
+            return;
+        }
+    }
+
     Fix16 theta_fp = Ang16::Ang16_to_Fix16(field_58_theta);
     gArrowSteerAngVel_6FE0B0 = kFP16Zero_6FE20C;
     CarAI* pAi = this->field_5C_pCar->field_5C_AI;

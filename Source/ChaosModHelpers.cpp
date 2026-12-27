@@ -285,6 +285,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"RndLang";
         case ChaosEffectsEnum::oil_spin_43:
             return L"Oil Spin";
+        case ChaosEffectsEnum::disable_steer_assist_44:
+            return L"NoSteerA";
 
         default:
             return L"???";

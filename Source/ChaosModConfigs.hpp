@@ -59,4 +59,5 @@ Fix16 gHellLightAmbient = Fix16(0.25f);
 u16 gRandomizePickupsSeconds = 70;
 u16 gOilSpinSeconds = 50;
 u16 gOilSpinTicksBetween = 130; // ticks
+u16 gDisableSteerAssistSeconds = 80;
 
