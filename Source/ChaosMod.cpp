@@ -33,6 +33,8 @@ ChaosSettings gChaosSettings;
 
 EXTERN_GLOBAL(Ang16, kAngZero_706610);
 EXTERN_GLOBAL(s32, MaxLineWidth_62689C);
+EXTERN_GLOBAL(Fix16, gRunOrJumpSpeed_6FD7D0);
+
 extern Fix16 gCamMargin;
 extern bool gNoonLightMode;
 
@@ -706,6 +708,16 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             */
             break;
         }
+
+        case ChaosEffectsEnum::fast_claude_51:
+        {
+            Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->GetActivePed_4A5150();
+            if (pPlayerPed->field_168_game_object)
+            {
+                pPlayerPed->field_168_game_object->field_38_velocity = Fix16(0xC50, 0);
+            }
+            break;
+        }
     }
 }
 
@@ -850,6 +862,16 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
         case ChaosEffectsEnum::hell_lighting_40:
         {
             gpMapRenderer_6F66E4->field_0_ambient.mValue = mEffects[effect_idx].mBackupValue;
+            break;
+        }
+
+        case ChaosEffectsEnum::fast_claude_51:
+        {
+            Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->GetActivePed_4A5150();
+            if (pPlayerPed->field_168_game_object)
+            {
+                pPlayerPed->field_168_game_object->field_38_velocity.mValue = mEffects[effect_idx].mBackupValue;
+            }
             break;
         }
     }
@@ -1652,6 +1674,15 @@ void ChaosManager::ReverseWantedLevel()
     DrawEffectBriefText(L"Reverse wanted level");
 }
 
+void ChaosManager::DoFastClaude()
+{
+    mEffects[ChaosEffectsEnum::fast_claude_51].BackupValue(gRunOrJumpSpeed_6FD7D0.mValue);
+
+    mEffects[ChaosEffectsEnum::fast_claude_51].SetTemporaryEffect(GetScaledTiming(gFastClaudeSeconds));
+
+    DrawEffectBriefText(L"Fast Claude");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1845,6 +1876,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::reverse_wanted_level_50:
             ReverseWantedLevel();
+            break;
+        case ChaosEffectsEnum::fast_claude_51:
+            DoFastClaude();
             break;
     }
     

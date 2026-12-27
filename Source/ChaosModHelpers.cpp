@@ -299,6 +299,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"Rev Resp";
         case ChaosEffectsEnum::reverse_wanted_level_50:
             return L"Rev Want";
+        case ChaosEffectsEnum::fast_claude_51:
+            return L"FastPlyr";
 
         default:
             return L"???";

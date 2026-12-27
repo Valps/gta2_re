@@ -62,6 +62,7 @@ enum
     randomize_gang_respects_48 = 48,
     reverse_gang_respects_49 = 49,
     reverse_wanted_level_50 = 50,
+    fast_claude_51 = 51,
 
     num_of_effects,
 };
@@ -199,6 +200,7 @@ class ChaosManager
     void RandomizeGangRespects();
     void ReverseGangRespects();
     void ReverseWantedLevel();
+    void DoFastClaude();
 
     inline bool IsActive(s32 effect_id)
     {
