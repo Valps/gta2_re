@@ -58,6 +58,7 @@ enum
     disable_steer_assist_44 = 44,
     everyone_naked_45 = 45,
     open_all_doors_46 = 46,
+    overpowered_electro_47 = 47,
 
     num_of_effects,
 };
@@ -191,6 +192,7 @@ class ChaosManager
     void DisableSteerAssist();
     void DoEveryoneNaked();
     void OpenAllDoors();
+    void MakeElectrogunOP();
 
     inline bool IsActive(s32 effect_id)
     {

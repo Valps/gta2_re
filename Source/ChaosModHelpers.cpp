@@ -291,6 +291,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"AllNaked";
         case ChaosEffectsEnum::open_all_doors_46:
             return L"DoorOpen";
+        case ChaosEffectsEnum::overpowered_electro_47:
+            return L"OP Elect";
 
         default:
             return L"???";

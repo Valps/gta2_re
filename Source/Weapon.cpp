@@ -1167,7 +1167,15 @@ void Weapon::ChainShockTargets_5DFB60(u8 chain_depth, Sprite* pSprite, Ang16 tar
     Fix16 right;
     Fix16 top;
     Fix16 bottom;
-    if (!chain_depth)
+
+    if (gChaosManager->IsActive(ChaosEffectsEnum::overpowered_electro_47))
+    {
+        left = pSprite->field_14_xy.x - Fix16(3);
+        right = pSprite->field_14_xy.x + Fix16(3);
+        top = pSprite->field_14_xy.y - Fix16(3);
+        bottom = pSprite->field_14_xy.y + Fix16(3);
+    }
+    else if (!chain_depth)
     {
         left = pSprite->field_14_xy.x - kFP16Two_706EC0;
         right = pSprite->field_14_xy.x + kFP16Two_706EC0;
@@ -1224,7 +1232,7 @@ void Weapon::ChainShockTargets_5DFB60(u8 chain_depth, Sprite* pSprite, Ang16 tar
                                            pHit->get_x_y(),
                                            pHit->field_1C_zpos > pSprite->field_1C_zpos ? pHit->field_1C_zpos : pSprite->field_1C_zpos);
                                 gWeapon_8_707018->field_0_hit_sprites.PushSprite_5A6D40(pHit);
-                                if (chain_depth < 1)
+                                if (chain_depth < 1 || gChaosManager->IsActive(ChaosEffectsEnum::overpowered_electro_47))
                                 {
                                     ChainShockTargets_5DFB60(chain_depth + 1, pHit, angle);
                                 }

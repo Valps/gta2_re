@@ -12,6 +12,7 @@
 #include "Car.hpp"
 #include "CarPhysics.hpp"
 #include "MapRenderer.hpp"
+#include "WeaponManager.hpp"
 #include "sound_obj.hpp"
 #include "Draw.hpp"
 #include "file.hpp"
@@ -1588,6 +1589,26 @@ void ChaosManager::OpenAllDoors()
     DrawEffectBriefText(L"All car doors open");
 }
 
+void ChaosManager::MakeElectrogunOP()
+{
+    mEffects[ChaosEffectsEnum::overpowered_electro_47].SetTemporaryEffect(GetScaledTiming(gOverpoweredElectroSeconds));
+
+    // Give electrogun to the player if not hardcore mode
+    if (!bHardcoreMode)
+    {
+        for (Player* pPlayer = gGame_0x40_67E008->IterateFirstPlayer_4B9CD0(); pPlayer; pPlayer = gGame_0x40_67E008->IterateNextPlayer_4B9D10())
+        {
+            u8 ammo = gWeapon_8_707018->get_max_ammo_capacity_5E3E70(weapon_type::shocker);
+            pPlayer->field_718_weapons[weapon_type::shocker] = gWeapon_8_707018->allocate_5E3C10(weapon_type::shocker, pPlayer->field_2C4_player_ped, ammo);
+        }
+        DrawEffectBriefText(L"Zeus Electrogun");
+    }
+    else
+    {
+        DrawEffectBriefText(L"Overpowered Electrogun");
+    }
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1769,6 +1790,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::open_all_doors_46:
             OpenAllDoors();
+            break;
+        case ChaosEffectsEnum::overpowered_electro_47:
+            MakeElectrogunOP();
             break;
     }
     

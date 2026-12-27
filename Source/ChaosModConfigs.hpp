@@ -62,4 +62,5 @@ u16 gOilSpinTicksBetween = 130; // ticks
 u16 gDisableSteerAssistSeconds = 80;
 u16 gEveryoneNakedSeconds = 70;
 u16 gOpenAllDoors = 75;
+u16 gOverpoweredElectroSeconds = 60;
 
