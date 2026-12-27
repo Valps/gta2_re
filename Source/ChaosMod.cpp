@@ -121,6 +121,14 @@ void ChaosManager::CheckAvailableLanguages()
     }
 }
 
+// Reset the chaos timer
+void ChaosManager::ResetChaosTimer()
+{
+    gHud_2B00_706620->field_620_pagers.ClearChaosPager();
+    gHud_2B00_706620->field_620_pagers.CreateChaosTimer(mWaitTime);
+    mCurrTime = mWaitTime * 30;
+}
+
 // Text showing the name of the effect on the screen
 void ChaosManager::DrawEffectBriefText(const wchar_t* pText)
 {
@@ -1671,8 +1679,5 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
 
     bWasPlayerOnCarOnActivation = gGame_0x40_67E008->field_38_local_player->GetPlayerCar_5698E0() != NULL;
 
-    // Reset pager timer
-    gHud_2B00_706620->field_620_pagers.ClearChaosPager();
-    gHud_2B00_706620->field_620_pagers.CreateChaosTimer(mWaitTime);
-    mCurrTime = mWaitTime * 30;
+    ResetChaosTimer();
 }

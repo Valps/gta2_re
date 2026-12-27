@@ -137,6 +137,8 @@ class ChaosManager
     void RegisterEffectInHistory(u16 effect_idx);
     bool HasRecentlyActivated(s32 effect_id);
 
+    void ResetChaosTimer();
+
     void DrawEffectBriefText(const wchar_t* pText);
     void DrawEffectTimers();
 
