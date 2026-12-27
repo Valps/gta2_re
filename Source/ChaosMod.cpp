@@ -757,6 +757,21 @@ void ChaosManager::ManageDisabledEffects()
         mEffects[ChaosEffectsEnum::multiplayer_lag_7].bForceDisable = true;
         mEffects[ChaosEffectsEnum::remove_all_weapons_34].bForceDisable = true;
     #endif
+
+    // Very specific conditions
+    u8 num_available_langs = 0;
+    for (u8 i = 0; i < sizeof(gLanguageCodes); i++)
+    {
+        if (bIsLangAvailable[i])
+        {
+            num_available_langs++;
+        }
+    }
+
+    if (num_available_langs < 2)  // No enough languages
+    {
+        mEffects[ChaosEffectsEnum::randomize_language_42].bForceDisable = true;
+    }
 }
 
 // Set-up all essential attributes. Called when game is booting a map
