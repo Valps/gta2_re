@@ -69,6 +69,7 @@ enum
     player_bounty_55 = 55,
     no_reload_56 = 56,
     random_vocals_57 = 57,
+    random_car_engines_58 = 58,
 
     num_of_effects,
 };
@@ -213,6 +214,7 @@ class ChaosManager
     void DoPlayerBounty();
     void NoReloadTime();
     void DoRandomVocals();
+    void DoRandomCarEngines();
 
     inline bool IsActive(s32 effect_id)
     {

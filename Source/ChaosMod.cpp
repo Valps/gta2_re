@@ -38,6 +38,9 @@ EXTERN_GLOBAL(Fix16, gRunOrJumpSpeed_6FD7D0);
 extern Fix16 gCamMargin;
 extern bool gNoonLightMode;
 
+u8 gCarEngineSoundSamp = 3;
+bool gCarEnginePlayerInCar = false;
+
 Fix16_Vec gAirRaidCentralCoords;
 
 bool bWasPlayerOnCarOnActivation = false;
@@ -768,6 +771,23 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             {
                 u8 vocal_idx = 1 + gRng_6F6784.get_uint8_4F7B70(62);
                 gRoot_sound_66B038.PlayVoice_40F090(vocal_idx);
+            }
+            break;
+        }
+
+        case ChaosEffectsEnum::random_car_engines_58:
+        {
+            Player* pPlayer = gGame_0x40_67E008->field_38_local_player;
+
+            // If the player get in a car, randomize car engine sound
+            if (!gCarEnginePlayerInCar && pPlayer->GetPlayerCar_5698E0())
+            {
+                gCarEngineSoundSamp = 3 + gRng_6F6784.get_uint8_4F7B70(6);
+                gCarEnginePlayerInCar = true;
+            }
+            else if (gCarEnginePlayerInCar && !pPlayer->GetPlayerCar_5698E0())
+            {
+                gCarEnginePlayerInCar = false;
             }
             break;
         }
@@ -1819,6 +1839,17 @@ void ChaosManager::DoRandomVocals()
     DrawEffectBriefText(L"Random vocals");
 }
 
+void ChaosManager::DoRandomCarEngines()
+{
+    mEffects[ChaosEffectsEnum::random_car_engines_58].SetTemporaryEffect(GetScaledTiming(gRandomCarEnginesSeconds));
+
+    gCarEnginePlayerInCar = bWasPlayerOnCarOnActivation;
+
+    gCarEngineSoundSamp = 3 + gRng_6F6784.get_uint8_4F7B70(6);
+
+    DrawEffectBriefText(L"Random car engines sounds");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2033,6 +2064,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::random_vocals_57:
             DoRandomVocals();
+            break;
+        case ChaosEffectsEnum::random_car_engines_58:
+            DoRandomCarEngines();
             break;
     }
     

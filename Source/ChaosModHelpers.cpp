@@ -313,6 +313,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"NoReload";
         case ChaosEffectsEnum::random_vocals_57:
             return L"RndVocal";
+        case ChaosEffectsEnum::random_car_engines_58:
+            return L"RndEngin";
 
         default:
             return L"???";

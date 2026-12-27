@@ -71,4 +71,5 @@ u16 gBountyPlayerSeconds = 30;
 u16 gNoReloadTimeSeconds = 40;
 u16 gRandomVocalsSeconds = 90;
 u16 gRandomVocalsTicksBetween = 7 * 30; // ticks
+u16 gRandomCarEnginesSeconds = 90;
 

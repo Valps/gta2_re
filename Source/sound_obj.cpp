@@ -94,6 +94,8 @@ DEFINE_GLOBAL_INIT(Fix16, kFpFive_66F1D0, kFpFive_66F404, 0x66F1D0);
 DEFINE_GLOBAL_INIT(Fix16, kFpFive_66F220, kFpFive_66F1D0, 0x66F220);
 DEFINE_GLOBAL_INIT(Fix16, kFpHalf_66F258, Fix16(0x2000, 0), 0x66F258);
 
+extern u8 gCarEngineSoundSamp;
+
 const char_type kHornPatterns_5FE434[8][44] = {
     {0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0},
     {0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0},
@@ -2220,7 +2222,15 @@ bool sound_obj::Type_1_6_InitCarEngineOrDamageSound_416260(sound_0x68* pSound)
             }
             else
             {
-                pSound->field_14_samp_idx = samp_idx_for_model_417AC0(pCar->field_84_car_info_idx);
+                if (gChaosManager->IsActive(ChaosEffectsEnum::random_car_engines_58)
+                    && pCar->field_54_driver && pCar->field_54_driver->PedTypeIs_45EDE0(ped_type::player_2))
+                {
+                    pSound->field_14_samp_idx = gCarEngineSoundSamp;
+                }
+                else
+                {
+                    pSound->field_14_samp_idx = samp_idx_for_model_417AC0(pCar->field_84_car_info_idx);
+                }
             }
             pSound->field_3C_speed_multiplier = 600;
         }
