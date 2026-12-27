@@ -466,12 +466,18 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
 
         case ChaosEffectsEnum::angry_drivers_21:
         {
-            for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
+            for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
             {
-                if (!pPedIter->isDead_403B60() 
-                    && IsSpriteInPlayerCamOrClose(pPedIter->GetSprite_46DF50()))
+                if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
+                    && pCarIter->field_88_despawn_status != car_despawn_status::despawning_5
+                    && pCarIter->field_5C_AI
+                    && !pCarIter->IsTrainModel_403BA0())
                 {
-                    pPedIter->field_21C_bf.bDriveAggressively = true;
+                    if (pCarIter->field_54_driver)
+                    {
+                        pCarIter->field_54_driver->field_21C_bf.bDriveAggressively = true;
+                    }
+                    pCarIter->field_5C_AI->field_24_bf.bDriveAggressively = true;
                 }
             }
             break;
@@ -701,6 +707,25 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
         case ChaosEffectsEnum::all_powerups_20:
             gGame_0x40_67E008->field_38_local_player->ClearPowerUpsExceptJailCard_564CF0();
             break;
+
+        case ChaosEffectsEnum::angry_drivers_21:
+        {
+            for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
+            {
+                if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
+                    && pCarIter->field_88_despawn_status != car_despawn_status::despawning_5
+                    && pCarIter->field_5C_AI
+                    && !pCarIter->IsTrainModel_403BA0())
+                {
+                    if (pCarIter->field_54_driver)
+                    {
+                        pCarIter->field_54_driver->field_21C_bf.bDriveAggressively = false;
+                    }
+                    pCarIter->field_5C_AI->field_24_bf.bDriveAggressively = false;
+                }
+            }
+            break;
+        }
 
         case ChaosEffectsEnum::superstar_25:
         {
