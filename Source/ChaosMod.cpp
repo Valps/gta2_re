@@ -304,9 +304,52 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
 
         case ChaosEffectsEnum::beyblade_10:
         {
+            if (bSafeMode) // Only affecting player car seems to be safe
+            {
+                Player* pPlayer = gGame_0x40_67E008->field_38_local_player;
+                Car* pPlayerCar = pPlayer->GetPlayerCar_5698E0();
+                if (pPlayerCar && !pPlayerCar->IsTrainModel_403BA0())
+                {
+                    // Player is on a car
+                    if (!pPlayerCar->field_58_physics)
+                    {
+                        pPlayerCar->SetupCarPhysicsAndSpriteBinding_43BCA0();
+                    }
+                    if (pPlayerCar->field_58_physics)
+                    {
+                        pPlayerCar->field_58_physics->field_74_ang_vel_rad.mValue = 36500;
+                    }
+                }
+                else
+                {
+                    // Try getting his last car instead (if it's on the player screen)
+                    Car* pLastCar = pPlayer->field_54_car_history[2];
+                    if (pLastCar 
+                        && pLastCar->field_88_despawn_status != car_despawn_status::despawned_6
+                        && pLastCar->field_88_despawn_status != car_despawn_status::despawning_5
+                        && !pLastCar->IsTrainModel_403BA0()
+                        && !pLastCar->IsMaxDamage_40F890()
+                        && IsSpriteInPlayerCamOrClose(pLastCar->GetSprite_440840()))
+                    {
+                        if (!pLastCar->field_58_physics)
+                        {
+                            pLastCar->SetupCarPhysicsAndSpriteBinding_43BCA0();
+                        }
+                        if (pLastCar->field_58_physics)
+                        {
+                            pLastCar->field_58_physics->field_74_ang_vel_rad.mValue = 36500;
+                        }
+                    }
+                }
+                break;
+            }
+
+            // Affecting all cars isn't safe
             for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
             {
-                if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6)
+                if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
+                    && pCarIter->field_88_despawn_status != car_despawn_status::despawning_5
+                    && !pCarIter->IsTrainModel_403BA0())
                 {
                     Sprite* pSprt = pCarIter->GetSprite_440840();
                     if (gGame_0x40_67E008->IsSpriteInAnyPlayerView_4B9890(pSprt, 1)
@@ -434,7 +477,8 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
                 {
                     if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
                         && pCarIter->field_88_despawn_status != car_despawn_status::despawning_5
-                        && pCarIter->field_5C_AI)
+                        && pCarIter->field_5C_AI
+                        && !pCarIter->IsTrainModel_403BA0())
                     {
                         pCarIter->field_5C_AI->field_24_bf.bChangingLane = true;
                     }
@@ -584,6 +628,7 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
                     if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
                         && pCarIter->field_88_despawn_status != car_despawn_status::despawning_5 
                         && !pCarIter->IsMaxDamage_40F890()
+                        && !pCarIter->IsTrainModel_403BA0()
                         && pCarIter->field_58_physics
                         && IsSpriteInPlayerCamOrClose(pCarIter->field_50_car_sprite))
                     {
@@ -769,7 +814,7 @@ void ChaosManager::ManageDisabledEffects()
     // Not safe effects, let the player decide
     if (bSafeMode)
     {
-        mEffects[ChaosEffectsEnum::beyblade_10].bForceDisable = true; 
+        ;
     }
 
     // Completely unstable, crash very often
