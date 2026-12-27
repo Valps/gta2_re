@@ -230,7 +230,7 @@ const wchar_t* GetEffectName(u16 effect_idx)
         case ChaosEffectsEnum::high_high_15:
             return L"High";
         case ChaosEffectsEnum::kill_on_punch_16:
-            return L"Punch";
+            return L"PunchKill";
         case ChaosEffectsEnum::to_the_future_17:
             return L"Future";
         case ChaosEffectsEnum::trigger_car_bomb_18:
@@ -303,6 +303,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"FastPlyr";
         case ChaosEffectsEnum::exit_car_52:
             return L"Exit Car";
+        case ChaosEffectsEnum::slow_claude_53:
+            return L"SlowPlyr";
 
         default:
             return L"???";

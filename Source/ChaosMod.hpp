@@ -64,6 +64,7 @@ enum
     reverse_wanted_level_50 = 50,
     fast_claude_51 = 51,
     exit_car_52 = 52,
+    slow_claude_53 = 53,
 
     num_of_effects,
 };
@@ -203,6 +204,7 @@ class ChaosManager
     void ReverseWantedLevel();
     void DoFastClaude();
     void DoExitCar();
+    void DoSlowClaude();
 
     inline bool IsActive(s32 effect_id)
     {

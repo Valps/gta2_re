@@ -63,5 +63,8 @@ u16 gDisableSteerAssistSeconds = 80;
 u16 gEveryoneNakedSeconds = 70;
 u16 gOpenAllDoors = 75;
 u16 gOverpoweredElectroSeconds = 60;
-u16 gFastClaudeSeconds = 65;
+u16 gFastClaudeSeconds = 50;
+Fix16 gFastClaudeSpeed = Fix16(0xC50, 0);
+u16 gSlowClaudeSeconds = 20;
+Fix16 gSlowClaudeSpeed = Fix16(0x100, 0);
 

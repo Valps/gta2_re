@@ -714,7 +714,17 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->GetActivePed_4A5150();
             if (pPlayerPed->field_168_game_object)
             {
-                pPlayerPed->field_168_game_object->field_38_velocity = Fix16(0xC50, 0);
+                pPlayerPed->field_168_game_object->field_38_velocity = gFastClaudeSpeed;
+            }
+            break;
+        }
+
+        case ChaosEffectsEnum::slow_claude_53:
+        {
+            Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->GetActivePed_4A5150();
+            if (pPlayerPed->field_168_game_object)
+            {
+                pPlayerPed->field_168_game_object->field_38_velocity = gSlowClaudeSpeed;
             }
             break;
         }
@@ -866,6 +876,7 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
         }
 
         case ChaosEffectsEnum::fast_claude_51:
+        case ChaosEffectsEnum::slow_claude_53:
         {
             Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->GetActivePed_4A5150();
             if (pPlayerPed->field_168_game_object)
@@ -1676,6 +1687,8 @@ void ChaosManager::ReverseWantedLevel()
 
 void ChaosManager::DoFastClaude()
 {
+    DeactivateSafe(ChaosEffectsEnum::slow_claude_53);
+
     mEffects[ChaosEffectsEnum::fast_claude_51].BackupValue(gRunOrJumpSpeed_6FD7D0.mValue);
 
     mEffects[ChaosEffectsEnum::fast_claude_51].SetTemporaryEffect(GetScaledTiming(gFastClaudeSeconds));
@@ -1698,6 +1711,17 @@ void ChaosManager::DoExitCar()
     }
 
     DrawEffectBriefText(L"Exit car");
+}
+
+void ChaosManager::DoSlowClaude()
+{
+    DeactivateSafe(ChaosEffectsEnum::fast_claude_51);
+
+    mEffects[ChaosEffectsEnum::slow_claude_53].BackupValue(gRunOrJumpSpeed_6FD7D0.mValue);
+
+    mEffects[ChaosEffectsEnum::slow_claude_53].SetTemporaryEffect(GetScaledTiming(gSlowClaudeSeconds));
+
+    DrawEffectBriefText(L"Slow Claude*");
 }
 
 // Core function that handles all effects. It's called every game tick
@@ -1899,6 +1923,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::exit_car_52:
             DoExitCar();
+            break;
+        case ChaosEffectsEnum::slow_claude_53:
+            DoSlowClaude();
             break;
     }
     
