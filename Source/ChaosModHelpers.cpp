@@ -297,6 +297,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"Rnd Resp";
         case ChaosEffectsEnum::reverse_gang_respects_49:
             return L"Rev Resp";
+        case ChaosEffectsEnum::reverse_wanted_level_50:
+            return L"Rev Want";
 
         default:
             return L"???";

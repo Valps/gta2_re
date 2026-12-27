@@ -1640,6 +1640,18 @@ void ChaosManager::ReverseGangRespects()
     DrawEffectBriefText(L"Reverse gang respects");
 }
 
+void ChaosManager::ReverseWantedLevel()
+{
+    for (Player* pPlayer = gGame_0x40_67E008->IterateFirstPlayer_4B9CD0(); pPlayer; pPlayer = gGame_0x40_67E008->IterateNextPlayer_4B9D10())
+    {
+        Ped* pPlayerPed = pPlayer->field_2C4_player_ped;
+        s8 new_wanted_level = gPolice_7B8_6FEE40->field_660_max_wanted_stars - pPlayerPed->get_wanted_star_count_46EF00();
+        pPlayerPed->set_wanted_star_count_46F070(new_wanted_level);
+    }
+
+    DrawEffectBriefText(L"Reverse wanted level");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1830,6 +1842,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::reverse_gang_respects_49:
             ReverseGangRespects();
+            break;
+        case ChaosEffectsEnum::reverse_wanted_level_50:
+            ReverseWantedLevel();
             break;
     }
     

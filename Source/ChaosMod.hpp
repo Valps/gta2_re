@@ -61,6 +61,7 @@ enum
     overpowered_electro_47 = 47,
     randomize_gang_respects_48 = 48,
     reverse_gang_respects_49 = 49,
+    reverse_wanted_level_50 = 50,
 
     num_of_effects,
 };
@@ -197,6 +198,7 @@ class ChaosManager
     void MakeElectrogunOP();
     void RandomizeGangRespects();
     void ReverseGangRespects();
+    void ReverseWantedLevel();
 
     inline bool IsActive(s32 effect_id)
     {
