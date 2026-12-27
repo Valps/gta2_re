@@ -53,6 +53,7 @@ enum
     shoot_backwards_39 = 39,
     hell_lighting_40 = 40,
     randomize_pickups_41 = 41,
+    randomize_language_42 = 42,
 
     num_of_effects,
 };
@@ -118,6 +119,7 @@ class ChaosManager
     ~ChaosManager();
     void SetupChaosManager();
     void LoadConfigFile(const char* pFilePath);
+    void CheckAvailableLanguages();
     void Service();
 
     void MaintainEffect(u16 effect_idx);
@@ -177,6 +179,7 @@ class ChaosManager
     void DoShootBackwards();
     void DoHellLighting();
     void DoRandomizePickups();
+    void DoRandomizeLanguage();
 
     inline bool IsActive(s32 effect_id)
     {

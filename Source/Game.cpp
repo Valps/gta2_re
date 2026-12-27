@@ -208,6 +208,7 @@ void Game::LoadGameFiles_4B8C40()
 
     strcpy(chaos_ini_path, "ChaosMod.ini");
     gChaosManager->LoadConfigFile(chaos_ini_path);
+    gChaosManager->CheckAvailableLanguages();
 }
 
 MATCH_FUNC(0x4B8E00)

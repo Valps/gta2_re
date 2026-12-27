@@ -281,6 +281,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"Hell";
         case ChaosEffectsEnum::randomize_pickups_41:
             return L"RndPicks";
+        case ChaosEffectsEnum::randomize_language_42:
+            return L"RndLang";
 
         default:
             return L"???";

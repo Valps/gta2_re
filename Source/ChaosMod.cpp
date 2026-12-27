@@ -17,6 +17,7 @@
 #include "file.hpp"
 #include "crt_stubs.hpp"
 #include "gtx_0x106C.hpp"
+#include "TextTable.hpp"
 #include "explosion_type.hpp"
 #include "char_anim_state_more.hpp"
 #include "voice_line.hpp"
@@ -35,6 +36,10 @@ extern bool gNoonLightMode;
 Fix16_Vec gAirRaidCentralCoords;
 
 bool bWasPlayerOnCarOnActivation = false;
+
+bool bIsLangAvailable[10];
+const char gLanguageCodes[] = {'e', 'f', 'i', 'g', 's', 'r', 'j'};
+
 u8 gSolarEclipsePhase = 0;
 
 ChaosManager::ChaosManager()
@@ -85,6 +90,35 @@ void ChaosManager::LoadConfigFile(const char* pFilePath)
     bHardcoreMode = (hardcore_mode != 0);
     bSafeMode = (safe_mode != 0);
     mDrawEffectTimers = (draw_timers != 0);
+}
+
+// Check which .gxt language files the user has on "/data/" folder
+void ChaosManager::CheckAvailableLanguages()
+{
+    char lang_path[32];
+    const char *lang_codes_str[] = {"e", "f", "i", "g", "s", "r", "j"};
+
+    // Clear array
+    u8 i;
+    for (i = 0; i < GTA2_COUNTOF_S(lang_codes_str); i++)
+    {
+        bIsLangAvailable[i] = false;
+    }
+
+    // Now detect files
+    for (i = 0; i < GTA2_COUNTOF_S(lang_codes_str); i++)
+    {
+        strcpy(lang_path, "data\\");
+        strcat(lang_path, lang_codes_str[i]);
+        strcat(lang_path, ".gxt");
+
+        FILE* hIniFile = crt::fopen(lang_path, "rt");
+        if (hIniFile)
+        {
+            bIsLangAvailable[i] = true;
+            crt::fclose(hIniFile);
+        }
+    }
 }
 
 // Text showing the name of the effect on the screen
@@ -1330,6 +1364,31 @@ void ChaosManager::DoRandomizePickups()
     DrawEffectBriefText(L"Randomize pickups*");
 }
 
+void ChaosManager::DoRandomizeLanguage()
+{
+    u8 max_retries = 25;
+    
+    for (u8 retries = 0; retries < max_retries; retries++)
+    {
+        u8 i = gRng_6F6784.get_uint8_4F7B70(sizeof(gLanguageCodes));
+        if (gLanguageCodes[i] != gText_0x14_704DFC->field_10_lang_code  // do not repeat
+            && bIsLangAvailable[i])
+        {
+            gText_0x14_704DFC->field_10_lang_code = gLanguageCodes[i];
+            gText_0x14_704DFC->Load_5B5E90();
+
+            // Update current brief
+            if (gHud_2B00_706620->field_DC_brief.field_6F8_curr_briefs)
+            {
+                gHud_2B00_706620->field_DC_brief.FormatCurrentBrief_5D3470();
+            }
+            break;
+        }
+    }
+
+    DrawEffectBriefText(L"Randomize language");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1342,7 +1401,7 @@ void ChaosManager::Service()
     if (!mCurrTime)
     {
         // Activate a random effect
-        u16 effect_type = 41;//GetRandomEffect();
+        u16 effect_type = 42;//GetRandomEffect();
 
         switch (effect_type)
         {
@@ -1471,6 +1530,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::randomize_pickups_41:
                 DoRandomizePickups();
+                break;
+            case ChaosEffectsEnum::randomize_language_42:
+                DoRandomizeLanguage();
                 break;
         }
         
