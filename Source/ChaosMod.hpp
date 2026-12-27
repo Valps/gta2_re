@@ -56,6 +56,7 @@ enum
     randomize_language_42 = 42,
     oil_spin_43 = 43,
     disable_steer_assist_44 = 44,
+    everyone_naked_45 = 45,
 
     num_of_effects,
 };
@@ -187,6 +188,7 @@ class ChaosManager
     void DoRandomizeLanguage();
     void StartOilSpin();
     void DisableSteerAssist();
+    void DoEveryoneNaked();
 
     inline bool IsActive(s32 effect_id)
     {

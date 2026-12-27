@@ -20,6 +20,7 @@
 #include "TextTable.hpp"
 #include "explosion_type.hpp"
 #include "char_anim_state_more.hpp"
+#include "ped_graphic_type.hpp"
 #include "voice_line.hpp"
 #include "ChaosModConfigs.hpp"
 
@@ -648,6 +649,23 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
                     {
                         pCarIter->field_58_physics->SpinOutOnOil_559BA0();
                     }
+                }
+            }
+            break;
+        }
+
+        case ChaosEffectsEnum::everyone_naked_45:
+        {
+            for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
+            {
+                if (pPedIter->field_168_game_object 
+                    && pPedIter->field_168_game_object->field_6C_animation_state != Char_Anim_state::Charred_Corpse_21  // not naked skeletons :p
+                    && pPedIter->field_244_remap != ped_remap_enum::ped_remap_naked_dummy
+                    && IsSpriteInPlayerCamOrClose(pPedIter->GetSprite_46DF50()))
+                {
+                    pPedIter->field_26C_graphic_type = ped_graphic_type::civilian_0;
+                    pPedIter->field_244_remap = ped_remap_enum::ped_remap_naked_dummy;
+                    pPedIter->SetRemap_433C10(ped_remap_enum::ped_remap_naked_dummy);
                 }
             }
             break;
@@ -1522,6 +1540,13 @@ void ChaosManager::DisableSteerAssist()
     DrawEffectBriefText(L"No steer assistance");
 }
 
+void ChaosManager::DoEveryoneNaked()
+{
+    mEffects[ChaosEffectsEnum::everyone_naked_45].SetTemporaryEffect(GetScaledTiming(gEveryoneNakedSeconds));
+
+    DrawEffectBriefText(L"Everyone naked");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1697,6 +1722,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::disable_steer_assist_44:
             DisableSteerAssist();
+            break;
+        case ChaosEffectsEnum::everyone_naked_45:
+            DoEveryoneNaked();
             break;
     }
     
