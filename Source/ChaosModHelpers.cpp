@@ -311,6 +311,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"PlyrBount";
         case ChaosEffectsEnum::no_reload_56:
             return L"NoReload";
+        case ChaosEffectsEnum::random_vocals_57:
+            return L"RndVocal";
 
         default:
             return L"???";

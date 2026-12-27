@@ -761,6 +761,16 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::random_vocals_57:
+        {
+            if (gpRng_67AB34->get_cur_rng_41CFE0() % gRandomVocalsTicksBetween == 0)
+            {
+                u8 vocal_idx = 1 + gRng_6F6784.get_uint8_4F7B70(62);
+                gRoot_sound_66B038.PlayVoice_40F090(vocal_idx);
+            }
+            break;
+        }
     }
 }
 
@@ -1802,6 +1812,13 @@ void ChaosManager::NoReloadTime()
     DrawEffectBriefText(L"No weapon reload time");
 }
 
+void ChaosManager::DoRandomVocals()
+{
+    mEffects[ChaosEffectsEnum::random_vocals_57].SetTemporaryEffect(GetScaledTiming(gRandomVocalsSeconds));
+
+    DrawEffectBriefText(L"Random vocals");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2013,6 +2030,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::no_reload_56:
             NoReloadTime();
+            break;
+        case ChaosEffectsEnum::random_vocals_57:
+            DoRandomVocals();
             break;
     }
     

@@ -68,6 +68,7 @@ enum
     max_wanted_level_54 = 54,
     player_bounty_55 = 55,
     no_reload_56 = 56,
+    random_vocals_57 = 57,
 
     num_of_effects,
 };
@@ -211,6 +212,7 @@ class ChaosManager
     void SetMaxWantedLevel();
     void DoPlayerBounty();
     void NoReloadTime();
+    void DoRandomVocals();
 
     inline bool IsActive(s32 effect_id)
     {
