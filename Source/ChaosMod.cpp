@@ -1625,6 +1625,21 @@ void ChaosManager::RandomizeGangRespects()
     DrawEffectBriefText(L"Randomize gang respects");
 }
 
+void ChaosManager::ReverseGangRespects()
+{
+    for (Player* pPlayer = gGame_0x40_67E008->IterateFirstPlayer_4B9CD0(); pPlayer; pPlayer = gGame_0x40_67E008->IterateNextPlayer_4B9D10())
+    {
+        u8 player_idx = pPlayer->get_idx_4219D0();
+        for (Gang* pGangIter = gGangPool_CA8_67E274->FirstGang_4BECA0(); pGangIter; pGangIter = gGangPool_CA8_67E274->NextGang_4BECE0())
+        {
+            s8 new_gang_respect = - pGangIter->GetRespectForPlayer_4BEEF0(player_idx);
+            pGangIter->SetRespect_4BEE30(player_idx, new_gang_respect);
+        }
+    }
+
+    DrawEffectBriefText(L"Reverse gang respects");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1812,6 +1827,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::randomize_gang_respects_48:
             RandomizeGangRespects();
+            break;
+        case ChaosEffectsEnum::reverse_gang_respects_49:
+            ReverseGangRespects();
             break;
     }
     

@@ -295,6 +295,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"OP Elect";
         case ChaosEffectsEnum::randomize_gang_respects_48:
             return L"Rnd Resp";
+        case ChaosEffectsEnum::reverse_gang_respects_49:
+            return L"Rev Resp";
 
         default:
             return L"???";

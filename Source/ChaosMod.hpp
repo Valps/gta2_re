@@ -60,6 +60,7 @@ enum
     open_all_doors_46 = 46,
     overpowered_electro_47 = 47,
     randomize_gang_respects_48 = 48,
+    reverse_gang_respects_49 = 49,
 
     num_of_effects,
 };
@@ -195,6 +196,7 @@ class ChaosManager
     void OpenAllDoors();
     void MakeElectrogunOP();
     void RandomizeGangRespects();
+    void ReverseGangRespects();
 
     inline bool IsActive(s32 effect_id)
     {
