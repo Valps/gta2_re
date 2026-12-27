@@ -283,6 +283,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"RndPicks";
         case ChaosEffectsEnum::randomize_language_42:
             return L"RndLang";
+        case ChaosEffectsEnum::oil_spin_43:
+            return L"Oil Spin";
 
         default:
             return L"???";

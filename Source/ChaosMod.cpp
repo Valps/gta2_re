@@ -570,6 +570,25 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::oil_spin_43:
+        {
+            if (gpRng_67AB34->get_cur_rng_41CFE0() % gOilSpinTicksBetween == 0)
+            {
+                for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
+                {
+                    if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
+                        && pCarIter->field_88_despawn_status != car_despawn_status::despawning_5 
+                        && !pCarIter->IsMaxDamage_40F890()
+                        && pCarIter->field_58_physics
+                        && IsSpriteInPlayerCamOrClose(pCarIter->field_50_car_sprite))
+                    {
+                        pCarIter->field_58_physics->SpinOutOnOil_559BA0();
+                    }
+                }
+            }
+            break;
+        }
     }
 }
 
@@ -1404,6 +1423,13 @@ void ChaosManager::DoRandomizeLanguage()
     DrawEffectBriefText(L"Randomize language");
 }
 
+void ChaosManager::StartOilSpin()
+{
+    mEffects[ChaosEffectsEnum::oil_spin_43].SetTemporaryEffect(GetScaledTiming(gOilSpinSeconds));
+
+    DrawEffectBriefText(L"Oily streets");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1416,7 +1442,7 @@ void ChaosManager::Service()
     if (!mCurrTime)
     {
         // Activate a random effect
-        u16 effect_type = 42;//GetRandomEffect();
+        u16 effect_type = 43;//GetRandomEffect();
 
         switch (effect_type)
         {
@@ -1548,6 +1574,9 @@ void ChaosManager::Service()
                 break;
             case ChaosEffectsEnum::randomize_language_42:
                 DoRandomizeLanguage();
+                break;
+            case ChaosEffectsEnum::oil_spin_43:
+                StartOilSpin();
                 break;
         }
         

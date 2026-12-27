@@ -54,6 +54,7 @@ enum
     hell_lighting_40 = 40,
     randomize_pickups_41 = 41,
     randomize_language_42 = 42,
+    oil_spin_43 = 43,
 
     num_of_effects,
 };
@@ -180,6 +181,7 @@ class ChaosManager
     void DoHellLighting();
     void DoRandomizePickups();
     void DoRandomizeLanguage();
+    void StartOilSpin();
 
     inline bool IsActive(s32 effect_id)
     {
