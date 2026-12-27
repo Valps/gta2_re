@@ -67,6 +67,7 @@ enum
     slow_claude_53 = 53,
     max_wanted_level_54 = 54,
     player_bounty_55 = 55,
+    no_reload_56 = 56,
 
     num_of_effects,
 };
@@ -209,6 +210,7 @@ class ChaosManager
     void DoSlowClaude();
     void SetMaxWantedLevel();
     void DoPlayerBounty();
+    void NoReloadTime();
 
     inline bool IsActive(s32 effect_id)
     {

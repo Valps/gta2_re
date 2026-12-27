@@ -747,6 +747,20 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::no_reload_56:
+        {
+            Player* pPlayer = gGame_0x40_67E008->field_38_local_player;
+            for (u8 i = 0; i < GTA2_COUNTOF(pPlayer->field_718_weapons); i++)
+            {
+                Weapon* pWeapon = pPlayer->field_718_weapons[i];
+                if (pWeapon && pWeapon->HasAmmo_4A4F80())
+                {
+                    pWeapon->field_2_reload_timer = 0;
+                }
+            }
+            break;
+        }
     }
 }
 
@@ -1781,6 +1795,13 @@ void ChaosManager::DoPlayerBounty()
     DrawEffectBriefText(L"WANTED: Claude");
 }
 
+void ChaosManager::NoReloadTime()
+{
+    mEffects[ChaosEffectsEnum::no_reload_56].SetTemporaryEffect(GetScaledTiming(gNoReloadTimeSeconds));
+
+    DrawEffectBriefText(L"No weapon reload time");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1989,6 +2010,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::player_bounty_55:
             DoPlayerBounty();
+            break;
+        case ChaosEffectsEnum::no_reload_56:
+            NoReloadTime();
             break;
     }
     

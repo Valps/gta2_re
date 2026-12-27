@@ -68,4 +68,5 @@ Fix16 gFastClaudeSpeed = Fix16(0xC50, 0);
 u16 gSlowClaudeSeconds = 20;
 Fix16 gSlowClaudeSpeed = Fix16(0x100, 0);
 u16 gBountyPlayerSeconds = 30;
+u16 gNoReloadTimeSeconds = 40;
 

@@ -309,6 +309,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"MaxWanted";
         case ChaosEffectsEnum::player_bounty_55:
             return L"PlyrBount";
+        case ChaosEffectsEnum::no_reload_56:
+            return L"NoReload";
 
         default:
             return L"???";
