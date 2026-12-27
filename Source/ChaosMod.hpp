@@ -65,6 +65,7 @@ enum
     fast_claude_51 = 51,
     exit_car_52 = 52,
     slow_claude_53 = 53,
+    max_wanted_level_54 = 54,
 
     num_of_effects,
 };
@@ -205,6 +206,7 @@ class ChaosManager
     void DoFastClaude();
     void DoExitCar();
     void DoSlowClaude();
+    void SetMaxWantedLevel();
 
     inline bool IsActive(s32 effect_id)
     {

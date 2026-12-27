@@ -305,6 +305,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"Exit Car";
         case ChaosEffectsEnum::slow_claude_53:
             return L"SlowPlyr";
+        case ChaosEffectsEnum::max_wanted_level_54:
+            return L"MaxWanted";
 
         default:
             return L"???";

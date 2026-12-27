@@ -1724,6 +1724,16 @@ void ChaosManager::DoSlowClaude()
     DrawEffectBriefText(L"Slow Claude*");
 }
 
+void ChaosManager::SetMaxWantedLevel()
+{
+    for (Player* pPlayer = gGame_0x40_67E008->IterateFirstPlayer_4B9CD0(); pPlayer; pPlayer = gGame_0x40_67E008->IterateNextPlayer_4B9D10())
+    {
+        pPlayer->field_2C4_player_ped->set_wanted_star_count_46F070(gPolice_7B8_6FEE40->field_660_max_wanted_stars);
+    }
+
+    DrawEffectBriefText(L"Max Wanted Level");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1926,6 +1936,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::slow_claude_53:
             DoSlowClaude();
+            break;
+        case ChaosEffectsEnum::max_wanted_level_54:
+            SetMaxWantedLevel();
             break;
     }
     
