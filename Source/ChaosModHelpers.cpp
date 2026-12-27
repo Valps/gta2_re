@@ -307,6 +307,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"SlowPlyr";
         case ChaosEffectsEnum::max_wanted_level_54:
             return L"MaxWanted";
+        case ChaosEffectsEnum::player_bounty_55:
+            return L"PlyrBount";
 
         default:
             return L"???";

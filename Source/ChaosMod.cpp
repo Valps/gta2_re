@@ -728,6 +728,25 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::player_bounty_55:
+        {
+            Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->GetActivePed_4A5150();
+            for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
+            {
+                if (pPedIter->PedTypeIs_45EDE0(ped_type::dummy_3) && pPedIter->field_168_game_object
+                    && !pPedIter->isDead_403B60() && !pPedIter->IsLawEnforcement_45B4E0())
+                {
+                    pPedIter->ClearPanicking_403960();
+                    pPedIter->field_28C_threat_reaction = threat_reaction_enum::react_as_normal_2;
+                    pPedIter->SetObjective2_463830(objectives_enum::kill_char_on_foot_20);
+                    pPedIter->SetInternalTargetPed_403AE0(pPlayerPed);
+                    pPedIter->SetObjective(objectives_enum::no_obj_0);
+                    pPedIter->SetStatesForObjective_4633E0(false);
+                }
+            }
+            break;
+        }
     }
 }
 
@@ -882,6 +901,23 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
             if (pPlayerPed->field_168_game_object)
             {
                 pPlayerPed->field_168_game_object->field_38_velocity.mValue = mEffects[effect_idx].mBackupValue;
+            }
+            break;
+        }
+
+        case ChaosEffectsEnum::player_bounty_55:
+        {
+            Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->GetActivePed_4A5150();
+            for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
+            {
+                if (pPedIter->PedTypeIs_45EDE0(ped_type::dummy_3)
+                    && pPedIter->GetInternalObjective_403A90() == objectives_enum::kill_char_on_foot_20)
+                {
+                    pPedIter->field_28C_threat_reaction = threat_reaction_enum::run_away_3;
+                    pPedIter->SetObjective2_463830(objectives_enum::no_obj_0);
+                    pPedIter->SetObjective(objectives_enum::no_obj_0);
+                    pPedIter->SetStatesForObjective_4633E0(false);
+                }
             }
             break;
         }
@@ -1401,6 +1437,8 @@ void ChaosManager::SetLargeExplosions()
 
 void ChaosManager::Superstar()
 {
+    DeactivateSafe(ChaosEffectsEnum::player_bounty_55);
+
     mEffects[ChaosEffectsEnum::superstar_25].SetTemporaryEffect(GetScaledTiming(gSuperstarSeconds));
 
     DrawEffectBriefText(L"Superstar!");
@@ -1734,6 +1772,15 @@ void ChaosManager::SetMaxWantedLevel()
     DrawEffectBriefText(L"Max Wanted Level");
 }
 
+void ChaosManager::DoPlayerBounty()
+{
+    DeactivateSafe(ChaosEffectsEnum::superstar_25);
+
+    mEffects[ChaosEffectsEnum::player_bounty_55].SetTemporaryEffect(GetScaledTiming(gBountyPlayerSeconds));
+
+    DrawEffectBriefText(L"WANTED: Claude");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -1939,6 +1986,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::max_wanted_level_54:
             SetMaxWantedLevel();
+            break;
+        case ChaosEffectsEnum::player_bounty_55:
+            DoPlayerBounty();
             break;
     }
     

@@ -66,6 +66,7 @@ enum
     exit_car_52 = 52,
     slow_claude_53 = 53,
     max_wanted_level_54 = 54,
+    player_bounty_55 = 55,
 
     num_of_effects,
 };
@@ -207,6 +208,7 @@ class ChaosManager
     void DoExitCar();
     void DoSlowClaude();
     void SetMaxWantedLevel();
+    void DoPlayerBounty();
 
     inline bool IsActive(s32 effect_id)
     {
