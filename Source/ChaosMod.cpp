@@ -417,7 +417,11 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
         {
             for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
             {
-                pPedIter->field_21C_bf.bDriveAggressively = true;
+                if (!pPedIter->isDead_403B60() 
+                    && IsSpriteInPlayerCamOrClose(pPedIter->GetSprite_46DF50()))
+                {
+                    pPedIter->field_21C_bf.bDriveAggressively = true;
+                }
             }
             break;
         }
@@ -1452,7 +1456,7 @@ void ChaosManager::Service()
     if (!mCurrTime)
     {
         // Activate a random effect
-        u16 effect_type = 44;//GetRandomEffect();
+        u16 effect_type = GetRandomEffect();
 
         switch (effect_type)
         {
