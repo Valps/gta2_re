@@ -402,6 +402,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"JumpKill";
         case ChaosEffectsEnum::no_sprite_rendering_67:
             return L"NoSprite";
+        case ChaosEffectsEnum::lock_all_cars_player_68:
+            return L"LockCars";
 
         default:
             return L"???";

@@ -79,6 +79,7 @@ enum
     around_around_65 = 65,
     jump_kills_66 = 66,
     no_sprite_rendering_67 = 67,
+    lock_all_cars_player_68 = 68,
 
     num_of_effects,
 };
@@ -235,6 +236,7 @@ class ChaosManager
     void AroundAround();
     void DoJumpKills();
     void NoSpriteRender();
+    void LockAllCarsToPlayer();
 
     inline bool IsActive(s32 effect_id)
     {

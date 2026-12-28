@@ -895,6 +895,12 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::lock_all_cars_player_68:
+        {
+            gGame_0x40_67E008->field_38_local_player->DisableEnterVehicles_56A030();
+            break;
+        }
     }
 }
 
@@ -1073,6 +1079,10 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
         case ChaosEffectsEnum::take_a_break_60:
         {
             gGame_0x40_67E008->field_38_local_player->EnableAllControls_56A000();
+            if (IsActive(ChaosEffectsEnum::lock_all_cars_player_68))
+            {
+                gGame_0x40_67E008->field_38_local_player->DisableEnterVehicles_56A030();
+            }
             break;
         }
 
@@ -1098,6 +1108,15 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
         case ChaosEffectsEnum::mini_cars_63:
         {
             gCheatMiniCars_67D6C8 = false;
+            break;
+        }
+
+        case ChaosEffectsEnum::lock_all_cars_player_68:
+        {
+            if (!IsActive(ChaosEffectsEnum::take_a_break_60))
+            {
+                gGame_0x40_67E008->field_38_local_player->EnableEnterVehicles_56A040();
+            }
             break;
         }
     }
@@ -2105,6 +2124,15 @@ void ChaosManager::NoSpriteRender()
     DrawEffectBriefText(L"No sprite rendering");
 }
 
+void ChaosManager::LockAllCarsToPlayer()
+{
+    mEffects[ChaosEffectsEnum::lock_all_cars_player_68].SetTemporaryEffect(GetScaledTiming(gLockAllCarsSeconds));
+
+    gGame_0x40_67E008->field_38_local_player->DisableEnterVehicles_56A030();
+
+    DrawEffectBriefText(L"Lock all cars to player");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2349,6 +2377,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::no_sprite_rendering_67:
             NoSpriteRender();
+            break;
+        case ChaosEffectsEnum::lock_all_cars_player_68:
+            LockAllCarsToPlayer();
             break;
     }
     
