@@ -811,6 +811,23 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::take_a_break_60:
+        {
+            Car* pPlayerCar = gGame_0x40_67E008->field_38_local_player->GetPlayerCar_5698E0();
+            if (pPlayerCar && !pPlayerCar->IsTrainModel_403BA0())
+            {
+                if (pPlayerCar->GetVelocity_43A4C0() > Fix16(0x333, 0))
+                {
+                    pPlayerCar->DoBrakeAndHandbrake_43A970();
+                }
+                else
+                {
+                    pPlayerCar->DoBrake_43A950();
+                }
+            }
+            break;
+        }
     }
 }
 
@@ -983,6 +1000,12 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
                     pPedIter->SetStatesForObjective_4633E0(false);
                 }
             }
+            break;
+        }
+
+        case ChaosEffectsEnum::take_a_break_60:
+        {
+            gGame_0x40_67E008->field_38_local_player->EnableAllControls_56A000();
             break;
         }
     }
@@ -1889,9 +1912,10 @@ void ChaosManager::RandomizeGangs()
         {
             new_gang_idx = 1 + gRng_6F6784.get_uint8_4F7B70(7);
 
+            // Check if this new gang index was not used before, and it's one of the original gang indices
             for (s8 k = 0; k < GTA2_COUNTOF_S(gGangIndices); k++)
             {
-                if (gGangIndices[k] == -1)  // not used
+                if (gGangIndices[k] == -1)  // gang slot not used
                 {
                     continue;
                 }
@@ -1923,6 +1947,15 @@ void ChaosManager::RandomizeGangs()
     }
 
     DrawEffectBriefText(L"Randomize gangs");
+}
+
+void ChaosManager::TakeABreak()
+{
+    mEffects[ChaosEffectsEnum::take_a_break_60].SetTemporaryEffect(GetScaledTiming(gTakeABreakSeconds));
+
+    gGame_0x40_67E008->field_38_local_player->DisableAllControls_569FF0();
+
+    DrawEffectBriefText(L"Take a break");
 }
 
 // Core function that handles all effects. It's called every game tick
@@ -2145,6 +2178,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::randomize_gangs_59:
             RandomizeGangs();
+            break;
+        case ChaosEffectsEnum::take_a_break_60:
+            TakeABreak();
             break;
     }
     

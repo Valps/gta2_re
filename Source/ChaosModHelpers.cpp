@@ -386,6 +386,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"RndEngin";
         case ChaosEffectsEnum::randomize_gangs_59:
             return L"RndGangs";
+        case ChaosEffectsEnum::take_a_break_60:
+            return L"Break";
 
         default:
             return L"???";

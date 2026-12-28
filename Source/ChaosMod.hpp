@@ -71,6 +71,7 @@ enum
     random_vocals_57 = 57,
     random_car_engines_58 = 58,
     randomize_gangs_59 = 59,
+    take_a_break_60 = 60,
 
     num_of_effects,
 };
@@ -219,6 +220,7 @@ class ChaosManager
     void DoRandomVocals();
     void DoRandomCarEngines();
     void RandomizeGangs();
+    void TakeABreak();
 
     inline bool IsActive(s32 effect_id)
     {
