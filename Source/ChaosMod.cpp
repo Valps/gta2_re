@@ -845,6 +845,19 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::ghost_rider_62:
+        {
+            Car* pPlayerCar = gGame_0x40_67E008->field_38_local_player->GetPlayerCar_5698E0();
+            if (pPlayerCar && !pPlayerCar->field_0_attachments.FindFirstFireExplosion_5A6AD0())
+            {
+                for (u8 i = 0; i < 3; i++)
+                {
+                    pPlayerCar->EmitExplosion_43D690(explosion_type::car_fire_level3_14, Fix16(0), Fix16(0));
+                }
+            }
+            break;
+        }
     }
 }
 
@@ -2001,6 +2014,13 @@ void ChaosManager::DoCarOHKO()
     DrawEffectBriefText(L"Car OHKO");
 }
 
+void ChaosManager::DoGhostRider()
+{
+    mEffects[ChaosEffectsEnum::ghost_rider_62].SetTemporaryEffect(GetScaledTiming(gGhostRiderSeconds));
+
+    DrawEffectBriefText(L"Ghost Rider");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2227,6 +2247,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::car_ohko_61:
             DoCarOHKO();
+            break;
+        case ChaosEffectsEnum::ghost_rider_62:
+            DoGhostRider();
             break;
     }
     

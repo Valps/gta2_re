@@ -390,6 +390,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"Break";
         case ChaosEffectsEnum::car_ohko_61:
             return L"Car OHKO";
+        case ChaosEffectsEnum::ghost_rider_62:
+            return L"GhostRid";
 
         default:
             return L"???";
