@@ -42,6 +42,9 @@ extern bool gNoonLightMode;
 u8 gCarEngineSoundSamp = 3;
 bool gCarEnginePlayerInCar = false;
 
+u8 gCarPhysicsRandomModel = 0;
+bool gCarPhysicsPlayerInCar = false;
+
 s8 gGangIndices[10];
 bool gGangIndicesUsed[10];
 
@@ -923,6 +926,23 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
         case ChaosEffectsEnum::lock_all_cars_player_68:
         {
             gGame_0x40_67E008->field_38_local_player->DisableEnterVehicles_56A030();
+            break;
+        }
+
+        case ChaosEffectsEnum::random_car_model_physics_70:
+        {
+            Player* pPlayer = gGame_0x40_67E008->field_38_local_player;
+
+            // If the player get in a car, randomize car physics
+            if (!gCarPhysicsPlayerInCar && pPlayer->GetPlayerCar_5698E0())
+            {
+                gCarPhysicsRandomModel = ChooseValidRandomCarModel();
+                gCarPhysicsPlayerInCar = true;
+            }
+            else if (gCarPhysicsPlayerInCar && !pPlayer->GetPlayerCar_5698E0())
+            {
+                gCarPhysicsPlayerInCar = false;
+            }
             break;
         }
     }
@@ -2218,6 +2238,17 @@ void ChaosManager::TeleportToChurch()
     DrawEffectBriefText(L"Teleport to Church");
 }
 
+void ChaosManager::RandomizeCarModelPhysics()
+{
+    mEffects[ChaosEffectsEnum::random_car_model_physics_70].SetTemporaryEffect(GetScaledTiming(gRandomizeCarModelPhysicsSeconds));
+
+    gCarPhysicsPlayerInCar = bWasPlayerOnCarOnActivation;
+
+    gCarPhysicsRandomModel = ChooseValidRandomCarModel();
+
+    DrawEffectBriefText(L"Random car physics");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2468,6 +2499,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::teleport_to_church_69:
             TeleportToChurch();
+            break;
+        case ChaosEffectsEnum::random_car_model_physics_70:
+            RandomizeCarModelPhysics();
             break;
     }
     

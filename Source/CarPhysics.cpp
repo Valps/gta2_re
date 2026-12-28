@@ -29,6 +29,8 @@ static inline Fix16 __stdcall DotProductOOL_49E500(Fix16_Point& Vector1, Fix16_P
 static inline Fix16 __stdcall Square_49E0E0(const Fix16& value);
 EXPORT Fix16 __stdcall DotProduct_560680(const Fix16_Point& Vector1, const Fix16_Point& Vector2);
 
+extern u8 gCarPhysicsRandomModel;
+
 DEFINE_GLOBAL(CarPhyisicsPool*, gCarPhysicsPool_6FE3E0, 0x6FE3E0);
 DEFINE_GLOBAL(CarInfo_2C*, gCarInfo_2C_6FE0E4, 0x6FE0E4);
 DEFINE_GLOBAL(ModelPhysics*, gCarInfo_48_6FE258, 0x6FE258);
@@ -3607,7 +3609,15 @@ void CarPhysics::EnforceGearSensitiveMaxSpeed_562D00()
 MATCH_FUNC(0x562eb0)
 void CarPhysics::SetModelPhysicsGlobal_562EB0()
 {
-    gCarInfo_48_6FE258 = gCarInfo_808_678098->GetModelPhysicsFromIdx_4546B0(field_5C_pCar->GetCarModelForPhysics_43A850());
+    if (gChaosManager->IsActive(ChaosEffectsEnum::random_car_model_physics_70)
+        && field_5C_pCar && field_5C_pCar->IsDrivenByPlayer_4118D0())
+    {
+        gCarInfo_48_6FE258 = gCarInfo_808_678098->GetModelPhysicsFromIdx_4546B0(gCarPhysicsRandomModel);
+    }
+    else
+    {
+        gCarInfo_48_6FE258 = gCarInfo_808_678098->GetModelPhysicsFromIdx_4546B0(field_5C_pCar->GetCarModelForPhysics_43A850());
+    }
 }
 
 MATCH_FUNC(0x562ed0)
@@ -3630,7 +3640,16 @@ void CarPhysics::SetCurrentCarInfoAndModelPhysics_562EF0()
 {
     u8 info_idx_remapped = field_5C_pCar->GetCarModelForPhysics_43A850();
     gCarInfo_2C_6FE0E4 = gCarInfo_808_678098->GetInfoAtIdx_454840(info_idx_remapped);
-    gCarInfo_48_6FE258 = gCarInfo_808_678098->GetModelPhysicsFromIdx_4546B0(info_idx_remapped);
+
+    if (gChaosManager->IsActive(ChaosEffectsEnum::random_car_model_physics_70)
+        && field_5C_pCar && field_5C_pCar->IsDrivenByPlayer_4118D0())
+    {
+        gCarInfo_48_6FE258 = gCarInfo_808_678098->GetModelPhysicsFromIdx_4546B0(gCarPhysicsRandomModel);
+    }
+    else
+    {
+        gCarInfo_48_6FE258 = gCarInfo_808_678098->GetModelPhysicsFromIdx_4546B0(info_idx_remapped);
+    }
 }
 
 MATCH_FUNC(0x562f30)

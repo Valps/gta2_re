@@ -81,6 +81,7 @@ enum
     no_sprite_rendering_67 = 67,
     lock_all_cars_player_68 = 68,
     teleport_to_church_69 = 69,
+    random_car_model_physics_70 = 70,
 
     num_of_effects,
 };
@@ -248,6 +249,7 @@ class ChaosManager
     void NoSpriteRender();
     void LockAllCarsToPlayer();
     void TeleportToChurch();
+    void RandomizeCarModelPhysics();
 
     inline bool IsActive(s32 effect_id)
     {

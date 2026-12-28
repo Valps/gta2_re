@@ -192,6 +192,29 @@ void GetIniItem_4B48D0(u8 type, char_type* ppRet, FILE* hIniFile)
     }
 }
 
+u8 ChooseValidRandomCarModel()
+{
+    u8 new_model_idx;
+    while (1)
+    {
+        new_model_idx = gRng_6F6784.get_uint8_4F7B70(87);
+
+        if (new_model_idx != car_model_enum::CAR9
+            && new_model_idx != car_model_enum::CAR15
+            && new_model_idx != car_model_enum::CAR20
+            && new_model_idx != car_model_enum::CAR43
+            && new_model_idx != car_model_enum::TRAIN
+            && new_model_idx != car_model_enum::TRAINCAB
+            && new_model_idx != car_model_enum::TRAINFB
+            && new_model_idx != car_model_enum::TRUKCONT
+            && new_model_idx != car_model_enum::TRUKTRNS
+            && !(new_model_idx >= 72 && new_model_idx <= 81)) // Wreck models
+        {
+            return new_model_idx;
+        }
+    }
+}
+
 char_type GetGangRemapFromIdx(u8 gang_idx)
 {
     switch (gang_idx)
@@ -406,6 +429,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"LockCars";
         case ChaosEffectsEnum::teleport_to_church_69:
             return L"TelepChurch";
+        case ChaosEffectsEnum::random_car_model_physics_70:
+            return L"RndPhysic";
 
         default:
             return L"???";

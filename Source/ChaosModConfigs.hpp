@@ -81,4 +81,5 @@ u16 gAroundAroundTicksBetween = 30; // 30 ticks = 1 second
 u16 gJumpKillsSeconds = 30;
 u16 gNoSpriteRenderSeconds = 20;
 u16 gLockAllCarsSeconds = 40;
+u16 gRandomizeCarModelPhysicsSeconds = 70;
 

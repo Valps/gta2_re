@@ -24,3 +24,5 @@ extern char_type GetGangRemapFromIdx(u8 gang_idx);
 extern u16 GetGangCarModelFromIdx(u8 gang_idx);
 
 extern char_type GetGangCarRemapFromIdx(u8 gang_idx);
+
+extern u8 ChooseValidRandomCarModel();
