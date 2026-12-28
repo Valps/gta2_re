@@ -828,6 +828,23 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::car_ohko_61:
+        {
+            for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
+            {
+                if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
+                    && pCarIter->field_88_despawn_status != car_despawn_status::despawning_5 
+                    //&& !pCarIter->IsMaxDamage_40F890()
+                    //&& !pCarIter->IsTrainModel_403BA0()
+                    && pCarIter->field_74_damage < 31999
+                    && IsSpriteInPlayerCamOrClose(pCarIter->field_50_car_sprite))
+                {
+                    pCarIter->SetDamage_4A51B0(31999);
+                }
+            }
+            break;
+        }
     }
 }
 
@@ -1006,6 +1023,25 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
         case ChaosEffectsEnum::take_a_break_60:
         {
             gGame_0x40_67E008->field_38_local_player->EnableAllControls_56A000();
+            break;
+        }
+
+        case ChaosEffectsEnum::car_ohko_61:
+        {
+            // maybe do nothing
+            /*
+            for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
+            {
+                if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
+                    && pCarIter->field_88_despawn_status != car_despawn_status::despawning_5 
+                    //&& !pCarIter->IsMaxDamage_40F890()
+                    //&& !pCarIter->IsTrainModel_403BA0()
+                    && pCarIter->field_74_damage == 31999)
+                {
+                    pCarIter->SetDamage_4A51B0(0);
+                }
+            }
+            */
             break;
         }
     }
@@ -1958,6 +1994,13 @@ void ChaosManager::TakeABreak()
     DrawEffectBriefText(L"Take a break");
 }
 
+void ChaosManager::DoCarOHKO()
+{
+    mEffects[ChaosEffectsEnum::car_ohko_61].SetTemporaryEffect(GetScaledTiming(gCarOHKOSeconds));
+
+    DrawEffectBriefText(L"Car OHKO");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2181,6 +2224,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::take_a_break_60:
             TakeABreak();
+            break;
+        case ChaosEffectsEnum::car_ohko_61:
+            DoCarOHKO();
             break;
     }
     

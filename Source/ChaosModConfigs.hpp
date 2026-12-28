@@ -73,4 +73,5 @@ u16 gRandomVocalsSeconds = 90;
 u16 gRandomVocalsTicksBetween = 7 * 30; // ticks
 u16 gRandomCarEnginesSeconds = 90;
 u16 gTakeABreakSeconds = 5;
+u16 gCarOHKOSeconds = 40;
 
