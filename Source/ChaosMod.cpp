@@ -34,6 +34,7 @@ ChaosSettings gChaosSettings;
 EXTERN_GLOBAL(Ang16, kAngZero_706610);
 EXTERN_GLOBAL(s32, MaxLineWidth_62689C);
 EXTERN_GLOBAL(Fix16, gRunOrJumpSpeed_6FD7D0);
+EXTERN_GLOBAL(bool, gCheatMiniCars_67D6C8);
 
 extern Fix16 gCamMargin;
 extern bool gNoonLightMode;
@@ -1057,6 +1058,12 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
             */
             break;
         }
+
+        case ChaosEffectsEnum::mini_cars_63:
+        {
+            gCheatMiniCars_67D6C8 = false;
+            break;
+        }
     }
 }
 
@@ -2021,6 +2028,15 @@ void ChaosManager::DoGhostRider()
     DrawEffectBriefText(L"Ghost Rider");
 }
 
+void ChaosManager::DoMiniCars()
+{
+    mEffects[ChaosEffectsEnum::mini_cars_63].SetTemporaryEffect(GetScaledTiming(gMiniCarsSeconds));
+
+    gCheatMiniCars_67D6C8 = true;
+
+    DrawEffectBriefText(L"Mini Cars");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2250,6 +2266,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::ghost_rider_62:
             DoGhostRider();
+            break;
+        case ChaosEffectsEnum::mini_cars_63:
+            DoMiniCars();
             break;
     }
     
