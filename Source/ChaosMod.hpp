@@ -75,6 +75,7 @@ enum
     car_ohko_61 = 61,
     ghost_rider_62 = 62,
     mini_cars_63 = 63,
+    remove_money_64 = 64,
 
     num_of_effects,
 };
@@ -227,6 +228,7 @@ class ChaosManager
     void DoCarOHKO();
     void DoGhostRider();
     void DoMiniCars();
+    void RemoveMoney();
 
     inline bool IsActive(s32 effect_id)
     {

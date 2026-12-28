@@ -1228,7 +1228,7 @@ void ChaosManager::ExplodeAllCarsOnScreen()
         }
     }
 
-    DrawEffectBriefText(L"Explode all cars");
+    DrawEffectBriefText(L"Big Bang");
 }
 
 void ChaosManager::ElectrocuteAllNpcs()
@@ -2037,6 +2037,14 @@ void ChaosManager::DoMiniCars()
     DrawEffectBriefText(L"Mini Cars");
 }
 
+void ChaosManager::RemoveMoney()
+{
+    s32 previous_score = gGame_0x40_67E008->field_38_local_player->GetScore_421980();
+    gGame_0x40_67E008->field_38_local_player->AddScore_41DC40(-previous_score);
+
+    DrawEffectBriefText(L"Gimme your money");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2269,6 +2277,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::mini_cars_63:
             DoMiniCars();
+            break;
+        case ChaosEffectsEnum::remove_money_64:
+            RemoveMoney();
             break;
     }
     

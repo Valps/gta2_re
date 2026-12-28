@@ -394,6 +394,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"GhostRid";
         case ChaosEffectsEnum::mini_cars_63:
             return L"MiniCars";
+        case ChaosEffectsEnum::remove_money_64:
+            return L"GimmMoney";
 
         default:
             return L"???";
