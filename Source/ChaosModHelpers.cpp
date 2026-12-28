@@ -192,6 +192,75 @@ void GetIniItem_4B48D0(u8 type, char_type* ppRet, FILE* hIniFile)
     }
 }
 
+char_type GetGangRemapFromIdx(u8 gang_idx)
+{
+    switch (gang_idx)
+    {
+        case 1: // loonies
+            return 11;
+        case 2: // yakuza
+            return 13;
+        case 3: // zaibatsu
+            return 8;
+        case 4: // redneck
+            return 5;
+        case 5: // scientists
+            return 7;
+        case 6: // krisnha
+            return 9;
+        case 7: // russian mafia
+            return 10;
+        default:
+            return 37;
+    }
+}
+
+u16 GetGangCarModelFromIdx(u8 gang_idx)
+{
+    switch (gang_idx)
+    {
+        case 1: // loonies
+            return car_model_enum::ISETTA;
+        case 2: // yakuza
+            return car_model_enum::MIURA;
+        case 3: // zaibatsu
+            return car_model_enum::VTYPE;
+        case 4: // redneck
+            return car_model_enum::PICKUP;
+        case 5: // scientists
+            return car_model_enum::STRATOSB;
+        case 6: // krisnha
+            return car_model_enum::KRSNABUS;
+        case 7: // russian mafia
+            return car_model_enum::BUICK;
+        default:
+            return car_model_enum::HOTDOG;
+    }
+}
+
+char_type GetGangCarRemapFromIdx(u8 gang_idx)
+{
+    switch (gang_idx)
+    {
+        case 1: // loonies
+            return 16;
+        case 2: // yakuza
+            return 15;
+        case 3: // zaibatsu
+            return 2;
+        case 4: // redneck
+            return 3;
+        case 5: // scientists
+            return 10;
+        case 6: // krisnha
+            return -1;
+        case 7: // russian mafia
+            return 28;
+        default:
+            return -1;
+    }
+}
+
 // Get a short nick of a given effect 
 const wchar_t* GetEffectName(u16 effect_idx)
 {
@@ -315,6 +384,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"RndVocal";
         case ChaosEffectsEnum::random_car_engines_58:
             return L"RndEngin";
+        case ChaosEffectsEnum::randomize_gangs_59:
+            return L"RndGangs";
 
         default:
             return L"???";

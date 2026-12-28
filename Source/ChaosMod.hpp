@@ -70,6 +70,7 @@ enum
     no_reload_56 = 56,
     random_vocals_57 = 57,
     random_car_engines_58 = 58,
+    randomize_gangs_59 = 59,
 
     num_of_effects,
 };
@@ -153,6 +154,8 @@ class ChaosManager
 
     void ResetChaosTimer();
 
+    void GetAllGangIndices();
+
     void DrawEffectBriefText(const wchar_t* pText);
     void DrawEffectTimers();
 
@@ -215,6 +218,7 @@ class ChaosManager
     void NoReloadTime();
     void DoRandomVocals();
     void DoRandomCarEngines();
+    void RandomizeGangs();
 
     inline bool IsActive(s32 effect_id)
     {
@@ -243,6 +247,7 @@ class ChaosManager
     s16 mLastEffectsActivated[EFFECTS_HISTORY_SIZE];
 
     Object* mAirRaidSoundObj;
+    s8 mOriginalGangIndices[10];
 
     ChaosEffect mEffects[ChaosEffectsEnum::num_of_effects];
 };

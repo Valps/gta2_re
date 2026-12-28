@@ -18,3 +18,9 @@ extern const wchar_t* GetEffectName(u16 effect_idx);
 extern void GetIniItem_4B48D0(u8 type, char_type* ppRet, FILE* hIniFile);
 
 extern void ClampXYpos(Fix16& xpos, Fix16& ypos);
+
+extern char_type GetGangRemapFromIdx(u8 gang_idx);
+
+extern u16 GetGangCarModelFromIdx(u8 gang_idx);
+
+extern char_type GetGangCarRemapFromIdx(u8 gang_idx);

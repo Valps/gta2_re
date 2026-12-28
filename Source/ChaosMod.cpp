@@ -41,6 +41,9 @@ extern bool gNoonLightMode;
 u8 gCarEngineSoundSamp = 3;
 bool gCarEnginePlayerInCar = false;
 
+s8 gGangIndices[10];
+bool gGangIndicesUsed[10];
+
 Fix16_Vec gAirRaidCentralCoords;
 
 bool bWasPlayerOnCarOnActivation = false;
@@ -126,6 +129,23 @@ void ChaosManager::CheckAvailableLanguages()
             bIsLangAvailable[i] = true;
             crt::fclose(hIniFile);
         }
+    }
+}
+
+// Get original gang indices (it's a backup)
+void ChaosManager::GetAllGangIndices()
+{
+    u8 i = 0;
+
+    // Clear array
+    for (s8 j = 0; j < GTA2_COUNTOF_S(gGangIndices); j++)
+    {
+        gGangIndices[j] = -1;
+    }
+
+    for (Gang* pGangIter = gGangPool_CA8_67E274->FirstGang_4BECA0(); pGangIter; pGangIter = gGangPool_CA8_67E274->NextGang_4BECE0())
+    {
+        gGangIndices[i++] = pGangIter->field_138_arrow_colour;
     }
 }
 
@@ -1096,6 +1116,8 @@ void ChaosManager::SetupChaosManager()
 
     ManageHardcoreMode();
     ManageDisabledEffects();
+
+    GetAllGangIndices();
 }
 
 /*
@@ -1847,7 +1869,60 @@ void ChaosManager::DoRandomCarEngines()
 
     gCarEngineSoundSamp = 3 + gRng_6F6784.get_uint8_4F7B70(6);
 
-    DrawEffectBriefText(L"Random car engines sounds");
+    DrawEffectBriefText(L"Random car engine sound");
+}
+
+void ChaosManager::RandomizeGangs()
+{
+    // Need to shuffle only local gangs. Do not mix with other district gangs to avoid breaking some missions
+    for (u8 p = 0; p < GTA2_COUNTOF(gGangIndicesUsed); p++)
+    {
+        gGangIndicesUsed[p] = false;
+    }
+
+    for (Gang* pGangIter = gGangPool_CA8_67E274->FirstGang_4BECA0(); pGangIter; pGangIter = gGangPool_CA8_67E274->NextGang_4BECE0())
+    {
+        u8 new_gang_idx;
+        bool success = false;
+
+        while (!success)
+        {
+            new_gang_idx = 1 + gRng_6F6784.get_uint8_4F7B70(7);
+
+            for (s8 k = 0; k < GTA2_COUNTOF_S(gGangIndices); k++)
+            {
+                if (gGangIndices[k] == -1)  // not used
+                {
+                    continue;
+                }
+                // Got one of the original indices and it was not used during randomization
+                if (new_gang_idx == gGangIndices[k] && !gGangIndicesUsed[k])
+                {
+                    gGangIndicesUsed[k] = true;
+                    success = true;
+                    break;
+                }
+            }
+        }
+        
+        pGangIter->SetRemap_4758A0(GetGangRemapFromIdx(new_gang_idx));
+        pGangIter->SetArrowColour_475940(new_gang_idx);
+        pGangIter->SetGangCarModel_4758E0(GetGangCarModelFromIdx(new_gang_idx));
+        pGangIter->SetGangCarRemap_4758F0(GetGangCarRemapFromIdx(new_gang_idx));
+        
+        // Now remap the arrow color
+        for (u32 arrow_idx = 0; arrow_idx < GTA2_COUNTOF(gHud_2B00_706620->field_1F18_arrows.field_0_array); arrow_idx++)
+        {
+            Gang* pArrowGang = gHud_2B00_706620->field_1F18_arrows.field_0_array[arrow_idx].field_18_targets.field_10_gang_info.field_30_gang;
+            if (pArrowGang && pArrowGang == pGangIter)
+            {
+                gHud_2B00_706620->field_1F18_arrows.field_0_array[arrow_idx].field_18_targets.field_2C_arrow_sprt_idx = new_gang_idx;
+                // don't break the iteration, there are other arrows (like mission phone arrows) to be remaped
+            }
+        }
+    }
+
+    DrawEffectBriefText(L"Randomize gangs");
 }
 
 // Core function that handles all effects. It's called every game tick
@@ -2067,6 +2142,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::random_car_engines_58:
             DoRandomCarEngines();
+            break;
+        case ChaosEffectsEnum::randomize_gangs_59:
+            RandomizeGangs();
             break;
     }
     
