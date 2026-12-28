@@ -54,6 +54,8 @@ const char gLanguageCodes[] = {'e', 'f', 'i', 'g', 's', 'r', 'j'};
 
 u8 gSolarEclipsePhase = 0;
 
+u8 gCurrDistrict = -1;
+
 ChaosManager::ChaosManager()
 {
     mAirRaidSoundObj = NULL;
@@ -130,6 +132,28 @@ void ChaosManager::CheckAvailableLanguages()
             bIsLangAvailable[i] = true;
             crt::fclose(hIniFile);
         }
+    }
+}
+
+// Get the current district (Downtown, Residential, Industrial, or something else)
+void ChaosManager::GetCurrDistrict()
+{
+    char* map_name = gGameSession_67E8E0.GetMapName_4C5940();
+    if (strcmp(map_name, "data\\wil.gmp") == 0)
+    {
+        gCurrDistrict = Downtown_1;
+    }
+    else if (strcmp(map_name, "data\\ste.gmp") == 0)
+    {
+        gCurrDistrict = Residential_2;
+    }
+    else if (strcmp(map_name, "data\\bil.gmp") == 0)
+    {
+        gCurrDistrict = Industrial_3;
+    }
+    else
+    {
+        gCurrDistrict = Other_Map_0;
     }
 }
 
@@ -1197,6 +1221,12 @@ void ChaosManager::ManageDisabledEffects()
     {
         mEffects[ChaosEffectsEnum::randomize_language_42].bForceDisable = true;
     }
+
+    // Also, if the current map isnt a main district, disable "teleport to church" effect
+    if (gCurrDistrict == Other_Map_0)
+    {
+        mEffects[ChaosEffectsEnum::teleport_to_church_69].bForceDisable = true;
+    }
 }
 
 // Set-up all essential attributes. Called when game is booting a map
@@ -1247,6 +1277,8 @@ void ChaosManager::SetupChaosManager()
         mEffects[i].mBackupValue = 0;
         mEffects[i].bForceDisable = false;
     }
+
+    GetCurrDistrict();
 
     ManageHardcoreMode();
     ManageDisabledEffects();
@@ -2133,6 +2165,59 @@ void ChaosManager::LockAllCarsToPlayer()
     DrawEffectBriefText(L"Lock all cars to player");
 }
 
+void ChaosManager::TeleportToChurch()
+{
+    Fix16_Point_POD teleport_pos; // avoid Fix16_Point because it has dtors. Makes the asm shorter, neither has SEH
+    Ang16 teleport_angle;
+
+    switch (gCurrDistrict)
+    {
+        case Downtown_1:
+            teleport_pos = Fix16_Point_POD(Fix16(159.5f), Fix16(139.5f));
+            teleport_angle = Ang16(720);
+            break;
+        case Residential_2:
+            teleport_pos = Fix16_Point_POD(Fix16(113.5f), Fix16(124.7f));
+            teleport_angle = Ang16(4);
+            break;
+        case Industrial_3:
+            teleport_pos = Fix16_Point_POD(Fix16(44.5f), Fix16(102.0f));
+            teleport_angle = Ang16(0);
+            break;
+        default:
+            // TODO: error handling
+            return;
+    }
+
+    Player* pPlayer = gGame_0x40_67E008->field_38_local_player;
+    Ped* pPlayerPed = pPlayer->GetActivePed_4A5150();
+    Car* pCar = pPlayerPed->get_car_416B60();
+
+    if (pPlayerPed != NULL
+        && (pPlayerPed->GetPedState_403990() == ped_state_1::flee_or_running_1
+        || pPlayerPed->GetPedState_403990() == ped_state_1::walking_0
+        || pPlayerPed->GetPedState_403990() == ped_state_1::standing_still_7
+        || pPlayerPed->GetPedState_403990() == ped_state_1::in_car_10)
+        && (!pCar || !pCar->IsTrainModel_403BA0()))
+    {
+        pPlayerPed->TeleportToCoord_45BC10(teleport_pos.x, teleport_pos.y);
+
+        if (!pPlayerPed->get_car_416B60())
+        {
+            pPlayerPed->SetRotation_433C00(teleport_angle);
+        }
+
+        pPlayer->DisableInputs_569F40();
+
+        Camera* pCam = pPlayer->get_camera_434900();
+        pCam->field_98_cur_pos.field_0_x = teleport_pos.x;
+        pCam->field_98_cur_pos.field_4_y = teleport_pos.y;
+        pCam->field_98_cur_pos.field_8_z = pPlayerPed->get_cam_z();
+    }
+
+    DrawEffectBriefText(L"Teleport to Church");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2380,6 +2465,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::lock_all_cars_player_68:
             LockAllCarsToPlayer();
+            break;
+        case ChaosEffectsEnum::teleport_to_church_69:
+            TeleportToChurch();
             break;
     }
     

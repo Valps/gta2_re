@@ -80,6 +80,7 @@ enum
     jump_kills_66 = 66,
     no_sprite_rendering_67 = 67,
     lock_all_cars_player_68 = 68,
+    teleport_to_church_69 = 69,
 
     num_of_effects,
 };
@@ -94,6 +95,14 @@ enum
     Permanent_2 = 2,
 };
 }
+
+enum MapDistrict
+{
+    Other_Map_0 = 0,
+    Downtown_1 = 1,
+    Residential_2 = 2,
+    Industrial_3 = 3,
+};
 
 struct ChaosSettings
 {
@@ -164,6 +173,7 @@ class ChaosManager
     void ResetChaosTimer();
 
     void GetAllGangIndices();
+    void GetCurrDistrict();
 
     void DrawEffectBriefText(const wchar_t* pText);
     void DrawEffectTimers();
@@ -237,6 +247,7 @@ class ChaosManager
     void DoJumpKills();
     void NoSpriteRender();
     void LockAllCarsToPlayer();
+    void TeleportToChurch();
 
     inline bool IsActive(s32 effect_id)
     {

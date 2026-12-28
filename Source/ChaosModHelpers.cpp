@@ -404,6 +404,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"NoSprite";
         case ChaosEffectsEnum::lock_all_cars_player_68:
             return L"LockCars";
+        case ChaosEffectsEnum::teleport_to_church_69:
+            return L"TelepChurch";
 
         default:
             return L"???";
