@@ -398,6 +398,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"GimmMoney";
         case ChaosEffectsEnum::around_around_65:
             return L"Around";
+        case ChaosEffectsEnum::jump_kills_66:
+            return L"JumpKill";
 
         default:
             return L"???";

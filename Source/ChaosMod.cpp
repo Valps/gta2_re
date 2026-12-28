@@ -866,9 +866,31 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             if (gpRng_67AB34->get_cur_rng_41CFE0() % gAroundAroundTicksBetween == 0)
             {
                 Car* pPlayerCar = gGame_0x40_67E008->field_38_local_player->GetPlayerCar_5698E0();
-                if (pPlayerCar && pPlayerCar->field_58_physics)
+                if (pPlayerCar && pPlayerCar->field_58_physics && !pPlayerCar->IsTrainModel_403BA0())
                 {
                     pPlayerCar->field_58_physics->field_58_theta += Ang16(720);
+                }
+            }
+            break;
+        }
+
+        case ChaosEffectsEnum::jump_kills_66:
+        {
+            Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
+            if (!pPlayerPed->isDead_403B60() 
+                && pPlayerPed->field_168_game_object
+                && pPlayerPed->field_168_game_object->field_10_char_state == Char_B4_state::Jumping_15)
+            {
+                if (bHardcoreMode)
+                {
+                    pPlayerPed->Kill_46F9D0();
+                }
+                else
+                {
+                    //if (!pPlayerPed->field_208_invulnerability) // not sure if I would let invul cancel the effect
+                    {
+                        pPlayerPed->Kill_46F9D0();
+                    }
                 }
             }
             break;
@@ -2066,6 +2088,13 @@ void ChaosManager::AroundAround()
     DrawEffectBriefText(L"Around Around");
 }
 
+void ChaosManager::DoJumpKills()
+{
+    mEffects[ChaosEffectsEnum::jump_kills_66].SetTemporaryEffect(GetScaledTiming(gJumpKillsSeconds));
+
+    DrawEffectBriefText(L"Jump Kills");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2304,6 +2333,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::around_around_65:
             AroundAround();
+            break;
+        case ChaosEffectsEnum::jump_kills_66:
+            DoJumpKills();
             break;
     }
     
