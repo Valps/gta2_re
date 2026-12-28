@@ -854,7 +854,21 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             {
                 for (u8 i = 0; i < 3; i++)
                 {
+                    // Actually this function is not "EmitExplosion" but rather "EmitExplosionSprite"
                     pPlayerCar->EmitExplosion_43D690(explosion_type::car_fire_level3_14, Fix16(0), Fix16(0));
+                }
+            }
+            break;
+        }
+
+        case ChaosEffectsEnum::around_around_65:
+        {
+            if (gpRng_67AB34->get_cur_rng_41CFE0() % gAroundAroundTicksBetween == 0)
+            {
+                Car* pPlayerCar = gGame_0x40_67E008->field_38_local_player->GetPlayerCar_5698E0();
+                if (pPlayerCar && pPlayerCar->field_58_physics)
+                {
+                    pPlayerCar->field_58_physics->field_58_theta += Ang16(720);
                 }
             }
             break;
@@ -2045,6 +2059,13 @@ void ChaosManager::RemoveMoney()
     DrawEffectBriefText(L"Gimme your money");
 }
 
+void ChaosManager::AroundAround()
+{
+    mEffects[ChaosEffectsEnum::around_around_65].SetTemporaryEffect(GetScaledTiming(gAroundAroundSeconds));
+
+    DrawEffectBriefText(L"Around Around");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2280,6 +2301,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::remove_money_64:
             RemoveMoney();
+            break;
+        case ChaosEffectsEnum::around_around_65:
+            AroundAround();
             break;
     }
     

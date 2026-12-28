@@ -76,4 +76,6 @@ u16 gTakeABreakSeconds = 5;
 u16 gCarOHKOSeconds = 40;
 u16 gGhostRiderSeconds = 60;
 u16 gMiniCarsSeconds = 60;
+u16 gAroundAroundSeconds = 30;
+u16 gAroundAroundTicksBetween = 30; // 30 ticks = 1 second
 
