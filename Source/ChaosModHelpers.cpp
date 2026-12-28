@@ -400,6 +400,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"Around";
         case ChaosEffectsEnum::jump_kills_66:
             return L"JumpKill";
+        case ChaosEffectsEnum::no_sprite_rendering_67:
+            return L"NoSprite";
 
         default:
             return L"???";

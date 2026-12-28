@@ -78,6 +78,7 @@ enum
     remove_money_64 = 64,
     around_around_65 = 65,
     jump_kills_66 = 66,
+    no_sprite_rendering_67 = 67,
 
     num_of_effects,
 };
@@ -233,6 +234,7 @@ class ChaosManager
     void RemoveMoney();
     void AroundAround();
     void DoJumpKills();
+    void NoSpriteRender();
 
     inline bool IsActive(s32 effect_id)
     {

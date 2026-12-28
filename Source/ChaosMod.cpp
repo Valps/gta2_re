@@ -1417,11 +1417,14 @@ void ChaosManager::HonkAlways()
 
 void ChaosManager::BusyTraffic()
 {
+    DeactivateSafe(ChaosEffectsEnum::no_traffic_14);
+    DeactivateSafe(ChaosEffectsEnum::ghost_town_35);
+
     mEffects[ChaosEffectsEnum::busy_traffic_13].bStatus = true;
     mEffects[ChaosEffectsEnum::busy_traffic_13].mEffectType = EffectType::Temporary_1;
     mEffects[ChaosEffectsEnum::busy_traffic_13].mTimer = GetScaledTiming(gBusyTrafficSeconds) * 30;
 
-    DrawEffectBriefText(L"Busy Traffic");
+    DrawEffectBriefText(L"Heavy Traffic");
 }
 
 void ChaosManager::DisableTraffic()
@@ -2095,6 +2098,13 @@ void ChaosManager::DoJumpKills()
     DrawEffectBriefText(L"Jump Kills");
 }
 
+void ChaosManager::NoSpriteRender()
+{
+    mEffects[ChaosEffectsEnum::no_sprite_rendering_67].SetTemporaryEffect(GetScaledTiming(gNoSpriteRenderSeconds));
+
+    DrawEffectBriefText(L"No sprite rendering");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2336,6 +2346,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::jump_kills_66:
             DoJumpKills();
+            break;
+        case ChaosEffectsEnum::no_sprite_rendering_67:
+            NoSpriteRender();
             break;
     }
     

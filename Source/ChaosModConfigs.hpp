@@ -79,4 +79,5 @@ u16 gMiniCarsSeconds = 60;
 u16 gAroundAroundSeconds = 30;
 u16 gAroundAroundTicksBetween = 30; // 30 ticks = 1 second
 u16 gJumpKillsSeconds = 30;
+u16 gNoSpriteRenderSeconds = 20;
 

@@ -28,6 +28,7 @@
 #include "TextureCache.hpp"
 #include "winmain.hpp" // for gLighting_626A09
 #include "block_face.hpp"
+#include "ChaosMod.hpp"
 
 // Forward declarations: the functions below are in address order
 EXPORT void __stdcall ProjectOntoAxis_5A5AA0(Fix16& xpos1, Fix16& ypos1, Ang16& angle, Fix16& xpos2, Fix16& ypos2, Fix16& outX, Fix16& outY);
@@ -1091,6 +1092,11 @@ void Sprite::Draw_59EFF0()
 
     u16 sprite_idx;
     u32 car_flags;
+
+    if (gChaosManager->IsActive(ChaosEffectsEnum::no_sprite_rendering_67))
+    {
+        return;
+    }
 
     Sprite::EnsureVisualShape_59F990();
     if (field_38_zoom != 0)
