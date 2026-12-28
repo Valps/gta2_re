@@ -7134,7 +7134,7 @@ bool TrafficSpawner::SpawnTrafficCar_582480(s32 spawn_type, s32 arrow_direction,
         max_cars = 100;
     }
 
-    if (gCarManager_6C_677930->field_28_recycled_cars + gCarManager_6C_677930->field_40_proto_recycled_cars == max_cars || arrow_direction == blocked_direction ||
+    if (gCarManager_6C_677930->field_28_recycled_cars + gCarManager_6C_677930->field_40_proto_recycled_cars >= max_cars || arrow_direction == blocked_direction ||
         gCarManager_6C_677930->field_54_spawn_block > 0)
     {
         return false;
