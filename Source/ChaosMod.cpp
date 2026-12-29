@@ -793,13 +793,13 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
             {
                 if (pPedIter->PedTypeIs_45EDE0(ped_type::dummy_3) && pPedIter->field_168_game_object
-                    && !pPedIter->isDead_403B60() && !pPedIter->IsLawEnforcement_45B4E0())
+                    && !pPedIter->isDead_403B60() && !pPedIter->IsLawEnforcement_45B4E0()
+                    && pPedIter->field_168_game_object->field_6C_animation_state != Char_Anim_state::Carjacking_9) // Let the npcs get the player out of the car
                 {
                     pPedIter->ClearPanicking_403960();
                     pPedIter->field_28C_threat_reaction = threat_reaction_enum::react_as_normal_2;
-                    pPedIter->SetObjective2_463830(objectives_enum::kill_char_on_foot_20);
-                    pPedIter->SetInternalTargetPed_403AE0(pPlayerPed);
-                    pPedIter->SetObjective(objectives_enum::no_obj_0);
+                    pPedIter->SetObjective(objectives_enum::kill_char_on_foot_20);
+                    pPedIter->field_148_objective_target_ped = pPlayerPed;
                     pPedIter->SetStatesForObjective_4633E0(false);
                 }
             }
