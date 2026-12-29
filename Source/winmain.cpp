@@ -2322,7 +2322,7 @@ s32 __stdcall WinMain_5E53F0(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR
     Init_keybrd_jolly_and_sound_4DA440();
 
     s32 state;
-    if (Frontend::intro_bik_exists_4B5FF0())
+    if (0) // Frontend::intro_bik_exists_4B5FF0()  // Do not play intro in this beta
     {
         state = gRegistry_6FF968.Get_Screen_Setting_5870D0("do_play_movie", 1) != 1 ? MENUPAGE_START_MENU : MENUPAGE_PLAY_INTRO;
     }
