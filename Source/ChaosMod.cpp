@@ -45,7 +45,8 @@ bool gCarEnginePlayerInCar = false;
 u8 gCarPhysicsRandomModel = 0;
 bool gCarPhysicsPlayerInCar = false;
 
-s8 gGangIndices[10];
+s8 gOriginalGangIndices[10];
+s8 gNewGangIndices[10];
 bool gGangIndicesUsed[10];
 
 Fix16_Vec gAirRaidCentralCoords;
@@ -166,14 +167,14 @@ void ChaosManager::GetAllGangIndices()
     u8 i = 0;
 
     // Clear array
-    for (s8 j = 0; j < GTA2_COUNTOF_S(gGangIndices); j++)
+    for (s8 j = 0; j < GTA2_COUNTOF_S(gOriginalGangIndices); j++)
     {
-        gGangIndices[j] = -1;
+        gOriginalGangIndices[j] = -1;
     }
 
     for (Gang* pGangIter = gGangPool_CA8_67E274->FirstGang_4BECA0(); pGangIter; pGangIter = gGangPool_CA8_67E274->NextGang_4BECE0())
     {
-        gGangIndices[i++] = pGangIter->field_138_arrow_colour;
+        gOriginalGangIndices[i++] = pGangIter->field_138_arrow_colour;
     }
 }
 
@@ -1126,7 +1127,7 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
             s8 i = 0;
             for (Gang* pGangIter = gGangPool_CA8_67E274->FirstGang_4BECA0(); pGangIter; pGangIter = gGangPool_CA8_67E274->NextGang_4BECE0())
             {
-                u8 original_gang_idx = gGangIndices[i++];
+                u8 original_gang_idx = gOriginalGangIndices[i++];
 
                 pGangIter->SetRemap_4758A0(GetGangRemapFromIdx(original_gang_idx));
                 pGangIter->SetArrowColour_475940(original_gang_idx);
@@ -2115,33 +2116,64 @@ void ChaosManager::RandomizeGangs()
     for (u8 p = 0; p < GTA2_COUNTOF(gGangIndicesUsed); p++)
     {
         gGangIndicesUsed[p] = false;
+        gNewGangIndices[p] = -1;
     }
+
+    u8 j = 0;
 
     for (Gang* pGangIter = gGangPool_CA8_67E274->FirstGang_4BECA0(); pGangIter; pGangIter = gGangPool_CA8_67E274->NextGang_4BECE0())
     {
         u8 new_gang_idx;
         bool success = false;
-
-        while (!success)
+        
+        if (gPreserveOriginalGangs)
         {
-            new_gang_idx = 1 + gRng_6F6784.get_uint8_4F7B70(7);
-
-            // Check if this new gang index was not used before, and it's one of the original gang indices
-            for (s8 k = 0; k < GTA2_COUNTOF_S(gGangIndices); k++)
+            while (!success)
             {
-                if (gGangIndices[k] == -1)  // gang slot not used
+                new_gang_idx = 1 + gRng_6F6784.get_uint8_4F7B70(7);
+
+                // Check if this new gang index was not used before, and it's one of the original gang indices
+                for (s8 k = 0; k < GTA2_COUNTOF_S(gOriginalGangIndices); k++)
                 {
-                    continue;
-                }
-                // Got one of the original indices and it was not used during randomization
-                if (new_gang_idx == gGangIndices[k] && !gGangIndicesUsed[k])
-                {
-                    gGangIndicesUsed[k] = true;
-                    success = true;
-                    break;
+                    if (gOriginalGangIndices[k] == -1)  // gang slot not used
+                    {
+                        continue;
+                    }
+                    // Got one of the original indices and it was not used during randomization
+                    if (new_gang_idx == gOriginalGangIndices[k] && !gGangIndicesUsed[k])
+                    {
+                        gGangIndicesUsed[k] = true;
+                        success = true;
+                        break;
+                    }
                 }
             }
         }
+        else
+        {
+            // just do not repeat the gangs
+            while (!success)
+            {
+                bool found = false;
+                new_gang_idx = 1 + gRng_6F6784.get_uint8_4F7B70(7);
+
+                // Check if this new gang index was not used before
+                for (s8 k = 0; k < GTA2_COUNTOF_S(gNewGangIndices); k++)
+                {
+                    if (new_gang_idx == gNewGangIndices[k])
+                    {
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found)
+                {
+                    success = true;
+                }
+            }
+        }
+
+        gNewGangIndices[j++] = new_gang_idx;
         
         pGangIter->SetRemap_4758A0(GetGangRemapFromIdx(new_gang_idx));
         pGangIter->SetArrowColour_475940(new_gang_idx);
