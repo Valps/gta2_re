@@ -1269,6 +1269,7 @@ void ChaosManager::ManageDisabledEffects()
 
     // Buggy
     mEffects[ChaosEffectsEnum::disable_steer_assist_44].bForceDisable = true;
+    mEffects[ChaosEffectsEnum::simply_busted_79].bForceDisable = true;
 
     // Avoid during debug/development, because is boring
     #ifdef DISABLE_BORING_EFFECTS
@@ -2430,6 +2431,14 @@ void ChaosManager::DoWasted()
     DrawEffectBriefText(L"Wasted");
 }
 
+void ChaosManager::DoBusted()
+{
+    gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped->field_21C_bf.bBusted = true;
+
+    DrawEffectBriefText(L"Busted");
+}
+
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2707,6 +2716,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::simply_wasted_78:
             DoWasted();
+            break;
+        case ChaosEffectsEnum::simply_busted_79:
+            DoBusted();
             break;
     }
     

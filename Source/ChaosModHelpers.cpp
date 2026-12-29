@@ -447,6 +447,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"FastForw";
         case ChaosEffectsEnum::simply_wasted_78:
             return L"Wasted";
+        case ChaosEffectsEnum::simply_busted_79:
+            return L"Busted";
 
         default:
             return L"???";
