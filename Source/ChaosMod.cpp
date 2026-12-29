@@ -1443,24 +1443,27 @@ void ChaosManager::ZoomPlayerSprite()
 
 void ChaosManager::StartAirRaid()
 {
-    mEffects[ChaosEffectsEnum::air_raid_5].bStatus = true;
-    mEffects[ChaosEffectsEnum::air_raid_5].mEffectType = EffectType::Temporary_1;
-    mEffects[ChaosEffectsEnum::air_raid_5].mTimer = gAirRaidAlarmTime + gAirRaidExplosionTimeDur;  // 2.5 + 2 seconds
+    if (!mEffects[ChaosEffectsEnum::air_raid_5].bStatus)
+    {
+        mEffects[ChaosEffectsEnum::air_raid_5].bStatus = true;
+        mEffects[ChaosEffectsEnum::air_raid_5].mEffectType = EffectType::Temporary_1;
+        mEffects[ChaosEffectsEnum::air_raid_5].mTimer = gAirRaidAlarmTime + gAirRaidExplosionTimeDur;  // 2.5 + 2 seconds
 
-    Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->GetActivePed_4A5150();
+        Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->GetActivePed_4A5150();
 
-    gAirRaidCentralCoords.x = pPlayerPed->get_cam_x();
-    gAirRaidCentralCoords.y = pPlayerPed->get_cam_y();
-    gAirRaidCentralCoords.z = pPlayerPed->get_cam_z();
+        gAirRaidCentralCoords.x = pPlayerPed->get_cam_x();
+        gAirRaidCentralCoords.y = pPlayerPed->get_cam_y();
+        gAirRaidCentralCoords.z = pPlayerPed->get_cam_z();
 
-    mAirRaidSoundObj = gObject_5C_6F8F84->NewWithPedRefIdx_5299F0(objects::sound_object_type_1_278, // Play "forever"
-                                                                    0x13,  // Prison alarm
-                                                                    gAirRaidCentralCoords.x,
-                                                                    gAirRaidCentralCoords.y,
-                                                                    gAirRaidCentralCoords.z);
+        mAirRaidSoundObj = gObject_5C_6F8F84->NewWithPedRefIdx_5299F0(objects::sound_object_type_1_278, // Play "forever"
+                                                                        0x13,  // Prison alarm
+                                                                        gAirRaidCentralCoords.x,
+                                                                        gAirRaidCentralCoords.y,
+                                                                        gAirRaidCentralCoords.z);
+        
+        ScareAllNPCs(gAirRaidCentralCoords.x, gAirRaidCentralCoords.y, gAirRaidCentralCoords.z);
+    }
     
-    ScareAllNPCs(gAirRaidCentralCoords.x, gAirRaidCentralCoords.y, gAirRaidCentralCoords.z);
-
     DrawEffectBriefText(L"Air Raid");
 }
 
