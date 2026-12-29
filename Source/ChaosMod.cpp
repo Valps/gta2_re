@@ -26,7 +26,7 @@
 #include "voice_line.hpp"
 #include "ChaosModConfigs.hpp"
 
-#define DISABLE_BORING_EFFECTS 1   // Only for development purposes, as the user must experience them :)
+//#define DISABLE_BORING_EFFECTS 1   // Only for development purposes, as the user must experience them :)
 
 ChaosManager* gChaosManager;
 ChaosSettings gChaosSettings;
