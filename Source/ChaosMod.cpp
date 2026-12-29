@@ -1120,6 +1120,33 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
             break;
         }
 
+        case ChaosEffectsEnum::randomize_gangs_59:
+        {
+            // Fix gang locations to the original ones
+            s8 i = 0;
+            for (Gang* pGangIter = gGangPool_CA8_67E274->FirstGang_4BECA0(); pGangIter; pGangIter = gGangPool_CA8_67E274->NextGang_4BECE0())
+            {
+                u8 original_gang_idx = gGangIndices[i++];
+
+                pGangIter->SetRemap_4758A0(GetGangRemapFromIdx(original_gang_idx));
+                pGangIter->SetArrowColour_475940(original_gang_idx);
+                pGangIter->SetGangCarModel_4758E0(GetGangCarModelFromIdx(original_gang_idx));
+                pGangIter->SetGangCarRemap_4758F0(GetGangCarRemapFromIdx(original_gang_idx));
+                
+                // Now remap the arrow color
+                for (u32 arrow_idx = 0; arrow_idx < GTA2_COUNTOF(gHud_2B00_706620->field_1F18_arrows.field_0_array); arrow_idx++)
+                {
+                    Gang* pArrowGang = gHud_2B00_706620->field_1F18_arrows.field_0_array[arrow_idx].field_18_targets.field_10_gang_info.field_30_gang;
+                    if (pArrowGang && pArrowGang == pGangIter)
+                    {
+                        gHud_2B00_706620->field_1F18_arrows.field_0_array[arrow_idx].field_18_targets.field_2C_arrow_sprt_idx = original_gang_idx;
+                        // don't break the iteration, there are other arrows (like mission phone arrows) to be remaped
+                    }
+                }
+            }
+            break;
+        }
+
         case ChaosEffectsEnum::take_a_break_60:
         {
             gGame_0x40_67E008->field_38_local_player->EnableAllControls_56A000();
@@ -2082,6 +2109,8 @@ void ChaosManager::DoRandomCarEngines()
 
 void ChaosManager::RandomizeGangs()
 {
+    mEffects[ChaosEffectsEnum::randomize_gangs_59].SetTemporaryEffect(GetScaledTiming(gRandomGangsSeconds));
+
     // Need to shuffle only local gangs. Do not mix with other district gangs to avoid breaking some missions
     for (u8 p = 0; p < GTA2_COUNTOF(gGangIndicesUsed); p++)
     {

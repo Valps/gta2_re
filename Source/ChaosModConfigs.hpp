@@ -84,4 +84,5 @@ u16 gLockAllCarsSeconds = 40;
 u16 gRandomizeCarModelPhysicsSeconds = 70;
 u16 gFreeShoppingSeconds = 90;
 u16 gNoCopsSeconds = 65;
+u16 gRandomGangsSeconds = 5 * 60;  // 5 minutes
 
