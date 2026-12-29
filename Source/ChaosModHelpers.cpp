@@ -439,6 +439,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"RndPowerup";
         case ChaosEffectsEnum::no_cops_74:
             return L"No Cops";
+        case ChaosEffectsEnum::hesoyam_75:
+            return L"Hesoyam";
 
         default:
             return L"???";

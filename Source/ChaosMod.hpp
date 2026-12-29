@@ -86,6 +86,7 @@ enum
     free_shopping_72 = 72,
     random_powerup_73 = 73,
     no_cops_74 = 74,
+    hesoyam_75 = 75,
 
     num_of_effects,
 };
@@ -258,6 +259,7 @@ class ChaosManager
     void DoFreeShopping();
     void DoRandomPowerup();
     void DoNoCops();
+    void DoHESOYAM();
 
     inline bool IsActive(s32 effect_id)
     {

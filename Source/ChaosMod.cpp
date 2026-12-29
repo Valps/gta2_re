@@ -2363,6 +2363,28 @@ void ChaosManager::DoNoCops()
     DrawEffectBriefText(L"No cops");
 }
 
+void ChaosManager::DoHESOYAM()
+{
+    Player* pPlayer = gGame_0x40_67E008->field_38_local_player;
+
+    if (pPlayer->field_2C4_player_ped->field_278_ped_state_1 != ped_state1_enum::ped_wasted)
+    {
+        pPlayer->field_2C4_player_ped->SetFullHealth_4A5050();
+        pPlayer->field_6F4_power_up_timers[power_up_indices::Armor_3] = 10;
+    }
+
+    pPlayer->AddScore_41DC40(25000); // 250.000 would be too cheaty I guess, and this value is multiplied by multiplier
+
+    Car* pPlayerCar = pPlayer->GetPlayerCar_5698E0();
+
+    if (pPlayerCar && !pPlayerCar->IsTrainModel_403BA0())
+    {
+        pPlayerCar->RemoveAllDamage();
+    }
+
+    DrawEffectBriefText(L"HESOYAM");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2628,6 +2650,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::no_cops_74:
             DoNoCops();
+            break;
+        case ChaosEffectsEnum::hesoyam_75:
+            DoHESOYAM();
             break;
     }
     
