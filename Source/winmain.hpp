@@ -19,6 +19,10 @@ EXPORT void __stdcall GetGTA2Version_5E5D60(s32* pVerMinor, s32* pVerMajor);
 EXTERN_GLOBAL(s32, gGTA2VersionMajor_708280);
 EXTERN_GLOBAL(s32, gGTA2VersionMinor_708284);
 
+extern s32 gChaosModVersionMajor;
+extern s32 gChaosModVersionMinor;
+extern s32 gChaosModVersionPatch;
+
 EXPORT void __stdcall ResetFrameTimer_4DA830();
 
 EXPORT void UpdateGameScreenSize_5D8E00();

@@ -335,6 +335,10 @@ DEFINE_GLOBAL(s32, gGTA2VersionMinor_708284, 0x708284);
 DEFINE_GLOBAL_ARRAY(char_type, gWorkingDir_707F64, 256, 0x707F64);
 DEFINE_GLOBAL_INIT(bool, bDoFrontEnd_626B68, true, 0x626B68);
 
+s32 gChaosModVersionMajor = 0;
+s32 gChaosModVersionMinor = 1;
+s32 gChaosModVersionPatch = 0;
+
 DEFINE_GLOBAL(s32, window_width_706630, 0x706630);
 DEFINE_GLOBAL(s32, window_height_706B50, 0x706B50);
 DEFINE_GLOBAL(s32, full_width_706B5C, 0x706B5C);
@@ -2627,5 +2631,9 @@ EXPORT void __stdcall GetGTA2Version_5E5D60(s32* pVerMinor, s32* pVerMajor)
         *pVerMinor = (pFileInfo->dwProductVersionMS >> 16);
         *pVerMajor = pFileInfo->dwProductVersionMS & 0xFFFF;
     }
+
+    // OBS: they are swapped
+    *pVerMinor = 10;
+    *pVerMajor = 5;
     delete[] pAlloc;
 }

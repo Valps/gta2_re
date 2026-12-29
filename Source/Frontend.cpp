@@ -982,7 +982,9 @@ void Frontend::DrawMenu_4AD140()
 
     if (field_132_current_page_idx == MENUPAGE_START_MENU)
     {
-        swprintf(tmpBuff_67BD9C, L"GTA2 V%d.%d", gGTA2VersionMajor_708280, gGTA2VersionMinor_708284);
+        swprintf(tmpBuff_67BD9C, L"GTA2 V%d.%d   CHAOS MOD V%d.%d.%d", 
+            gGTA2VersionMajor_708280, gGTA2VersionMinor_708284,
+            gChaosModVersionMajor, gChaosModVersionMinor, gChaosModVersionPatch);
         DrawText_4B87A0(tmpBuff_67BD9C, 300, 460, font_type_703C14, 1);
     }
 
