@@ -1160,20 +1160,15 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
 
         case ChaosEffectsEnum::car_ohko_61:
         {
-            // maybe do nothing
-            /*
             for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
             {
                 if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
                     && pCarIter->field_88_despawn_status != car_despawn_status::despawning_5 
-                    //&& !pCarIter->IsMaxDamage_40F890()
-                    //&& !pCarIter->IsTrainModel_403BA0()
                     && pCarIter->field_74_damage == 31999)
                 {
                     pCarIter->SetDamage_4A51B0(0);
                 }
             }
-            */
             break;
         }
 
