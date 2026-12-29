@@ -66,6 +66,8 @@
 #include "TextTable.hpp"
 #include "ChaosMod.hpp"
 
+//#define DEBUG_MODE
+
 DEFINE_GLOBAL(u8, gNetDisconnectPlayersBits_6F56B8, 0x6F56B8);
 DEFINE_GLOBAL(u32, gNetworkPlayerIdx_6F56C8, 0x6F56C8);
 DEFINE_GLOBAL(u32, gPlayerQuit_6F5AEC, 0x6F5AEC);
@@ -130,6 +132,7 @@ class DllRaii
 // Not in the original: hooks the ImGui debug draw into d3ddll. Called by our entry points before WinMain_5E53F0
 void LoadBeginSceneCBPtr()
 {
+    #ifdef DEBUG_MODE
     static DllRaii hD3Ddll("d3ddll.dll"); // freed after WinMain return, only if this func is called
 
     pBeginSceneCB = reinterpret_cast<T_gbh_SetBeginSceneCB>(hD3Ddll.GetProcAddress("gbh_SetBeginSceneCB"));
@@ -142,6 +145,7 @@ void LoadBeginSceneCBPtr()
         printf("ImGui debug enabled\n");
         pBeginSceneCB(ImGuiDebugDraw);
     }
+    #endif
 }
 
 void force_link()
