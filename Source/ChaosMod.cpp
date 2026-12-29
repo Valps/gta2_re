@@ -2280,6 +2280,14 @@ void ChaosManager::DoFreeShopping()
     DrawEffectBriefText(L"Free Shopping");
 }
 
+void ChaosManager::DoRandomPowerup()
+{
+    u8 powerup_idx = gRng_6F6784.get_uint8_4F7B70(13);
+    gGame_0x40_67E008->field_38_local_player->CollectPowerUp_564D60(powerup_idx);
+
+    DrawEffectBriefText(L"Random powerup");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2539,6 +2547,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::free_shopping_72:
             DoFreeShopping();
+            break;
+        case ChaosEffectsEnum::random_powerup_73:
+            DoRandomPowerup();
             break;
     }
     

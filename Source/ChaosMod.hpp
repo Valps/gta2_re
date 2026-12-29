@@ -84,6 +84,7 @@ enum
     random_car_model_physics_70 = 70,
     clear_wanted_level_71 = 71,
     free_shopping_72 = 72,
+    random_powerup_73 = 73,
 
     num_of_effects,
 };
@@ -254,6 +255,7 @@ class ChaosManager
     void RandomizeCarModelPhysics();
     void ClearWantedLevel();
     void DoFreeShopping();
+    void DoRandomPowerup();
 
     inline bool IsActive(s32 effect_id)
     {

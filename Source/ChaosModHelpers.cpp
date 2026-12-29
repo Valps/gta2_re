@@ -435,6 +435,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"ClearWant";
         case ChaosEffectsEnum::free_shopping_72:
             return L"FreeShop";
+        case ChaosEffectsEnum::random_powerup_73:
+            return L"RndPowerup";
 
         default:
             return L"???";
