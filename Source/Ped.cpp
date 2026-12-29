@@ -5470,13 +5470,19 @@ void Ped::Threat_Reaction_AI_465270()
                     !field_21C_bf.bLeftVehicle)
                 {
                     Ped* pDangerousPed = gThreateningPedsList_678468.FindClosestActivePed_471340(field_1AC_cam.x, field_1AC_cam.y);
-                    if (pDangerousPed && (pDangerousPed->field_170_selected_weapon || pDangerousPed->field_16C_car) && pDangerousPed != this)
+                    if (pDangerousPed && 
+                        (pDangerousPed->field_170_selected_weapon || pDangerousPed->field_16C_car || gChaosManager->IsActive(ChaosEffectsEnum::air_raid_5)) 
+                        && pDangerousPed != this)
                     {
                         abs_x = Fix16::Abs(pDangerousPed->get_cam_x() - field_1AC_cam.x);
                         abs_y = Fix16::Abs(pDangerousPed->get_cam_y() - field_1AC_cam.y);
                         if (Fix16::Max(abs_x, abs_y) < kFpFour_678680)
                         {
-                            if (pDangerousPed->field_16C_car)
+                            if (gChaosManager->IsActive(ChaosEffectsEnum::air_raid_5))
+                            {
+                                SetVoiceEventIfNotOnFire_433DD0(2);
+                            }
+                            else if (pDangerousPed->field_16C_car)
                             {
                                 SetVoiceEventIfNotOnFire_433DD0(1);
                             }
