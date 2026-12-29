@@ -437,6 +437,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"FreeShop";
         case ChaosEffectsEnum::random_powerup_73:
             return L"RndPowerup";
+        case ChaosEffectsEnum::no_cops_74:
+            return L"No Cops";
 
         default:
             return L"???";

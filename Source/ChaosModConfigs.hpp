@@ -83,4 +83,5 @@ u16 gNoSpriteRenderSeconds = 20;
 u16 gLockAllCarsSeconds = 40;
 u16 gRandomizeCarModelPhysicsSeconds = 70;
 u16 gFreeShoppingSeconds = 90;
+u16 gNoCopsSeconds = 65;
 

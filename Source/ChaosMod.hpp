@@ -85,6 +85,7 @@ enum
     clear_wanted_level_71 = 71,
     free_shopping_72 = 72,
     random_powerup_73 = 73,
+    no_cops_74 = 74,
 
     num_of_effects,
 };
@@ -256,6 +257,7 @@ class ChaosManager
     void ClearWantedLevel();
     void DoFreeShopping();
     void DoRandomPowerup();
+    void DoNoCops();
 
     inline bool IsActive(s32 effect_id)
     {

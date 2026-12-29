@@ -1176,6 +1176,12 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::no_cops_74:
+        {
+            bSkip_police_67D4F9 = false;
+            break;
+        }
     }
 }
 
@@ -2288,6 +2294,15 @@ void ChaosManager::DoRandomPowerup()
     DrawEffectBriefText(L"Random powerup");
 }
 
+void ChaosManager::DoNoCops()
+{
+    mEffects[ChaosEffectsEnum::no_cops_74].SetTemporaryEffect(GetScaledTiming(gNoCopsSeconds));
+
+    bSkip_police_67D4F9 = true;
+
+    DrawEffectBriefText(L"No cops");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2550,6 +2565,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::random_powerup_73:
             DoRandomPowerup();
+            break;
+        case ChaosEffectsEnum::no_cops_74:
+            DoNoCops();
             break;
     }
     
