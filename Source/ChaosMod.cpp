@@ -1240,6 +1240,7 @@ void ChaosManager::ManageHardcoreMode()
     {
         // Very OP or not fun effects
         mEffects[ChaosEffectsEnum::explode_all_cars_onscreen_1].bForceDisable = true;
+        mEffects[ChaosEffectsEnum::simply_wasted_78].bForceDisable = true;
     }
 }
 
@@ -2422,6 +2423,13 @@ void ChaosManager::DoFastForward()
     DrawEffectBriefText(L"Fast Forward");
 }
 
+void ChaosManager::DoWasted()
+{
+    gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped->Kill_46F9D0();
+
+    DrawEffectBriefText(L"Wasted");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2696,6 +2704,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::fast_forward_77:
             DoFastForward();
+            break;
+        case ChaosEffectsEnum::simply_wasted_78:
+            DoWasted();
             break;
     }
     

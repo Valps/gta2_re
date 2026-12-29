@@ -89,6 +89,7 @@ enum
     hesoyam_75 = 75,
     give_all_weapons_76 = 76,
     fast_forward_77 = 77,
+    simply_wasted_78 = 78,
 
     num_of_effects,
 };
@@ -264,6 +265,7 @@ class ChaosManager
     void DoHESOYAM();
     void GiveAllWeapons();
     void DoFastForward();
+    void DoWasted();
 
     inline bool IsActive(s32 effect_id)
     {
