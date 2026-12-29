@@ -14,6 +14,7 @@
 #include "MapRenderer.hpp"
 #include "WeaponManager.hpp"
 #include "Gang.hpp"
+#include "Garage.hpp"
 #include "sound_obj.hpp"
 #include "Draw.hpp"
 #include "file.hpp"
@@ -373,7 +374,10 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             {
                 Player* pPlayer = gGame_0x40_67E008->field_38_local_player;
                 Car* pPlayerCar = pPlayer->GetPlayerCar_5698E0();
-                if (pPlayerCar && !pPlayerCar->IsTrainModel_403BA0())
+                if (pPlayerCar 
+                    && !pPlayerCar->IsTrainModel_403BA0() 
+                    && gGarage_48_6FD26C->field_0_parking_car != pPlayerCar
+                    && gGarage_48_6FD26C->field_4_parked_car != pPlayerCar)
                 {
                     // Player is on a car
                     if (!pPlayerCar->field_58_physics)
@@ -414,7 +418,9 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             {
                 if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
                     && pCarIter->field_88_despawn_status != car_despawn_status::despawning_5
-                    && !pCarIter->IsTrainModel_403BA0())
+                    && !pCarIter->IsTrainModel_403BA0()
+                    && pCarIter != gGarage_48_6FD26C->field_0_parking_car
+                    && pCarIter != gGarage_48_6FD26C->field_4_parked_car)
                 {
                     Sprite* pSprt = pCarIter->GetSprite_440840();
                     if (gGame_0x40_67E008->IsSpriteInAnyPlayerView_4B9890(pSprt, 1)
@@ -844,7 +850,9 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
         case ChaosEffectsEnum::take_a_break_60:
         {
             Car* pPlayerCar = gGame_0x40_67E008->field_38_local_player->GetPlayerCar_5698E0();
-            if (pPlayerCar && !pPlayerCar->IsTrainModel_403BA0())
+            if (pPlayerCar && !pPlayerCar->IsTrainModel_403BA0()
+                && pPlayerCar != gGarage_48_6FD26C->field_0_parking_car
+                && pPlayerCar != gGarage_48_6FD26C->field_4_parked_car)
             {
                 if (pPlayerCar->GetVelocity_43A4C0() > Fix16(0x333, 0))
                 {
@@ -878,7 +886,10 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
         case ChaosEffectsEnum::ghost_rider_62:
         {
             Car* pPlayerCar = gGame_0x40_67E008->field_38_local_player->GetPlayerCar_5698E0();
-            if (pPlayerCar && !pPlayerCar->field_0_attachments.FindFirstFireExplosion_5A6AD0())
+            if (pPlayerCar 
+                && !pPlayerCar->field_0_attachments.FindFirstFireExplosion_5A6AD0()
+                && pPlayerCar != gGarage_48_6FD26C->field_0_parking_car
+                && pPlayerCar != gGarage_48_6FD26C->field_4_parked_car)
             {
                 for (u8 i = 0; i < 3; i++)
                 {
@@ -894,7 +905,11 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             if (gpRng_67AB34->get_cur_rng_41CFE0() % gAroundAroundTicksBetween == 0)
             {
                 Car* pPlayerCar = gGame_0x40_67E008->field_38_local_player->GetPlayerCar_5698E0();
-                if (pPlayerCar && pPlayerCar->field_58_physics && !pPlayerCar->IsTrainModel_403BA0())
+                if (pPlayerCar 
+                    && pPlayerCar->field_58_physics 
+                    && !pPlayerCar->IsTrainModel_403BA0()
+                    && pPlayerCar != gGarage_48_6FD26C->field_0_parking_car
+                    && pPlayerCar != gGarage_48_6FD26C->field_4_parked_car)
                 {
                     pPlayerCar->field_58_physics->field_58_theta += Ang16(720);
                 }
@@ -1374,7 +1389,9 @@ void ChaosManager::ExplodeAllCarsOnScreen()
 {
     for (Car* pCarIter = gCar_BC_Pool_67792C->GetFirstCar_420E50(); pCarIter; pCarIter = pCarIter->mpNext)
     {
-        if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6)
+        if (pCarIter->field_88_despawn_status != car_despawn_status::despawned_6
+            && gGarage_48_6FD26C->field_0_parking_car != pCarIter
+            && gGarage_48_6FD26C->field_4_parked_car != pCarIter)
         {
             Sprite* pSprt = pCarIter->GetSprite_440840();
             if (gGame_0x40_67E008->IsSpriteInAnyPlayerView_4B9890(pSprt, 1)
@@ -1572,7 +1589,9 @@ void ChaosManager::TeleportHigh()
         || pPlayerPed->GetPedState_403990() == ped_state_1::walking_0
         || pPlayerPed->GetPedState_403990() == ped_state_1::standing_still_7
         || pPlayerPed->GetPedState_403990() == ped_state_1::in_car_10)
-        && (!pCar || !pCar->IsTrainModel_403BA0())
+        && (!pCar || (!pCar->IsTrainModel_403BA0() 
+                        && gGarage_48_6FD26C->field_0_parking_car != pCar
+                        && gGarage_48_6FD26C->field_4_parked_car != pCar))
         && !pPlayerPed->field_21C_bf.bOnFire)
     {
         if (pCar)
@@ -2051,7 +2070,10 @@ void ChaosManager::DoExitCar()
     for (Player* pPlayer = gGame_0x40_67E008->IterateFirstPlayer_4B9CD0(); pPlayer; pPlayer = gGame_0x40_67E008->IterateNextPlayer_4B9D10())
     {
         Car* pPlayerCar = pPlayer->field_2C4_player_ped->field_16C_car;
-        if (pPlayerCar && !pPlayerCar->IsTrainModel_403BA0())
+        if (pPlayerCar 
+            && !pPlayerCar->IsTrainModel_403BA0()
+            && pPlayerCar != gGarage_48_6FD26C->field_0_parking_car
+            && pPlayerCar != gGarage_48_6FD26C->field_4_parked_car)
         {
             Ped* pPed = pPlayer->field_2C4_player_ped;
             pPed->SetObjective2_463830(objectives_enum::no_obj_0);
@@ -2308,7 +2330,9 @@ void ChaosManager::TeleportToChurch()
         || pPlayerPed->GetPedState_403990() == ped_state_1::walking_0
         || pPlayerPed->GetPedState_403990() == ped_state_1::standing_still_7
         || pPlayerPed->GetPedState_403990() == ped_state_1::in_car_10)
-        && (!pCar || !pCar->IsTrainModel_403BA0()))
+        && (!pCar || (!pCar->IsTrainModel_403BA0() 
+                    && pCar != gGarage_48_6FD26C->field_0_parking_car
+                    && pCar != gGarage_48_6FD26C->field_4_parked_car)))
     {
         pPlayerPed->TeleportToCoord_45BC10(teleport_pos.x, teleport_pos.y);
 
