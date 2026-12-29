@@ -2385,6 +2385,28 @@ void ChaosManager::DoHESOYAM()
     DrawEffectBriefText(L"HESOYAM");
 }
 
+void ChaosManager::GiveAllWeapons()
+{
+    Player* pPlayer = gGame_0x40_67E008->field_38_local_player;
+
+    u8 ammo;
+
+    for (s32 weapon_idx = weapon_type::pistol; weapon_idx < weapon_type::car_bomb; ++weapon_idx)
+    {
+        if (weapon_idx >= weapon_type::weapon_11)
+        {
+            ammo = 0;
+        }
+        else
+        {
+            ammo = gWeapon_8_707018->get_max_ammo_capacity_5E3E70(weapon_idx);
+        }
+        pPlayer->field_718_weapons[weapon_idx] = gWeapon_8_707018->allocate_5E3C10(weapon_idx, pPlayer->field_2C4_player_ped, ammo);
+    }
+
+    DrawEffectBriefText(L"All weapons");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2653,6 +2675,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::hesoyam_75:
             DoHESOYAM();
+            break;
+        case ChaosEffectsEnum::give_all_weapons_76:
+            GiveAllWeapons();
             break;
     }
     

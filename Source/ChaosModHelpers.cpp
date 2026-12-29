@@ -441,6 +441,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"No Cops";
         case ChaosEffectsEnum::hesoyam_75:
             return L"Hesoyam";
+        case ChaosEffectsEnum::give_all_weapons_76:
+            return L"AllWeapons";
 
         default:
             return L"???";

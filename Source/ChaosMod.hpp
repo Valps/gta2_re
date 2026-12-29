@@ -87,6 +87,7 @@ enum
     random_powerup_73 = 73,
     no_cops_74 = 74,
     hesoyam_75 = 75,
+    give_all_weapons_76 = 76,
 
     num_of_effects,
 };
@@ -260,6 +261,7 @@ class ChaosManager
     void DoRandomPowerup();
     void DoNoCops();
     void DoHESOYAM();
+    void GiveAllWeapons();
 
     inline bool IsActive(s32 effect_id)
     {
