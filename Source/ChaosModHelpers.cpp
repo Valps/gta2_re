@@ -433,6 +433,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"RndPhysic";
         case ChaosEffectsEnum::clear_wanted_level_71:
             return L"ClearWant";
+        case ChaosEffectsEnum::free_shopping_72:
+            return L"FreeShop";
 
         default:
             return L"???";

@@ -83,6 +83,7 @@ enum
     teleport_to_church_69 = 69,
     random_car_model_physics_70 = 70,
     clear_wanted_level_71 = 71,
+    free_shopping_72 = 72,
 
     num_of_effects,
 };
@@ -252,6 +253,7 @@ class ChaosManager
     void TeleportToChurch();
     void RandomizeCarModelPhysics();
     void ClearWantedLevel();
+    void DoFreeShopping();
 
     inline bool IsActive(s32 effect_id)
     {

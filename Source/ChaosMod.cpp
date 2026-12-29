@@ -1163,6 +1163,19 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::free_shopping_72:
+        {
+            if (mEffects[ChaosEffectsEnum::free_shopping_72].mBackupValue)
+            {
+                gCarManager_6C_677930->field_69_do_free_shopping = true;
+            }
+            else
+            {
+                gCarManager_6C_677930->field_69_do_free_shopping = false;
+            }
+            break;
+        }
     }
 }
 
@@ -2256,6 +2269,17 @@ void ChaosManager::ClearWantedLevel()
     DrawEffectBriefText(L"Clear wanted level");
 }
 
+void ChaosManager::DoFreeShopping()
+{
+    mEffects[ChaosEffectsEnum::free_shopping_72].BackupValue(gCarManager_6C_677930->field_69_do_free_shopping);
+
+    mEffects[ChaosEffectsEnum::free_shopping_72].SetTemporaryEffect(GetScaledTiming(gFreeShoppingSeconds));
+
+    gCarManager_6C_677930->field_69_do_free_shopping = true;
+
+    DrawEffectBriefText(L"Free Shopping");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2512,6 +2536,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::clear_wanted_level_71:
             ClearWantedLevel();
+            break;
+        case ChaosEffectsEnum::free_shopping_72:
+            DoFreeShopping();
             break;
     }
     

@@ -82,4 +82,5 @@ u16 gJumpKillsSeconds = 30;
 u16 gNoSpriteRenderSeconds = 20;
 u16 gLockAllCarsSeconds = 40;
 u16 gRandomizeCarModelPhysicsSeconds = 70;
+u16 gFreeShoppingSeconds = 90;
 
