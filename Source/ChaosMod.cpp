@@ -2249,6 +2249,13 @@ void ChaosManager::RandomizeCarModelPhysics()
     DrawEffectBriefText(L"Random car physics");
 }
 
+void ChaosManager::ClearWantedLevel()
+{
+    gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped->ClearWantedPoints_420B80();
+
+    DrawEffectBriefText(L"Clear wanted level");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2502,6 +2509,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::random_car_model_physics_70:
             RandomizeCarModelPhysics();
+            break;
+        case ChaosEffectsEnum::clear_wanted_level_71:
+            ClearWantedLevel();
             break;
     }
     

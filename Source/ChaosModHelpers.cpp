@@ -431,6 +431,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"TelepChurch";
         case ChaosEffectsEnum::random_car_model_physics_70:
             return L"RndPhysic";
+        case ChaosEffectsEnum::clear_wanted_level_71:
+            return L"ClearWant";
 
         default:
             return L"???";

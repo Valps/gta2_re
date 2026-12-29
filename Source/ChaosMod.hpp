@@ -82,6 +82,7 @@ enum
     lock_all_cars_player_68 = 68,
     teleport_to_church_69 = 69,
     random_car_model_physics_70 = 70,
+    clear_wanted_level_71 = 71,
 
     num_of_effects,
 };
@@ -250,6 +251,7 @@ class ChaosManager
     void LockAllCarsToPlayer();
     void TeleportToChurch();
     void RandomizeCarModelPhysics();
+    void ClearWantedLevel();
 
     inline bool IsActive(s32 effect_id)
     {
