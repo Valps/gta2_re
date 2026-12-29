@@ -1776,6 +1776,8 @@ void ChaosManager::DisableHUD()
 
 void ChaosManager::ShowAllArrows()
 {
+    DeactivateSafe(ChaosEffectsEnum::hide_all_arrows_31);
+
     if (!mEffects[ChaosEffectsEnum::show_all_arrows_29].bStatus)
     {
         mEffects[ChaosEffectsEnum::show_all_arrows_29].mBackupValue = (s32)bShow_all_arrows_67D6E7;
@@ -1816,6 +1818,8 @@ void ChaosManager::StartSolarEclipse()  // Noon light mode only
 
 void ChaosManager::HideAllArrows()
 {
+    DeactivateSafe(ChaosEffectsEnum::show_all_arrows_29);
+
     mEffects[ChaosEffectsEnum::hide_all_arrows_31].SetTemporaryEffect(GetScaledTiming(gHideAllArrowsSeconds));
 
     DrawEffectBriefText(L"No Arrows");
