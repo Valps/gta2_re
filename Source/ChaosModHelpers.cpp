@@ -443,6 +443,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"Hesoyam";
         case ChaosEffectsEnum::give_all_weapons_76:
             return L"AllWeapons";
+        case ChaosEffectsEnum::fast_forward_77:
+            return L"FastForw";
 
         default:
             return L"???";

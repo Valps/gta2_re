@@ -1205,6 +1205,12 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
             bSkip_police_67D4F9 = false;
             break;
         }
+
+        case ChaosEffectsEnum::fast_forward_77:
+        {
+            gGame_0x40_67E008->field_30_fast_forward = false;
+            break;
+        }
     }
 }
 
@@ -2407,6 +2413,15 @@ void ChaosManager::GiveAllWeapons()
     DrawEffectBriefText(L"All weapons");
 }
 
+void ChaosManager::DoFastForward()
+{
+    mEffects[ChaosEffectsEnum::fast_forward_77].SetTemporaryEffect(GetScaledTiming(gFastForwardSeconds));
+
+    gGame_0x40_67E008->field_30_fast_forward = true;
+
+    DrawEffectBriefText(L"Fast Forward");
+}
+
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
 {
@@ -2678,6 +2693,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::give_all_weapons_76:
             GiveAllWeapons();
+            break;
+        case ChaosEffectsEnum::fast_forward_77:
+            DoFastForward();
             break;
     }
     
