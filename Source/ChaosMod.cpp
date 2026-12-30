@@ -942,6 +942,15 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
         case ChaosEffectsEnum::lock_all_cars_player_68:
         {
             gGame_0x40_67E008->field_38_local_player->DisableEnterVehicles_56A030();
+            Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
+            if (pPlayerPed->get_objective_403A80() == objectives_enum::enter_car_as_driver_35)
+            {
+                pPlayerPed->SetObjective(objectives_enum::no_obj_0);
+            }
+            if (pPlayerPed->GetInternalObjective_403A90() == objectives_enum::enter_car_as_driver_35)
+            {
+                pPlayerPed->SetObjective2_463830(objectives_enum::no_obj_0);
+            }
             break;
         }
 
