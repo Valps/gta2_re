@@ -1846,7 +1846,7 @@ void Frontend::UpdatePageFromUserInput_4AE2D0()
                         main_stage_idx = static_cast<u8>(gGameSession_67E8E0.GetStage_4C5990()) >> 4;
                     }
 
-                    if (FreeLoader::CheckCityInstalled_4AE1F0(main_stage_idx + 1))
+                    //if (FreeLoader::CheckCityInstalled_4AE1F0(main_stage_idx + 1))
                     {
                         stage_main_idx = main_stage_idx + 1;
                         if (stage_main_idx >= field_1EB50_num_main_stages)
@@ -1889,7 +1889,7 @@ void Frontend::UpdatePageFromUserInput_4AE2D0()
                     break;
                 case MENUPAGE_GET_READY_TO_PLAY: // 264
                     stage_main_idx = gGameSession_67E8E0.GetMainStageIdx_4C5980();
-                    if (FreeLoader::CheckCityInstalled_4AE1F0(stage_main_idx))
+                    //if (FreeLoader::CheckCityInstalled_4AE1F0(stage_main_idx))
                     {
                         LoadMapFilenames_4B4D00(stage_main_idx, 0);
                         field_EE08_menu_screen = RedBar_16;
@@ -1898,7 +1898,7 @@ void Frontend::UpdatePageFromUserInput_4AE2D0()
                     break;
                 case MENUPAGE_GET_READY_TO_PLAY_BONUS: // 265
                     gGameSession_67E8E0.DecodeStage_453A60(gGameSession_67E8E0.GetStage_4C5990(), &stage_main_idx, &stage_bonus_idx);
-                    if (FreeLoader::CheckCityInstalled_4AE1F0(stage_main_idx))
+                    //if (FreeLoader::CheckCityInstalled_4AE1F0(stage_main_idx))
                     {
                         LoadMapFilenames_4B4D00(stage_main_idx, stage_bonus_idx);
                         gGameSession_67E8E0.SetStartedFromPlayBonusMenu_4C5AD0(true);
