@@ -4434,7 +4434,7 @@ void ScriptThread::SCRCMD_EXPLODE_50C5A0()
     switch (ScriptThread::GetEntityTypeOfCommand_503410(pPointer->field_2_type))
     {
         case script_entity_type::car_2:
-            pPointer->field_8_car->HandleCarExplosion_43D840(explosion_type::item_19);
+            pPointer->field_8_car->HandleCarExplosion_43D840(type);
             break;
         case script_entity_type::char_1:
         {
