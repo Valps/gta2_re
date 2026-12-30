@@ -1098,8 +1098,7 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
         {
             for (Ped* pPedIter = gPedPool_6787B8->GetFirstPed_435530(); pPedIter; pPedIter = pPedIter->mpNext)
             {
-                if (pPedIter->field_208_invulnerability
-                    && IsSpriteInPlayerCamOrClose(pPedIter->GetSprite_46DF50()))
+                if (pPedIter->field_208_invulnerability)
                 {
                     // If it is a player and have the invul powerup, do nothing. Or else remove invul.
                     if (!pPedIter->is_player_41B0A0() || !pPedIter->field_15C_player->HasPowerUp_434920(power_up_indices::Invulnerability_6))
