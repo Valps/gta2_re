@@ -95,10 +95,7 @@ bool WeaponManager::allocate_5E3D50(s32 weapon_kind, u8 ammo, Car* pCar)
     {
         if (pCar->IsDrivenByPlayer_4118D0())
         {
-            if (!gChaosManager->IsActive(ChaosEffectsEnum::lock_to_curr_weapon_32))
-            {
-                pCar->field_54_driver->field_15C_player->SetWeapon_564910(pWeapon);
-            }
+            pCar->field_54_driver->field_15C_player->SetWeapon_564910(pWeapon);
             return bAddedAmmo;
         }
     }
