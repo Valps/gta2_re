@@ -2002,7 +2002,15 @@ void ChaosManager::MakeElectrogunOP()
         for (Player* pPlayer = gGame_0x40_67E008->IterateFirstPlayer_4B9CD0(); pPlayer; pPlayer = gGame_0x40_67E008->IterateNextPlayer_4B9D10())
         {
             u8 ammo = gWeapon_8_707018->get_max_ammo_capacity_5E3E70(weapon_type::shocker);
-            pPlayer->field_718_weapons[weapon_type::shocker] = gWeapon_8_707018->allocate_5E3C10(weapon_type::shocker, pPlayer->field_2C4_player_ped, ammo);
+
+            if (pPlayer->field_718_weapons[weapon_type::shocker])
+            {
+                pPlayer->field_718_weapons[weapon_type::shocker]->set_ammo_clips_5DCE20(99);
+            }
+            else
+            {
+                pPlayer->field_718_weapons[weapon_type::shocker] = gWeapon_8_707018->allocate_5E3C10(weapon_type::shocker, pPlayer->field_2C4_player_ped, ammo);
+            }
         }
         DrawEffectBriefText(L"Zeus Electrogun");
     }
