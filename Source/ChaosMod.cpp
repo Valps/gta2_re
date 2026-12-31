@@ -2452,7 +2452,22 @@ void ChaosManager::GiveAllWeapons()
         {
             ammo = gWeapon_8_707018->get_max_ammo_capacity_5E3E70(weapon_idx);
         }
-        pPlayer->field_718_weapons[weapon_idx] = gWeapon_8_707018->allocate_5E3C10(weapon_idx, pPlayer->field_2C4_player_ped, ammo);
+        if (pPlayer->field_718_weapons[weapon_idx])
+        {
+            if (weapon_idx == weapon_type::smg || weapon_idx == weapon_type::silence_smg)
+            {
+                pPlayer->field_718_weapons[weapon_idx]->set_ammo_clips_5DCE20(99);
+            }
+            else
+            {
+                pPlayer->field_718_weapons[weapon_idx]->SetAmmo_4A4FF0(99);
+            }
+        }
+        else
+        {
+            pPlayer->field_718_weapons[weapon_idx] = gWeapon_8_707018->allocate_5E3C10(weapon_idx, pPlayer->field_2C4_player_ped, ammo);
+        }
+        
     }
 
     DrawEffectBriefText(L"All weapons");
