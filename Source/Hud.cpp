@@ -3225,7 +3225,8 @@ void Hud_PauseScreen::DrawPause_5D63B0()
 
     u32 sprite_type;
     u16 sprite_pal = 0;
-    if (gGame_0x40_67E008->IsPaused_416BC0() && !gGame_0x40_67E008->field_38_local_player->field_78A_show_quit_message)
+    if ((gGame_0x40_67E008->IsPaused_416BC0() && !gGame_0x40_67E008->field_38_local_player->field_78A_show_quit_message)
+        || gChaosManager->IsActive(ChaosEffectsEnum::fake_pause_81))
     {
         DrawFigureScaled_5D7670(sprite_types_enum::user_6, 134, 227, 180, kAngZero_706610, palette_types_enum::sprites_2, 0, 0, 0);
         DrawFigureScaled_5D7670(sprite_types_enum::user_6, 136, 320, 180, kAngZero_706610, palette_types_enum::sprites_2, 0, 0, 0);

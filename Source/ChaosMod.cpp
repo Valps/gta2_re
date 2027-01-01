@@ -18,6 +18,7 @@
 #include "sound_obj.hpp"
 #include "Draw.hpp"
 #include "file.hpp"
+#include "cSampleManager.hpp"
 #include "crt_stubs.hpp"
 #include "gtx_0x106C.hpp"
 #include "TextTable.hpp"
@@ -991,6 +992,15 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
                 {
                     gChaosManager->mEffects[effect_idx].mBackupValue = gElectromanRange.mValue;
                 }
+            }
+            break;
+        }
+
+        case ChaosEffectsEnum::fake_pause_81:
+        {
+            if (!gGame_0x40_67E008->IsPaused_416BC0())
+            {
+                gHud_2B00_706620->UpdatePauseSection_5D69C0();
             }
             break;
         }
@@ -2554,6 +2564,15 @@ void ChaosManager::DoElectroman()
     DrawEffectBriefText(L"Electroman");
 }
 
+void ChaosManager::DoFakePause()
+{
+    mEffects[ChaosEffectsEnum::fake_pause_81].SetTemporaryEffect(GetScaledTiming(gFakePauseSeconds));
+
+    gSampManager_6FFF00.PlayVocal_58E510(1, 7, true);
+
+    DrawEffectBriefText(L"Fake Pause");
+}
+
 
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
@@ -2838,6 +2857,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::electroman_80:
             DoElectroman();
+            break;
+        case ChaosEffectsEnum::fake_pause_81:
+            DoFakePause();
             break;
     }
     

@@ -92,6 +92,7 @@ enum
     simply_wasted_78 = 78,
     simply_busted_79 = 79,
     electroman_80 = 80,
+    fake_pause_81 = 81,
 
     num_of_effects,
 };
@@ -270,6 +271,7 @@ class ChaosManager
     void DoWasted();
     void DoBusted();
     void DoElectroman();
+    void DoFakePause();
 
     inline bool IsActive(s32 effect_id)
     {

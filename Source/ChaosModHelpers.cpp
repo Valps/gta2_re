@@ -553,6 +553,8 @@ const wchar_t* GetEffectName(u16 effect_idx)
             return L"Busted";
         case ChaosEffectsEnum::electroman_80:
             return L"Eletrman";
+        case ChaosEffectsEnum::fake_pause_81:
+            return L"FakPause";
 
         default:
             return L"???";
