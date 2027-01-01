@@ -970,6 +970,31 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             }
             break;
         }
+
+        case ChaosEffectsEnum::electroman_80:
+        {
+            Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
+            if (pPlayerPed && !pPlayerPed->field_21C_bf.bElectroFingers)
+            {
+                pPlayerPed->SetElectrofingers_4A5060();
+            }
+
+            // If it's on something electrified, double its range
+            if (pPlayerPed && pPlayerPed->field_168_game_object)
+            {
+                if (pPlayerPed->field_210_shock_counter > 10)
+                {
+                    pPlayerPed->field_210_shock_counter = 11; // use the electrified floor to increase range
+                    gChaosManager->mEffects[effect_idx].mBackupValue = 2 * gElectromanRange.mValue; // duplicate range
+                }
+                else
+                {
+                    gChaosManager->mEffects[effect_idx].mBackupValue = gElectromanRange.mValue;
+                }
+            }
+            break;
+        }
+
     }
 }
 
@@ -1232,6 +1257,19 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
         case ChaosEffectsEnum::fast_forward_77:
         {
             gGame_0x40_67E008->field_30_fast_forward = false;
+            break;
+        }
+
+        case ChaosEffectsEnum::electroman_80:
+        {
+            Player* pPlayer = gGame_0x40_67E008->field_38_local_player;
+            if (!pPlayer->HasPowerUp_434920(power_up_indices::Electrofingers_9))
+            {
+                if (pPlayer->field_2C4_player_ped)
+                {
+                    pPlayer->field_2C4_player_ped->ClearElectrofingers_482080();
+                }
+            }
             break;
         }
     }
@@ -2502,6 +2540,16 @@ void ChaosManager::DoBusted()
     DrawEffectBriefText(L"Busted");
 }
 
+void ChaosManager::DoElectroman()
+{
+    mEffects[ChaosEffectsEnum::electroman_80].BackupValue(gElectromanRange.mValue);
+    mEffects[ChaosEffectsEnum::electroman_80].SetTemporaryEffect(GetScaledTiming(gElectromanSeconds));
+
+    gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped->SetElectrofingers_4A5060();
+
+    DrawEffectBriefText(L"Electroman");
+}
+
 
 // Core function that handles all effects. It's called every game tick
 void ChaosManager::Service()
@@ -2783,6 +2831,9 @@ void ChaosManager::ActivateEffect(u16 effect_idx)
             break;
         case ChaosEffectsEnum::simply_busted_79:
             DoBusted();
+            break;
+        case ChaosEffectsEnum::electroman_80:
+            DoElectroman();
             break;
     }
     

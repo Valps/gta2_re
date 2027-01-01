@@ -959,7 +959,15 @@ void Ped::ManageShocking_45BC70()
         {
             if (field_21C_bf.bElectroFingers)
             {
-                ShockPedsAroundSprite_5DF270(field_168_game_object->get_sprite_ptr_4338D0(), kFpHalf_67853C, 0, 1, this, NULL);
+                if (gChaosManager->IsActive(ChaosEffectsEnum::electroman_80))
+                {
+                    Fix16 range = Fix16(gChaosManager->mEffects[ChaosEffectsEnum::electroman_80].mBackupValue, 0);
+                    ShockPedsAroundSprite_5DF270(field_168_game_object->get_sprite_ptr_4338D0(), range, 0, 1, this, NULL);
+                }
+                else
+                {
+                    ShockPedsAroundSprite_5DF270(field_168_game_object->get_sprite_ptr_4338D0(), kFpHalf_67853C, 0, 1, this, NULL);
+                }
             }
         }
     }

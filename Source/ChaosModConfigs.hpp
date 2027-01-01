@@ -86,6 +86,8 @@ u16 gFreeShoppingSeconds = 90;
 u16 gNoCopsSeconds = 65;
 u16 gRandomGangsSeconds = (2 * 60) + 30;  // 2 and half minutes 
 u16 gFastForwardSeconds = 60;   // 60 seconds in-game, but in real life it's less than that
+u16 gElectromanSeconds = 40;
+Fix16 gElectromanRange = Fix16(4);
 
 bool gPreserveOriginalGangs = false;
 bool gDoBleepSoundOnCarBombTrigger = false;

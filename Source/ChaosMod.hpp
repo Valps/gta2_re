@@ -91,6 +91,7 @@ enum
     fast_forward_77 = 77,
     simply_wasted_78 = 78,
     simply_busted_79 = 79,
+    electroman_80 = 80,
 
     num_of_effects,
 };
@@ -268,6 +269,7 @@ class ChaosManager
     void DoFastForward();
     void DoWasted();
     void DoBusted();
+    void DoElectroman();
 
     inline bool IsActive(s32 effect_id)
     {
