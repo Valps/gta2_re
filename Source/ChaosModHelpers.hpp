@@ -26,6 +26,10 @@ extern u16 GetGangCarModelFromIdx(u8 gang_idx);
 
 extern char_type GetGangCarRemapFromIdx(u8 gang_idx);
 
+extern u32 GetGangAngryWeaponFromIdx(u8 gang_idx);
+
+extern u32 GetGangHateWeaponFromIdx(u8 gang_idx);
+
 extern u8 ChooseValidRandomCarModel();
 
 extern void TriggerCarBombInCar(Car* pCar, bool doBleepSound);

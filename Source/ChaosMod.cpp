@@ -1181,6 +1181,8 @@ void ChaosManager::DeactivateEffect(u16 effect_idx)
                 pGangIter->SetArrowColour_475940(original_gang_idx);
                 pGangIter->SetGangCarModel_4758E0(GetGangCarModelFromIdx(original_gang_idx));
                 pGangIter->SetGangCarRemap_4758F0(GetGangCarRemapFromIdx(original_gang_idx));
+                pGangIter->SetAngryWeapon_4758C0(GetGangAngryWeaponFromIdx(original_gang_idx));
+                pGangIter->SetHateWeapon_4758D0(GetGangHateWeaponFromIdx(original_gang_idx));
                 
                 // Now remap the arrow color
                 for (u32 arrow_idx = 0; arrow_idx < GTA2_COUNTOF(gHud_2B00_706620->field_1F18_arrows.field_0_array); arrow_idx++)
@@ -2275,6 +2277,8 @@ void ChaosManager::RandomizeGangs()
         pGangIter->SetArrowColour_475940(new_gang_idx);
         pGangIter->SetGangCarModel_4758E0(GetGangCarModelFromIdx(new_gang_idx));
         pGangIter->SetGangCarRemap_4758F0(GetGangCarRemapFromIdx(new_gang_idx));
+        pGangIter->SetAngryWeapon_4758C0(GetGangAngryWeaponFromIdx(new_gang_idx));
+        pGangIter->SetHateWeapon_4758D0(GetGangHateWeaponFromIdx(new_gang_idx));
         
         // Now remap the arrow color
         for (u32 arrow_idx = 0; arrow_idx < GTA2_COUNTOF(gHud_2B00_706620->field_1F18_arrows.field_0_array); arrow_idx++)

@@ -318,6 +318,74 @@ char_type GetGangCarRemapFromIdx(u8 gang_idx)
     }
 }
 
+u32 GetGangAngryWeaponFromIdx(u8 gang_idx)
+{
+    switch (gang_idx)
+    {
+        case 1: // loonies
+            return weapon_type::pistol;
+        case 2: // yakuza
+            return weapon_type::pistol;
+        case 3: // zaibatsu
+        {
+            switch (gRng_6F6784.get_uint8_4F7B70(3))
+            {
+                case 0:
+                    return weapon_type::pistol;
+                case 1:
+                    return weapon_type::dual_pistol;
+                case 2:
+                    return weapon_type::silence_smg;
+            }
+        }
+            
+        case 4: // redneck
+            return weapon_type::smg;
+        case 5: // scientists
+            return weapon_type::smg;
+        case 6: // krisnha
+            return weapon_type::molotov;
+        case 7: // russian mafia
+            return weapon_type::shotgun;
+        default:
+            return weapon_type::pistol;
+    }
+}
+
+u32 GetGangHateWeaponFromIdx(u8 gang_idx)
+{
+    switch (gang_idx)
+    {
+        case 1: // loonies
+            return weapon_type::pistol;
+        case 2: // yakuza
+            return weapon_type::pistol;
+        case 3: // zaibatsu
+        {
+            switch (gRng_6F6784.get_uint8_4F7B70(3))
+            {
+                case 0:
+                    return weapon_type::pistol;
+                case 1:
+                    return weapon_type::smg;
+                case 2:
+                    return weapon_type::rocket;
+            }
+        }
+            
+        case 4: // redneck
+            return weapon_type::molotov;
+        case 5: // scientists
+            return weapon_type::flamethrower;
+        case 6: // krisnha
+            return weapon_type::flamethrower;
+        case 7: // russian mafia
+            return weapon_type::smg;
+        default:
+            return weapon_type::pistol;
+    }
+}
+
 // Get a short nick of a given effect 
 const wchar_t* GetEffectName(u16 effect_idx)
 {
