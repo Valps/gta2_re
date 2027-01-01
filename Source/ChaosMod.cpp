@@ -1541,6 +1541,17 @@ void ChaosManager::StartBeyblade()
     mEffects[ChaosEffectsEnum::beyblade_10].mEffectType = EffectType::Temporary_1;
     mEffects[ChaosEffectsEnum::beyblade_10].mTimer = GetScaledTiming(gBeybladeSeconds) * 30;
 
+    Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped;
+
+    if (pPlayerPed && pPlayerPed->has_car_403B80())
+    {
+        gObject_5C_6F8F84->NewWithPedRefIdx_5299F0(objects::sound_object_type_2_279, // Play "Once"
+                                                    0x1B,  // YEEHA
+                                                    pPlayerPed->get_cam_x(),
+                                                    pPlayerPed->get_cam_y(),
+                                                    pPlayerPed->get_cam_z());
+    }
+
     DrawEffectBriefText(L"Beyblade");
 }
 
@@ -1646,8 +1657,6 @@ void ChaosManager::TriggerCarBomb()
     {
         // Player is in a car, so choose his one
         TriggerCarBombInCar(pPlayerCar, gDoBleepSoundOnCarBombTrigger);
-        //pPlayerCar->FireCarBomb_440F90(false);
-        //gHud_2B00_706620->field_650_texts.DisplayText_5D1F50(L"Think Fast!", 10, 450, gBriefFont_7065C4, 90);
     }
     else
     {
@@ -1677,9 +1686,7 @@ void ChaosManager::TriggerCarBomb()
         }
         if (pClosest)
         {
-            //pClosest->FireCarBomb_440F90(false);
             TriggerCarBombInCar(pClosest, gDoBleepSoundOnCarBombTrigger);
-            //gHud_2B00_706620->field_650_texts.DisplayText_5D1F50(L"Think Fast!", 10, 450, gBriefFont_7065C4, 90);
         }
     }
 

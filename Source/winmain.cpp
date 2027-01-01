@@ -66,7 +66,7 @@
 #include "TextTable.hpp"
 #include "ChaosMod.hpp"
 
-//#define DEBUG_MODE
+#define DEBUG_MODE
 
 DEFINE_GLOBAL(u8, gNetDisconnectPlayersBits_6F56B8, 0x6F56B8);
 DEFINE_GLOBAL(u32, gNetworkPlayerIdx_6F56C8, 0x6F56C8);
