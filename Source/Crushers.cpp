@@ -47,7 +47,10 @@ Crusher::~Crusher()
 MATCH_FUNC(0x488310)
 void Crusher::CrushCar_488310(Car* pCar)
 {
-    if (field_2C_state == CrusherStates::Idle_0 && !pCar->IsDespawning_4215B0() && !pCar->IsSpriteShrunk_43DC00() && !pCar->IsEngineCrushed_447EB0())
+    if (field_2C_state == CrusherStates::Idle_0 
+        && !pCar->IsDespawning_4215B0() 
+        && (!pCar->IsSpriteShrunk_43DC00() || pCar->field_68_scale != kFP16One_6777D0)
+        && !pCar->IsEngineCrushed_447EB0())
     {
         field_14_pCarBeingCrushed = pCar;
         field_2C_state = CrusherStates::CrushW_1;
