@@ -4,6 +4,7 @@
 
 class Fix16;
 class Sprite;
+class Car;
 
 extern Fix16 GetAveragePosition(Fix16 x1, Fix16 x2, Fix16 weight);
 
@@ -26,3 +27,5 @@ extern u16 GetGangCarModelFromIdx(u8 gang_idx);
 extern char_type GetGangCarRemapFromIdx(u8 gang_idx);
 
 extern u8 ChooseValidRandomCarModel();
+
+extern void TriggerCarBombInCar(Car* pCar, bool doBleepSound);

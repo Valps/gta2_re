@@ -3,6 +3,7 @@
 #include "Game.hpp"
 #include "Car.hpp"
 #include "Player.hpp"
+#include "WeaponManager.hpp"
 #include "file.hpp"
 #include "error.hpp"
 
@@ -188,6 +189,39 @@ void GetIniItem_4B48D0(u8 type, char_type* ppRet, FILE* hIniFile)
         else
         {
             FatalError_4A38C0(Gta2Error::UnexpectedLabel, "C:\\Splitting\\GTA2\\Source\\frontend2.cpp", 5086);
+        }
+    }
+}
+
+void TriggerCarBombInCar(Car* pCar, bool doBleepSound)
+{
+    if (pCar)
+    {
+        if (doBleepSound)
+        {
+            Weapon* pWeapon = gWeapon_8_707018->find_5E3D20(pCar, weapon_type::car_bomb);
+            if (pWeapon)
+            {
+                pWeapon->pull_trigger_5E3670();
+            }
+            else
+            {
+                pWeapon = gWeapon_8_707018->allocate_5E3CE0(weapon_type::car_bomb, pCar, 1);
+                if (pWeapon)
+                {
+                    pWeapon->pull_trigger_5E3670();
+                }
+                else
+                {
+                    // in the worst case, just trigger without bleeping
+                    pCar->FireCarBomb_440F90(false);
+                }
+            }
+        }
+        else
+        {
+            // don't do bleep sound
+            pCar->FireCarBomb_440F90(false);
         }
     }
 }

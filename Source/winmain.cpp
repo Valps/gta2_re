@@ -341,7 +341,7 @@ DEFINE_GLOBAL_INIT(bool, bDoFrontEnd_626B68, true, 0x626B68);
 
 s32 gChaosModVersionMajor = 0;
 s32 gChaosModVersionMinor = 1;
-s32 gChaosModVersionPatch = 1;
+s32 gChaosModVersionPatch = 2;
 
 DEFINE_GLOBAL(s32, window_width_706630, 0x706630);
 DEFINE_GLOBAL(s32, window_height_706B50, 0x706B50);
