@@ -66,7 +66,7 @@
 #include "TextTable.hpp"
 #include "ChaosMod.hpp"
 
-#define DEBUG_MODE
+//#define DEBUG_MODE
 
 DEFINE_GLOBAL(u8, gNetDisconnectPlayersBits_6F56B8, 0x6F56B8);
 DEFINE_GLOBAL(u32, gNetworkPlayerIdx_6F56C8, 0x6F56C8);
@@ -340,8 +340,8 @@ DEFINE_GLOBAL_ARRAY(char_type, gWorkingDir_707F64, 256, 0x707F64);
 DEFINE_GLOBAL_INIT(bool, bDoFrontEnd_626B68, true, 0x626B68);
 
 s32 gChaosModVersionMajor = 0;
-s32 gChaosModVersionMinor = 1;
-s32 gChaosModVersionPatch = 2;
+s32 gChaosModVersionMinor = 2;
+s32 gChaosModVersionPatch = 0;
 
 DEFINE_GLOBAL(s32, window_width_706630, 0x706630);
 DEFINE_GLOBAL(s32, window_height_706B50, 0x706B50);
