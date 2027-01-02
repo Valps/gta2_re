@@ -2262,6 +2262,21 @@ bool Ped::AddWeaponWithAmmo_45DD30(s32 weapon_kind, char_type ammo)
     {
         if (field_16C_car)
         {
+            if ((weapon_kind == weapon_type::fire_truck_flamethrower || 
+                weapon_kind == weapon_type::fire_truck_gun) && field_16C_car->field_84_car_info_idx != car_model_enum::FIRETRUK)
+            {
+                return false;
+            }
+
+            if (weapon_kind == weapon_type::tank_main_gun && field_16C_car->field_84_car_info_idx != car_model_enum::TANK)
+            {
+                return false;
+            }
+
+            if (weapon_kind == weapon_type::army_gun_jeep && field_16C_car->field_84_car_info_idx != car_model_enum::GUNJEEP)
+            {
+                return false;
+            }
             return gWeapon_8_707018->allocate_5E3D50(weapon_kind, ammo, field_16C_car);
         }
         return false;
