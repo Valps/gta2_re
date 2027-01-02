@@ -174,6 +174,8 @@ class ChaosManager
     void DeactivateEffect(u16 effect_idx);
     void DeactivateAllEffects();
 
+    void RapidFireService();
+
     u16 GetScaledTiming(u16 original_time);
     u16 GetRandomEffect();
     void ManageDisabledEffects();
@@ -296,6 +298,10 @@ class ChaosManager
     bool bSafeMode;
     bool mDrawEffectTimers;
     Fix16 mTimeScaler;      // Scale the temporary effects times
+
+    bool bRapidFireEnabled;
+    bool bRapidFireActive;
+    s16 mRapidFireTimer;
 
     s16 mLastEffectsActivated[EFFECTS_HISTORY_SIZE];
 

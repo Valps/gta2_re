@@ -80,6 +80,7 @@ void ChaosManager::LoadConfigFile(const char* pFilePath)
     char safemode_out[32];
     char time_effects_out[32];
     char draw_timers_out[32];
+    char rapid_fire_out[32];
 
     FILE* hIniFile = crt::fopen(pFilePath, "rt");
     if (!hIniFile)
@@ -95,6 +96,7 @@ void ChaosManager::LoadConfigFile(const char* pFilePath)
     GetIniItem_4B48D0(2, safemode_out, hIniFile);
     GetIniItem_4B48D0(3, time_effects_out, hIniFile);
     GetIniItem_4B48D0(4, draw_timers_out, hIniFile);
+    GetIniItem_4B48D0(5, rapid_fire_out, hIniFile);
 
     crt::fclose(hIniFile);
 
@@ -104,12 +106,14 @@ void ChaosManager::LoadConfigFile(const char* pFilePath)
     s32 hardcore_mode = atoi(hardcore_out);
     s32 safe_mode = atoi(safemode_out);
     s32 draw_timers = atoi(draw_timers_out);
+    s32 enable_rf = atoi(rapid_fire_out);
 
     mWaitTime = (u16)atoi(time_effects_out);
     mIsActive = (disabled == 0);
     bHardcoreMode = (hardcore_mode != 0);
     bSafeMode = (safe_mode != 0);
     mDrawEffectTimers = (draw_timers != 0);
+    bRapidFireEnabled = (enable_rf != 0);
 }
 
 // Check which .gxt language files the user has on "/data/" folder
@@ -177,6 +181,45 @@ void ChaosManager::GetAllGangIndices()
     for (Gang* pGangIter = gGangPool_CA8_67E274->FirstGang_4BECA0(); pGangIter; pGangIter = gGangPool_CA8_67E274->NextGang_4BECE0())
     {
         gOriginalGangIndices[i++] = pGangIter->field_138_arrow_colour;
+    }
+}
+
+// After some time (e.g. 15 minutes), trigger many effects very quickly during a very short period of time
+void ChaosManager::RapidFireService()
+{
+    if (!bRapidFireEnabled)
+    {
+        return;
+    }
+
+    s32 curr_tick = gpRng_67AB34->get_cur_rng_41CFE0();
+    if (curr_tick % gRapidFireTicksBetweenFires == 0)
+    {
+        bRapidFireActive = true;
+        mRapidFireTimer = gRapidFireDurationSeconds * 30;
+        gHud_2B00_706620->field_111C_message.ShowMessage_5D1A00(L"RAPID FIRE", 3);
+    }
+
+    if (bRapidFireActive)
+    {
+        mRapidFireTimer--;
+        if (mRapidFireTimer > 0)
+        {
+            if (curr_tick % gRapidFireTicksBetweenEffects == 0)
+            {
+                u16 effect_type = GetRandomEffect();
+                while (effect_type == ChaosEffectsEnum::to_the_future_17) // Exclude this one from rapid fire
+                {
+                    effect_type = GetRandomEffect();
+                }
+
+                ActivateEffect(effect_type);
+            }
+        }
+        else
+        {
+            bRapidFireActive = false;
+        }
     }
 }
 
@@ -1379,8 +1422,12 @@ void ChaosManager::SetupChaosManager()
     {
         mIsActive = true;
         mDrawEffectTimers = false;
+        bRapidFireEnabled = false;
         mWaitTime = 30;
     }
+
+    bRapidFireActive = false;
+    mRapidFireTimer = 0;
 
     if (!mDrawEffectTimers)
     {
@@ -2356,7 +2403,7 @@ void ChaosManager::AroundAround()
 {
     mEffects[ChaosEffectsEnum::around_around_65].SetTemporaryEffect(GetScaledTiming(gAroundAroundSeconds));
 
-    DrawEffectBriefText(L"Around Around");
+    DrawEffectBriefText(L"Around and Around");
 }
 
 void ChaosManager::DoJumpKills()
@@ -2597,6 +2644,9 @@ void ChaosManager::Service()
 
         ActivateEffect(effect_type);
     }
+
+    // Rapid fire event
+    RapidFireService();
 
     // handle temporary effects
     for (u32 i = 0; i < GTA2_COUNTOF(mEffects); i++)

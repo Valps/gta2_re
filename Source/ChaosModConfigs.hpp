@@ -93,3 +93,8 @@ u16 gFakePauseSeconds = 40;
 bool gPreserveOriginalGangs = false;
 bool gDoBleepSoundOnCarBombTrigger = false;
 
+// Rapid fire
+
+s16 gRapidFireDurationSeconds = 10;
+u16 gRapidFireTicksBetweenFires = 15 * 60 * 30; // 15 minutes
+u16 gRapidFireTicksBetweenEffects = 30; // 1 second

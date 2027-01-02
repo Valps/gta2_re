@@ -162,6 +162,9 @@ void GetIniItem_4B48D0(u8 type, char_type* ppRet, FILE* hIniFile)
             case 4:
                 strcpy(type_buf, "DrawEffectTimers");
                 break;
+            case 5:
+                strcpy(type_buf, "EnableRapidFire");
+                break;
             default:
                 FatalError_4A38C0(Gta2Error::UndefinedLabel, "C:\\Splitting\\GTA2\\Source\\frontend2.cpp", 5056);
                 break;
