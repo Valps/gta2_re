@@ -1438,7 +1438,14 @@ void ChaosManager::IncreaseWantedLevel()
     u8 curr_wanted_level = gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped->get_wanted_star_count_46EF00();
     if (curr_wanted_level < gPolice_7B8_6FEE40->field_660_max_wanted_stars)
     {
-        gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped->set_wanted_star_count_46F070(curr_wanted_level + 1);
+        if (curr_wanted_level == 0 && gPolice_7B8_6FEE40->field_660_max_wanted_stars > 1) // increase twice if there is no wanted level
+        {
+            gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped->set_wanted_star_count_46F070(2);
+        }
+        else
+        {
+            gGame_0x40_67E008->field_38_local_player->field_2C4_player_ped->set_wanted_star_count_46F070(curr_wanted_level + 1); // increase once
+        }
     }
     DrawEffectBriefText(L"Increase Wanted Level");
 }
