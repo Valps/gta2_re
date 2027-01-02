@@ -2491,6 +2491,8 @@ void ChaosManager::TeleportToChurch()
         pCam->field_98_cur_pos.field_0_x = teleport_pos.x;
         pCam->field_98_cur_pos.field_4_y = teleport_pos.y;
         pCam->field_98_cur_pos.field_8_z = pPlayerPed->get_cam_z();
+
+        gRoot_sound_66B038.PlayVoice_40F090(voice_line::hallelujah_61);
     }
 
     DrawEffectBriefText(L"Teleport to Church");
