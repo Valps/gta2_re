@@ -1026,9 +1026,9 @@ void ChaosManager::MaintainEffect(u16 effect_idx)
             // If it's on something electrified, double its range
             if (pPlayerPed && pPlayerPed->field_168_game_object)
             {
-                if (pPlayerPed->field_210_shock_counter > 10)
+                if (pPlayerPed->field_210_shock_counter > 10) // use the electrified floor to increase effect range and not getting electrified
                 {
-                    pPlayerPed->field_210_shock_counter = 11; // use the electrified floor to increase range
+                    pPlayerPed->field_210_shock_counter = 11; 
                     gChaosManager->mEffects[effect_idx].mBackupValue = 2 * gElectromanRange.mValue; // duplicate range
                 }
                 else
