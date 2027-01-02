@@ -5096,6 +5096,18 @@ void sound_obj::ProcessEffectOnlyObject_41E850(Sound_Params* pParams)
             dist = Fix16(100);
             vol = 50;
             break;
+
+        case 100:
+            field_30_sQueueSample.field_14_samp_idx = 61;  // Oil stain released
+            field_30_sQueueSample.field_30_loop_count = 1;
+            field_30_sQueueSample.field_41_releasing_sound_flag = 1;
+            field_30_sQueueSample.field_1C_ReleasingVolumeModificator = 3;
+            field_30_sQueueSample.field_54_sound_intensity = Fix16(10);
+            field_30_sQueueSample.field_64_max_distance = 20;
+            dist = Fix16(100);
+            vol = 75;
+            break;
+
         default:
             return;
     }

@@ -2090,6 +2090,18 @@ void ChaosManager::StartOilSpin()
 {
     mEffects[ChaosEffectsEnum::oil_spin_43].SetTemporaryEffect(GetScaledTiming(gOilSpinSeconds));
 
+    Ped* pPlayerPed = gGame_0x40_67E008->field_38_local_player->GetActivePed_4A5150();
+
+    if (pPlayerPed)
+    {
+        gObject_5C_6F8F84->NewWithPedRefIdx_5299F0(objects::sound_object_type_2_279, // Play "Once"
+                                                    100,  // Oil stain released sound
+                                                    pPlayerPed->get_cam_x(),
+                                                    pPlayerPed->get_cam_y(),
+                                                    pPlayerPed->get_cam_z());
+    }
+    
+
     DrawEffectBriefText(L"Oily streets");
 }
 
